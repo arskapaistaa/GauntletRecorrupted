@@ -929,10 +929,10 @@ texture = SubResource("NoiseTexture2D_4bxdr")
 position = Vector2(4899.0005, -4584)
 rotation = -1.4360366
 
-[node name="Node2D" parent="Environment" unique_id=300489115 instance=ExtResource("14_vv14j")]
+[node name="Well" parent="Environment" unique_id=300489115 instance=ExtResource("14_vv14j")]
 position = Vector2(5763, -816)
 
-[node name="Node2D2" parent="Environment" unique_id=1401644319 instance=ExtResource("15_oat1a")]
+[node name="Bed" parent="Environment" unique_id=1401644319 instance=ExtResource("15_oat1a")]
 position = Vector2(5260.0005, -4383)
 rotation = -0.2268928
 
