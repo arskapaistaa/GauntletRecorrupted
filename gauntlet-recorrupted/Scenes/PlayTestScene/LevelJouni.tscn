@@ -463,6 +463,7 @@ rotation = 1.5707964
 position = Vector2(7419.9995, 901.9997)
 rotation = 3.139592
 scale = Vector2(0.99999994, 0.99999994)
+NextLevelPath = "uid://bhwenborgqabn"
 _currentLevel = NodePath("../..")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1322107412]

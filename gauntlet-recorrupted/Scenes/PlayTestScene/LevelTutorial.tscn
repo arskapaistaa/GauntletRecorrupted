@@ -556,7 +556,7 @@ _canPatrol = false
 position = Vector2(-593, 4039.9998)
 rotation = 3.139592
 scale = Vector2(0.99999994, 0.99999994)
-NextLevelPath = "uid://uh4eqalsq8fh"
+NextLevelPath = "uid://70hmhycny4e3"
 _currentLevel = NodePath("../..")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1322107412]
