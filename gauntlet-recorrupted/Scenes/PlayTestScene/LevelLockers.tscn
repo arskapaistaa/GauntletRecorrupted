@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b4e588opm2bn1" path="res://Scenes/Environment/Destroyable/DiggableTiles.tscn" id="8_gt4x4"]
 [ext_resource type="Texture2D" uid="uid://ra0cs36l3nqn" path="res://Art/Environment/_nondiggable_placeholder.png" id="9_0fnhc"]
 [ext_resource type="PackedScene" uid="uid://x1fn74y5s3ht" path="res://Scenes/Characters/Enemy/Rat.tscn" id="10_3me3q"]
+[ext_resource type="PackedScene" uid="uid://djpak7hkkrvkp" path="res://Scenes/Environment/TileBorders.tscn" id="10_fhvn6"]
 [ext_resource type="PackedScene" uid="uid://6nt7g4bvv67n" path="res://Scenes/Characters/Enemy/Centipede.tscn" id="10_svk31"]
 [ext_resource type="PackedScene" uid="uid://qancgtj37kk8" path="res://Scenes/Characters/Enemy/Scitter.tscn" id="11_t1g73"]
 [ext_resource type="PackedScene" uid="uid://fpolu3ovr3ti" path="res://Scenes/Environment/Exit.tscn" id="12_prm0w"]
@@ -329,6 +330,13 @@ tile_map_data = PackedByteArray("AADx//r/AAACAAEAAADx/wgAAAACAAEAAADx/wkAAAACAAE
 
 [node name="NonDiggableTiles" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1163171344]
 tile_set = SubResource("TileSet_3vko6")
+
+[node name="StoneConnect" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1130507526 node_paths=PackedStringArray("_tileset") instance=ExtResource("10_fhvn6")]
+_tileset = NodePath("../DiggableTiles")
+
+[node name="FleshConnect" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1808250631 node_paths=PackedStringArray("_tileset") instance=ExtResource("10_fhvn6")]
+_tileset = NodePath("../TileMapLayer")
+_tileMaterial = 1
 
 [node name="NavigationRegionWurm" type="NavigationRegion2D" parent="Environment" unique_id=1225948905]
 position = Vector2(730, -2177)
