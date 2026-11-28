@@ -853,10 +853,10 @@ tile_set = SubResource("TileSet_v5jak")
 tile_map_data = PackedByteArray("AAD9/wAAAQACAAEAAAD+//7/AQACAAEAAAD///3/AQACAAEAAAAAAPz/AQACAAEAAAAEAPr/AQACAAEAAAAKAPr/AQACAAEAAAANAPv/AQACAAEAAAAOAPv/AQACAAEAAAAQAPz/AQACAAEAAAARAP3/AQACAAEAAAD8/wUAAQACAAEAAAD9/wYAAQACAAEAAAD7/wQAAQACAAEAAAAEAAsAAQACAAEAAAAGAAwAAQACAAEAAAAJAAwAAQACAAEAAAAKAAsAAQACAAEAAAAUAAIAAQACAAEAAAAUAAAAAQACAAEAAAAGAAMAAAACAAEAAAAGAAQAAQACAAEAAAAKAAMAAQACAAEAAAAGAP//AAACAAEAAAAFAAQAAAACAAEAAAAFAAMAAQACAAEAAAALAAMAAAACAAEAAAAMAAMAAQACAAEAAAAKAAQAAAACAAEAAAAKAAUAAQACAAEAAAAKAP//AQACAAEAAAA=")
 
 [node name="StoneBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1130507526 node_paths=PackedStringArray("_tileset") instance=ExtResource("8_81mhq")]
-_tileset = NodePath("../TileMapLayer")
+_tileset = NodePath("../DiggableTiles")
 
 [node name="FleshBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1841767082 node_paths=PackedStringArray("_tileset") instance=ExtResource("8_81mhq")]
-_tileset = NodePath("../TileMapLayer")
+_tileset = NodePath("../DiggableTiles")
 _tileMaterial = 1
 
 [node name="NonDiggableTiles" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1163171344]
