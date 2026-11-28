@@ -209,7 +209,7 @@ physics_layer_0/collision_mask = 11
 sources/0 = SubResource("TileSetAtlasSource_0jcpq")
 sources/1 = SubResource("TileSetAtlasSource_1ttsi")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sp5nc"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_68eng"]
 texture = ExtResource("8_68eng")
 texture_region_size = Vector2i(256, 256)
 15:0/0 = 0
@@ -725,7 +725,7 @@ texture_region_size = Vector2i(256, 256)
 0:3/0 = 0
 1:2/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mbdgn"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2n7st"]
 texture = ExtResource("9_2n7st")
 texture_region_size = Vector2i(256, 256)
 0:0/0 = 0
@@ -746,8 +746,8 @@ texture_region_size = Vector2i(256, 256)
 
 [sub_resource type="TileSet" id="TileSet_qf155"]
 tile_size = Vector2i(256, 256)
-sources/0 = SubResource("TileSetAtlasSource_sp5nc")
-sources/1 = SubResource("TileSetAtlasSource_mbdgn")
+sources/0 = SubResource("TileSetAtlasSource_68eng")
+sources/1 = SubResource("TileSetAtlasSource_2n7st")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qgjw0"]
 texture = ExtResource("9_0fnhc")
@@ -805,7 +805,7 @@ noise = SubResource("FastNoiseLite_h2354")
 color_ramp = SubResource("Gradient_vopof")
 seamless = true
 
-[node name="TickTestScene" type="Node2D" unique_id=1074352428 node_paths=PackedStringArray("_navRegion", "Player", "_eventCheckTimer")]
+[node name="TickTestScene" type="Node2D" unique_id=1074352428 node_paths=PackedStringArray("_navRegion", "Player", "DiggableTiles", "_eventCheckTimer")]
 script = ExtResource("1_2n7st")
 _maxTotalEnemyCount = 60
 _spawnerCount = 3
@@ -814,6 +814,7 @@ _isThereWurmInThisLevel = true
 _wurmPatrolStartChange = 0.5
 _navRegion = NodePath("Environment/NavigationRegionBasic")
 Player = NodePath("Player")
+DiggableTiles = NodePath("Environment/NavigationRegionBasic/TileMap/DiggableTiles")
 _eventCheckTimer = NodePath("EventTimer")
 
 [node name="Environment" type="Node2D" parent="." unique_id=1396569795]
@@ -882,7 +883,7 @@ tile_set = SubResource("TileSet_3vko6")
 _tileset = NodePath("../DiggableTiles")
 
 [node name="FleshConnect" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1808250631 node_paths=PackedStringArray("_tileset") instance=ExtResource("10_fhvn6")]
-_tileset = NodePath("../TileMapLayer")
+_tileset = NodePath("../DiggableTiles")
 _tileMaterial = 1
 
 [node name="NavigationRegionWurm" type="NavigationRegion2D" parent="Environment" unique_id=1225948905]

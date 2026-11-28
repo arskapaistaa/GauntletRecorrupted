@@ -154,7 +154,7 @@ physics_layer_0/collision_layer = 4
 physics_layer_0/collision_mask = 11
 sources/0 = SubResource("TileSetAtlasSource_0jcpq")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t50ql"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sgstb"]
 texture = ExtResource("7_sgstb")
 texture_region_size = Vector2i(256, 256)
 15:0/0 = 0
@@ -670,7 +670,7 @@ texture_region_size = Vector2i(256, 256)
 0:3/0 = 0
 1:2/0 = 0
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sas02"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nwsct"]
 texture = ExtResource("8_nwsct")
 texture_region_size = Vector2i(256, 256)
 0:0/0 = 0
@@ -691,8 +691,8 @@ texture_region_size = Vector2i(256, 256)
 
 [sub_resource type="TileSet" id="TileSet_a7scn"]
 tile_size = Vector2i(256, 256)
-sources/0 = SubResource("TileSetAtlasSource_t50ql")
-sources/1 = SubResource("TileSetAtlasSource_sas02")
+sources/0 = SubResource("TileSetAtlasSource_sgstb")
+sources/1 = SubResource("TileSetAtlasSource_nwsct")
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_rxg4t"]
 vertices = PackedVector2Array(-196.67969, -3056.6875, 6773.8438, -3213.8516, 6328.797, -1218.4063, 5561.883, -1204.2734, -167.84375, 518.1719, -754.8906, -853.28125, 5569.008, 1208.0703, -218.71094, 3156.2031, 5812.3516, 3623.6016, 5321.8984, 5121.328, -834.27344, 5192.5234, -798.65625, 3199.1875)
