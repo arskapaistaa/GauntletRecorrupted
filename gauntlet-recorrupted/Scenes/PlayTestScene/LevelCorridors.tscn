@@ -1148,13 +1148,11 @@ BabyScene = ExtResource("9_cj71i")
 RoachScene = ExtResource("8_7omew")
 BreakEffectScene = ExtResource("13_0efah")
 
-[node name="StoneBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1130507526 node_paths=PackedStringArray("_tileset") instance=ExtResource("15_emdry")]
+[node name="StoneBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1130507526 instance=ExtResource("15_emdry")]
 tile_set = SubResource("TileSet_yngrr")
-_tileset = NodePath("../DiggableTiles")
 
-[node name="FleshBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=416165248 node_paths=PackedStringArray("_tileset") instance=ExtResource("15_emdry")]
+[node name="FleshBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=416165248 instance=ExtResource("15_emdry")]
 tile_set = SubResource("TileSet_pu3me")
-_tileset = NodePath("")
 _tileMaterial = 1
 
 [node name="Destroyables" type="Node2D" parent="Environment/NavigationRegionBasic" unique_id=1512126458]
