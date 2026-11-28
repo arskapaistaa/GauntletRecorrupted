@@ -456,7 +456,7 @@ public partial class PlayerCharacter : CharacterBody2D
 		}
 		else
 		{
-			aimDirection = (GetGlobalMousePosition() - MuzzlePoint.GlobalPosition).Normalized();
+			aimDirection = (GetGlobalMousePosition() - GlobalPosition).Normalized();
 		}
 
 		if (WeaponType == 0)
@@ -470,9 +470,9 @@ public partial class PlayerCharacter : CharacterBody2D
 			for (int i = 0; i < ShotgunPelletCount; i++)
 			{
 				float spreadDegrees = (float)GD.RandRange(-ShotgunSpreadAngle, ShotgunSpreadAngle);
-					float spreadRadians = Mathf.DegToRad(spreadDegrees);
-					Vector2 shotDirection = aimDirection.Rotated(spreadRadians);
-					SpawnBullet(shotDirection);
+				float spreadRadians = Mathf.DegToRad(spreadDegrees);
+				Vector2 shotDirection = aimDirection.Rotated(spreadRadians);
+				SpawnBullet(shotDirection);
 			}
 			_knockback = -aimDirection * RecoilForce;
 		}
