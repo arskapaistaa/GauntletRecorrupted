@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://df46hkj27ti4" path="res://Art/Environment/ArtTileWall.png" id="7_qcpef"]
 [ext_resource type="PackedScene" uid="uid://b4e588opm2bn1" path="res://Scenes/Environment/Destroyable/DiggableTiles.tscn" id="7_wcjmr"]
 [ext_resource type="Texture2D" uid="uid://ra0cs36l3nqn" path="res://Art/Environment/_nondiggable_placeholder.png" id="8_fxosh"]
+[ext_resource type="PackedScene" uid="uid://djpak7hkkrvkp" path="res://Scenes/Environment/TileBorders.tscn" id="9_4nld8"]
 [ext_resource type="PackedScene" uid="uid://6nt7g4bvv67n" path="res://Scenes/Characters/Enemy/Centipede.tscn" id="10_nrc31"]
 [ext_resource type="PackedScene" uid="uid://fpolu3ovr3ti" path="res://Scenes/Environment/Exit.tscn" id="11_fmk5g"]
 [ext_resource type="PackedScene" uid="uid://ch28284riawxa" path="res://Scenes/Environment/Fog.tscn" id="12_jcqal"]
@@ -312,7 +313,7 @@ tile_set = SubResource("TileSet_80cxc")
 
 [node name="Props" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1382459935]
 z_index = 1
-tile_map_data = PackedByteArray("AACGAMj/AAABAAEAAGCGAMz/AAAAAAEAAGCCAMj/AAABAAAAAGCCAMz/AAAAAAAAAGBGALb/AAACAAMAAAA=")
+tile_map_data = PackedByteArray("AACGAMj/AAABAAEAAGCGAMz/AAAAAAEAAGCCAMj/AAABAAAAAGCCAMz/AAAAAAAAAGBGALb/AAACAAMAAAAXAAkAAAAHAAIAADAdAAsAAAAHAAEAAABWAPb/AAAHAAEAAABXAPL/AAAHAAEAAABZAPX/AAAHAAEAAABdAPT/AAAHAAEAAABbAPH/AAAHAAEAAABZAPL/AAAHAAEAAABbAPb/AAAHAAEAAGD+/w0AAAAHAAEAAAAAAA8AAAAHAAEAAFACAA4AAAAHAAEAAFAOAA8AAAAHAAEAAFAMABEAAAAHAAEAAFALAA4AAAAHAAEAAGAIAA8AAAAHAAEAAGATAA0AAAAHAAEAAGAGAAsAAAAHAAEAAFAFABMAAAAHAAEAAFAtAAcAAAAHAAEAAFAvAAYAAAAHAAEAAFBUAPf/AAAHAAEAAFBqAO3/AAAHAAEAAFBuAOr/AAAHAAEAAFBsAOz/AAAHAAEAAFBrAOr/AAAHAAEAAFB9AOH/AAAHAAEAAFCDAN3/AAAHAAEAAACOANb/AAAHAAEAAACOANT/AAAHAAEAAACOANL/AAAHAAEAAACOAND/AAAHAAEAAACOAM7/AAAHAAEAAACOAMb/AAAHAAEAAACOAMT/AAAHAAEAAGCOAMH/AAAHAAEAAGCOAL7/AAAHAAEAAGB6AOP/AAAHAAIAAAB6AOf/AAAHAAMAAAB2AOf/AAAGAAMAAAB2AOP/AAAGAAIAAABUAPP/AAAHAAEAAABXAO//AAAHAAEAAABaAO7/AAAHAAEAAGBfAO//AAAHAAEAAGBfAPj/AAAHAAEAAGBfAPL/AAAHAAEAAGBdAO//AAAHAAEAAGBYAPn/AAAHAAEAAGBiAMD/AAAKAAIAAABiALz/AAAKAAEAAAA=")
 tile_set = SubResource("TileSet_oprqm")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=733672253]
@@ -322,6 +323,10 @@ tile_set = SubResource("TileSet_sopei")
 
 [node name="DiggableTiles" parent="Environment/NavigationRegionBasic/TileMap" unique_id=999643897 instance=ExtResource("7_wcjmr")]
 tile_map_data = PackedByteArray("AAAiAOL/AAACAAEAAAAjAOL/AAACAAEAAAAkAOP/AAACAAEAAAAkAOH/AAACAAEAAAAmAOL/AAACAAEAAAAjAN//AAACAAEAAAAhAN//AAACAAEAAAAiAN7/AAACAAEAAAAjAN7/AAACAAEAAAAgAN//AAACAAEAAAAmAOD/AAACAAEAAAAlAN//AAACAAEAAAAnAN7/AAACAAEAAAAoAN//AAACAAEAAAAlAN3/AAACAAEAAAAmANz/AAACAAEAAAAnANz/AQACAAEAAAAnANv/AAACAAEAAAAnANr/AQACAAEAAAAoANr/AQACAAEAAAAoANn/AQACAAEAAAAnANn/AAACAAEAAAAnANj/AAACAAEAAAAoANj/AQACAAEAAAApANj/AQACAAEAAAApANf/AAACAAEAAAAqANf/AQACAAEAAAArANf/AQACAAEAAAAsANf/AAACAAEAAAAtANj/AQACAAEAAAAuANj/AQACAAEAAAAvANj/AQACAAEAAAAvANf/AQACAAEAAAAwANf/AQACAAEAAAAxANf/AQACAAEAAAApANz/AAACAAEAAAApANv/AAACAAEAAAApANr/AAACAAEAAAApANn/AQACAAEAAAAoANv/AQACAAEAAAAoANz/AAACAAEAAAAqANj/AQACAAEAAAAtANf/AAACAAEAAAArANj/AQACAAEAAAAqANn/AAACAAEAAAArANn/AAACAAEAAAAsANj/AQACAAEAAAAsANn/AQACAAEAAAAtANn/AQACAAEAAAAuANn/AAACAAEAAAAvANn/AAACAAEAAAAwANj/AQACAAEAAAAuANr/AAACAAEAAAAtANr/AAACAAEAAAAwANn/AAACAAEAAAAxANj/AAACAAEAAAAyANj/AAACAAEAAAAyANf/AQACAAEAAAAwANb/AQACAAEAAAAvANb/AAACAAEAAAAuANf/AQACAAEAAAAvANX/AAACAAEAAAAwANX/AAACAAEAAAAxANX/AAACAAEAAAAyANX/AAACAAEAAAAzANX/AAACAAEAAAAzANb/AAACAAEAAAA0ANb/AAACAAEAAAA0ANf/AAACAAEAAAAzANf/AAACAAEAAAAyANb/AQACAAEAAAAxANb/AQACAAEAAAAzANj/AAACAAEAAAAzANn/AAACAAEAAAAzANr/AAACAAEAAAA0ANj/AAACAAEAAAA0ANn/AAACAAEAAAA0ANr/AAACAAEAAAA1ANr/AAACAAEAAAAqAN3/AAACAAEAAAA=")
+
+[node name="StoneBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1130507526 instance=ExtResource("9_4nld8")]
+
+[node name="FleshBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=227996119 instance=ExtResource("9_4nld8")]
 
 [node name="NonDiggableTiles" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1163171344]
 tile_set = SubResource("TileSet_3vko6")
@@ -369,7 +374,8 @@ texture = SubResource("NoiseTexture2D_4bxdr")
 [node name="Enemies" type="Node2D" parent="Environment" unique_id=560303521]
 
 [node name="PlayerClone" parent="Environment/Enemies" unique_id=1788290980 instance=ExtResource("19_f7c0f")]
-position = Vector2(4594, -203)
+position = Vector2(4899.0005, -4584)
+rotation = -1.4360366
 
 [node name="Node2D" parent="Environment" unique_id=300489115 instance=ExtResource("14_vv14j")]
 position = Vector2(5763, -816)

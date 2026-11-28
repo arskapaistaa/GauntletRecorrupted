@@ -7,12 +7,14 @@
 [ext_resource type="Texture2D" uid="uid://b6w0okxjbww5u" path="res://Art/Environment/BackgroundProps.png" id="5_4t5il"]
 [ext_resource type="Texture2D" uid="uid://bh6qw36ltps2c" path="res://Art/Environment/Underground_Repeatable_Tile.png" id="6_x87fd"]
 [ext_resource type="PackedScene" uid="uid://b4e588opm2bn1" path="res://Scenes/Environment/Destroyable/DiggableTiles.tscn" id="7_guihy"]
+[ext_resource type="PackedScene" uid="uid://djpak7hkkrvkp" path="res://Scenes/Environment/TileBorders.tscn" id="8_81mhq"]
 [ext_resource type="Texture2D" uid="uid://ra0cs36l3nqn" path="res://Art/Environment/_nondiggable_placeholder.png" id="8_pdlaf"]
 [ext_resource type="PackedScene" uid="uid://x1fn74y5s3ht" path="res://Scenes/Characters/Enemy/Rat.tscn" id="9_uotxl"]
 [ext_resource type="PackedScene" uid="uid://qancgtj37kk8" path="res://Scenes/Characters/Enemy/Scitter.tscn" id="10_r5h60"]
 [ext_resource type="PackedScene" uid="uid://fpolu3ovr3ti" path="res://Scenes/Environment/Exit.tscn" id="11_o3h13"]
 [ext_resource type="PackedScene" uid="uid://ch28284riawxa" path="res://Scenes/Environment/Fog.tscn" id="12_h1nqi"]
 [ext_resource type="Shader" uid="uid://3cxnjyced5ui" path="res://Materials/Shaders/PixelatedFog.gdshader" id="13_rxnlt"]
+[ext_resource type="PackedScene" uid="uid://b1i01plpso6s3" path="res://Scenes/Environment/Destroyable/Bottle.tscn" id="14_75wyx"]
 [ext_resource type="PackedScene" uid="uid://dw87ycdqt76cg" path="res://Scenes/Characters/Enemy/Bear.tscn" id="14_qjwe3"]
 [ext_resource type="PackedScene" uid="uid://bsdr5k6msb208" path="res://Scenes/Characters/PlayerCharacter.tscn" id="22_uiao1"]
 [ext_resource type="PackedScene" uid="uid://cwpccqdv8gmmx" path="res://Scenes/Cursor.tscn" id="23_0ufs7"]
@@ -301,7 +303,14 @@ tile_map_data = PackedByteArray("AAAEABgAAAAAAAAAAAAEABkAAAAAAAAAAAAFABkAAAAAAAA
 tile_set = SubResource("TileSet_sopei")
 
 [node name="DiggableTiles" parent="Environment/NavigationRegionBasic/TileMap" unique_id=999643897 instance=ExtResource("7_guihy")]
-tile_map_data = PackedByteArray("AAD9/wAAAQACAAEAAAD+//7/AQACAAEAAAD///3/AQACAAEAAAAAAPz/AQACAAEAAAAEAPr/AQACAAEAAAAKAPr/AQACAAEAAAANAPv/AQACAAEAAAAOAPv/AQACAAEAAAAQAPz/AQACAAEAAAARAP3/AQACAAEAAAD8/wUAAQACAAEAAAD9/wYAAQACAAEAAAD7/wQAAQACAAEAAAAEAAsAAQACAAEAAAAGAAwAAQACAAEAAAAJAAwAAQACAAEAAAAKAAsAAQACAAEAAAAUAAIAAQACAAEAAAAUAAAAAQACAAEAAAAGAAMAAAACAAEAAAAGAAQAAAACAAEAAAAKAAMAAAACAAEAAAAGAP//AAACAAEAAAAFAAQAAAACAAEAAAAFAAMAAAACAAEAAAALAAMAAAACAAEAAAAMAAMAAAACAAEAAAAKAAQAAAACAAEAAAAKAAUAAAACAAEAAAA=")
+tile_map_data = PackedByteArray("AAD9/wAAAQACAAEAAAD+//7/AQACAAEAAAD///3/AQACAAEAAAAAAPz/AQACAAEAAAAEAPr/AQACAAEAAAAKAPr/AQACAAEAAAANAPv/AQACAAEAAAAOAPv/AQACAAEAAAAQAPz/AQACAAEAAAARAP3/AQACAAEAAAD8/wUAAQACAAEAAAD9/wYAAQACAAEAAAD7/wQAAQACAAEAAAAEAAsAAQACAAEAAAAGAAwAAQACAAEAAAAJAAwAAQACAAEAAAAKAAsAAQACAAEAAAAUAAIAAQACAAEAAAAUAAAAAQACAAEAAAAGAAMAAAACAAEAAAAGAAQAAQACAAEAAAAKAAMAAQACAAEAAAAGAP//AAACAAEAAAAFAAQAAAACAAEAAAAFAAMAAQACAAEAAAALAAMAAAACAAEAAAAMAAMAAQACAAEAAAAKAAQAAAACAAEAAAAKAAUAAQACAAEAAAAKAP//AQACAAEAAAA=")
+
+[node name="StoneBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1130507526 node_paths=PackedStringArray("_tileset") instance=ExtResource("8_81mhq")]
+_tileset = NodePath("../TileMapLayer")
+
+[node name="FleshBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1841767082 node_paths=PackedStringArray("_tileset") instance=ExtResource("8_81mhq")]
+_tileset = NodePath("../TileMapLayer")
+_tileMaterial = 1
 
 [node name="NonDiggableTiles" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1163171344]
 tile_set = SubResource("TileSet_3vko6")
@@ -344,6 +353,12 @@ scale = Vector2(110.87891, 82.9375)
 texture = SubResource("NoiseTexture2D_4bxdr")
 
 [node name="Destroyables" type="Node2D" parent="Environment" unique_id=508917312]
+
+[node name="Bottle" parent="Environment/Destroyables" unique_id=1254847722 instance=ExtResource("14_75wyx")]
+position = Vector2(1444, 95)
+
+[node name="Bottle2" parent="Environment/Destroyables" unique_id=522746236 instance=ExtResource("14_75wyx")]
+position = Vector2(2014, 816)
 
 [node name="Enemies" type="Node2D" parent="Environment" unique_id=560303521]
 
