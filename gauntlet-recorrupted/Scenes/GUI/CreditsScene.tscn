@@ -10,7 +10,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Names:position")
+tracks/0/path = NodePath("CreditsText:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -26,7 +26,7 @@ length = 60.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Names:position")
+tracks/0/path = NodePath("CreditsText:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -86,7 +86,7 @@ rotation = -1.5707964
 scale = Vector2(1, 0.886377)
 texture = SubResource("NoiseTexture2D_tqsv4")
 
-[node name="Names" type="VBoxContainer" parent="." unique_id=667341912]
+[node name="CreditsText" type="VBoxContainer" parent="." unique_id=667341912]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -95,28 +95,78 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -96.0
 offset_top = 181.0
-offset_right = 96.0
-offset_bottom = 1172.0002
+offset_right = 127.0
+offset_bottom = 2021.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 32
 
-[node name="3" type="VBoxContainer" parent="Names" unique_id=1519738167]
+[node name="1" type="VBoxContainer" parent="CreditsText" unique_id=1519738167]
 layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="What" type="Label" parent="Names/3" unique_id=2088879197]
+[node name="What" type="Label" parent="CreditsText/1" unique_id=2088879197]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_font_sizes/font_size = 16
-text = "Player programmer"
+text = "Programmers"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Who" type="Label" parent="Names/3" unique_id=2137626159]
+[node name="Who" type="Label" parent="CreditsText/1" unique_id=2137626159]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_font_sizes/font_size = 20
+text = "Arska Koskinen
+Joonas Björninen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="2" type="VBoxContainer" parent="CreditsText" unique_id=671571336]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="What" type="Label" parent="CreditsText/2" unique_id=369496492]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_font_sizes/font_size = 16
+text = "Artists"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Who" type="Label" parent="CreditsText/2" unique_id=286624040]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_font_sizes/font_size = 20
+text = "Otso Jämbäck
+Veera Niemi
+Valtteri Nissinen
+Yulyan"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="3" type="VBoxContainer" parent="CreditsText" unique_id=1374034563]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="What" type="Label" parent="CreditsText/3" unique_id=583055008]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_font_sizes/font_size = 16
+text = "Player Character Programming"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Who" type="Label" parent="CreditsText/3" unique_id=618808699]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
 theme_override_font_sizes/font_size = 20
@@ -124,22 +174,46 @@ text = "Arska Koskinen"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="5" type="VBoxContainer" parent="Names" unique_id=671571336]
+[node name="4" type="VBoxContainer" parent="CreditsText" unique_id=932980425]
 layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="What" type="Label" parent="Names/5" unique_id=369496492]
+[node name="What" type="Label" parent="CreditsText/4" unique_id=1104993461]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_font_sizes/font_size = 16
-text = "Systems programmer"
+text = "Player Character Design"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Who" type="Label" parent="Names/5" unique_id=286624040]
+[node name="Who" type="Label" parent="CreditsText/4" unique_id=1960310704]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_font_sizes/font_size = 20
+text = "Yulyan
+Otso Jämbäck"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="5" type="VBoxContainer" parent="CreditsText" unique_id=965698859]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="What" type="Label" parent="CreditsText/5" unique_id=174605162]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_font_sizes/font_size = 16
+text = "Enemy Programming"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Who" type="Label" parent="CreditsText/5" unique_id=1064731631]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
 theme_override_font_sizes/font_size = 20
@@ -147,99 +221,22 @@ text = "Joonas Björninen"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="2" type="VBoxContainer" parent="Names" unique_id=965698859]
+[node name="6" type="VBoxContainer" parent="CreditsText" unique_id=1547710130]
 layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="What" type="Label" parent="Names/2" unique_id=174605162]
+[node name="What" type="Label" parent="CreditsText/6" unique_id=62701762]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_font_sizes/font_size = 16
-text = "Enemy Behaviour Specialist"
+text = "Enemy Design"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Who" type="Label" parent="Names/2" unique_id=1064731631]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
-theme_override_font_sizes/font_size = 20
-text = "Joonas Björninen"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="4" type="VBoxContainer" parent="Names" unique_id=1374034563]
-layout_mode = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="What2" type="Label" parent="Names/4" unique_id=583055008]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
-theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 0
-theme_override_font_sizes/font_size = 16
-text = "Digging specialist"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Who2" type="Label" parent="Names/4" unique_id=618808699]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
-theme_override_font_sizes/font_size = 20
-text = "Arska Koskinen"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="1" type="VBoxContainer" parent="Names" unique_id=616192140]
-layout_mode = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="What2" type="Label" parent="Names/1" unique_id=1942247256]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
-theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 0
-theme_override_font_sizes/font_size = 16
-text = "UI programmer"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Who2" type="Label" parent="Names/1" unique_id=1492133658]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
-theme_override_font_sizes/font_size = 20
-text = "Joonas Björninen"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Who3" type="Label" parent="Names/1" unique_id=757739243]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
-theme_override_font_sizes/font_size = 20
-text = "Arska Koskinen"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="6" type="VBoxContainer" parent="Names" unique_id=932980425]
-layout_mode = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="What2" type="Label" parent="Names/6" unique_id=1104993461]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
-theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 0
-theme_override_font_sizes/font_size = 16
-text = "Character Artist"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Who2" type="Label" parent="Names/6" unique_id=1960310704]
+[node name="Who" type="Label" parent="CreditsText/6" unique_id=1510286876]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
 theme_override_font_sizes/font_size = 20
@@ -247,38 +244,215 @@ text = "Otso Jämbäck"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Who3" type="Label" parent="Names/6" unique_id=342889621]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
-theme_override_font_sizes/font_size = 20
-text = "Yulyan Möschl"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="7" type="VBoxContainer" parent="Names" unique_id=893627125]
+[node name="7" type="VBoxContainer" parent="CreditsText" unique_id=1768973585]
 layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="What2" type="Label" parent="Names/7" unique_id=222063985]
+[node name="What" type="Label" parent="CreditsText/7" unique_id=377710040]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_font_sizes/font_size = 16
-text = "Environment artist"
+text = "Systems Programming"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Who2" type="Label" parent="Names/7" unique_id=138157809]
+[node name="Who" type="Label" parent="CreditsText/7" unique_id=523377516]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
 theme_override_font_sizes/font_size = 20
-text = "Otso Jämbäck"
+text = "Joonas Björninen"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Who3" type="Label" parent="Names/7" unique_id=701867869]
+[node name="8" type="VBoxContainer" parent="CreditsText" unique_id=57986265]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="What" type="Label" parent="CreditsText/8" unique_id=195637415]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_font_sizes/font_size = 16
+text = "Controls & Input"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Who" type="Label" parent="CreditsText/8" unique_id=927534115]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_font_sizes/font_size = 20
+text = "Arska Koskinen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="9" type="VBoxContainer" parent="CreditsText" unique_id=616192140]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="What" type="Label" parent="CreditsText/9" unique_id=1942247256]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_font_sizes/font_size = 16
+text = "UI Programming"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Who" type="Label" parent="CreditsText/9" unique_id=1492133658]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_font_sizes/font_size = 20
+text = "Joonas Björninen
+Arska Koskinen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="10" type="VBoxContainer" parent="CreditsText" unique_id=1126881887]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="What" type="Label" parent="CreditsText/10" unique_id=978738488]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_font_sizes/font_size = 16
+text = "UI Design"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Who" type="Label" parent="CreditsText/10" unique_id=1416615461]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_font_sizes/font_size = 20
+text = "Veera Niemi
+Otso Jämbäck"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="11" type="VBoxContainer" parent="CreditsText" unique_id=893627125]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="What" type="Label" parent="CreditsText/11" unique_id=222063985]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_font_sizes/font_size = 16
+text = "Environment Programming"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Who" type="Label" parent="CreditsText/11" unique_id=138157809]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_font_sizes/font_size = 20
+text = "Joonas Björninen
+Arska Koskinen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="12" type="VBoxContainer" parent="CreditsText" unique_id=740375108]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="What" type="Label" parent="CreditsText/12" unique_id=459037099]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_font_sizes/font_size = 16
+text = "Environment Design"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Who" type="Label" parent="CreditsText/12" unique_id=219421542]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_font_sizes/font_size = 20
+text = "Otso Jämbäck
+Valtteri Nissinen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="13" type="VBoxContainer" parent="CreditsText" unique_id=1991197528]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="What" type="Label" parent="CreditsText/13" unique_id=1990698542]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_font_sizes/font_size = 16
+text = "Level Design"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Who" type="Label" parent="CreditsText/13" unique_id=1693834320]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_font_sizes/font_size = 20
+text = "Otso Jämbäck
+Joonas Björninen
+Arska Koskinen
+Yulyan
+Valtteri Nissinen
+Veera Niemi"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="14" type="VBoxContainer" parent="CreditsText" unique_id=1472173946]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="What" type="Label" parent="CreditsText/14" unique_id=365939539]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_font_sizes/font_size = 16
+text = "Prop Design"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Who" type="Label" parent="CreditsText/14" unique_id=933103215]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_font_sizes/font_size = 20
+text = "Veera Niemi"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="15" type="VBoxContainer" parent="CreditsText" unique_id=503476108]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="What" type="Label" parent="CreditsText/15" unique_id=1864045452]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_font_sizes/font_size = 16
+text = "Cutscenes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Who" type="Label" parent="CreditsText/15" unique_id=1081241920]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
 theme_override_font_sizes/font_size = 20
@@ -286,120 +460,56 @@ text = "Valtteri Nissinen"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="10" type="VBoxContainer" parent="Names" unique_id=1126881887]
+[node name="16" type="VBoxContainer" parent="CreditsText" unique_id=645035427]
 layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="What2" type="Label" parent="Names/10" unique_id=978738488]
+[node name="What" type="Label" parent="CreditsText/16" unique_id=1302657053]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_font_sizes/font_size = 16
-text = "UI artist"
+text = "Audio"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Who2" type="Label" parent="Names/10" unique_id=1416615461]
+[node name="Who" type="Label" parent="CreditsText/16" unique_id=1284737773]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
 theme_override_font_sizes/font_size = 20
-text = "Veera Niemi"
+text = "Jaakko Kuorikoski
+Joonas Björninen"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Who3" type="Label" parent="Names/10" unique_id=313462485]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
-theme_override_font_sizes/font_size = 20
-text = "Otso Jämbäck"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="9" type="VBoxContainer" parent="Names" unique_id=1472173946]
+[node name="17" type="VBoxContainer" parent="CreditsText" unique_id=759027479]
 layout_mode = 2
 theme_override_constants/separation = 4
 alignment = 1
 
-[node name="What2" type="Label" parent="Names/9" unique_id=365939539]
+[node name="What" type="Label" parent="CreditsText/17" unique_id=69335259]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_font_sizes/font_size = 16
-text = "Prop artist"
+text = "Special Thanks"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Who2" type="Label" parent="Names/9" unique_id=933103215]
+[node name="Who" type="Label" parent="CreditsText/17" unique_id=977586657]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
 theme_override_font_sizes/font_size = 20
-text = "Veera Niemi"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="8" type="VBoxContainer" parent="Names" unique_id=759027479]
-layout_mode = 2
-theme_override_constants/separation = 4
-alignment = 1
-
-[node name="What2" type="Label" parent="Names/8" unique_id=69335259]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
-theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 0
-theme_override_font_sizes/font_size = 16
-text = "SPECIAL THANKS"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Who2" type="Label" parent="Names/8" unique_id=977586657]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
-theme_override_font_sizes/font_size = 20
-text = "Sami Kojo"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Who3" type="Label" parent="Names/8" unique_id=118803349]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
-theme_override_font_sizes/font_size = 20
-text = "Pasi Pekkanen"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Who4" type="Label" parent="Names/8" unique_id=1532662891]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
-theme_override_font_sizes/font_size = 20
-text = "Antti Perälä"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Who5" type="Label" parent="Names/8" unique_id=2051785269]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
-theme_override_font_sizes/font_size = 20
-text = "Toni Pippola"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Who7" type="Label" parent="Names/8" unique_id=1270132509]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
-theme_override_font_sizes/font_size = 20
-text = "Friends & Family"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Who6" type="Label" parent="Names/8" unique_id=2120676141]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
-theme_override_font_sizes/font_size = 20
-text = "Paavo"
+text = "Sami Kojo
+Pasi Pekkanen
+Antti Perälä
+Toni Pippola
+Gareth Noyce
+Friends & Family
+Paavo"
 horizontal_alignment = 1
 vertical_alignment = 1
 
