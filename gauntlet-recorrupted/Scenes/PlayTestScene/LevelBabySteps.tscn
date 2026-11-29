@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b3rbnnkywu7gn" path="res://Scenes/Spawners/TickSpawner.tscn" id="2_dr4s0"]
 [ext_resource type="Texture2D" uid="uid://jukmbnlgigvc" path="res://Art/Environment/ArtTileGround.png" id="3_ij1y3"]
 [ext_resource type="Texture2D" uid="uid://bp0b87y8awcy7" path="res://Art/Environment/ArtTileGroundConnect.png" id="4_jrknl"]
+[ext_resource type="Texture2D" uid="uid://b8m6v4fq5v0vj" path="res://Art/Environment/BackgroundProps2.png" id="6_a7w64"]
 [ext_resource type="Texture2D" uid="uid://b6w0okxjbww5u" path="res://Art/Environment/BackgroundProps.png" id="6_sodd5"]
 [ext_resource type="Texture2D" uid="uid://bh6qw36ltps2c" path="res://Art/Environment/Underground_Repeatable_Tile.png" id="7_emo2s"]
 [ext_resource type="Texture2D" uid="uid://df46hkj27ti4" path="res://Art/Environment/ArtTileWall.png" id="7_l12fg"]
@@ -18,6 +19,10 @@
 [ext_resource type="PackedScene" uid="uid://gifefan8xsv7" path="res://Scenes/Characters/Enemy/Baby.tscn" id="15_1pnih"]
 [ext_resource type="PackedScene" uid="uid://dfavr87xu6e8m" path="res://Scenes/Characters/Enemy/Adult.tscn" id="16_f5bnd"]
 [ext_resource type="PackedScene" uid="uid://4gswrml3a4rk" path="res://Scenes/Environment/Destroyable/Barrel.tscn" id="17_bdqn0"]
+[ext_resource type="PackedScene" uid="uid://cwjmukqrwluuh" path="res://Scenes/Environment/Destroyable/Eye.tscn" id="21_ak3tc"]
+[ext_resource type="PackedScene" uid="uid://b1i01plpso6s3" path="res://Scenes/Environment/Destroyable/Bottle.tscn" id="22_i8irj"]
+[ext_resource type="PackedScene" uid="uid://sh2l5n4u772q" path="res://Scenes/Environment/Destroyable/BarrelGoo.tscn" id="23_q06vh"]
+[ext_resource type="PackedScene" uid="uid://cewpyolgacg1d" path="res://Scenes/Environment/Bed.tscn" id="24_lcbdk"]
 [ext_resource type="PackedScene" uid="uid://ch28284riawxa" path="res://Scenes/Environment/Fog.tscn" id="24_oq8w4"]
 [ext_resource type="Shader" uid="uid://3cxnjyced5ui" path="res://Materials/Shaders/PixelatedFog.gdshader" id="25_84j6c"]
 [ext_resource type="PackedScene" uid="uid://fpolu3ovr3ti" path="res://Scenes/Environment/Exit.tscn" id="31_8011c"]
@@ -173,9 +178,62 @@ texture_region_size = Vector2i(256, 256)
 10:3/0 = 0
 11:3/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cqtmy"]
+texture = ExtResource("6_a7w64")
+texture_region_size = Vector2i(256, 256)
+2:0/0 = 0
+3:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+0:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+11:0/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+0:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+5:1/0 = 0
+11:3/0 = 0
+11:2/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+10:0/0 = 0
+1:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_oprqm"]
 tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetAtlasSource_76byb")
+sources/1 = SubResource("TileSetAtlasSource_cqtmy")
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_fvt2s"]
 polygon = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
@@ -1034,7 +1092,7 @@ tile_set = SubResource("TileSet_80cxc")
 
 [node name="Props" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1382459935]
 z_index = 1
-tile_map_data = PackedByteArray("AADt/wcAAAACAAMAAADk/+H/AAACAAIAAAD+/w4AAAAEAAEAAAADAB8AAAADAAMAAADh/z0AAAAAAAIAAADl/z0AAAABAAIAAADh/0EAAAAAAAMAAADl/0EAAAABAAMAAADl/z4AAAAAAAIAAFDl/0IAAAABAAIAAFDh/0IAAAABAAMAAFDh/z4AAAAAAAMAAFDk/z0AAAAJAAIAAADg/z8AAAAJAAIAAGDi/0QAAAAJAAIAADDn/0MAAAADAAMAAADj/zoAAAADAAMAAAA=")
+tile_map_data = PackedByteArray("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")
 tile_set = SubResource("TileSet_oprqm")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=733672253]
@@ -1056,13 +1114,14 @@ _tileset = NodePath("../DiggableTiles")
 
 [node name="FleshBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=227996119 node_paths=PackedStringArray("_tileset") instance=ExtResource("9_fulsy")]
 tile_set = SubResource("TileSet_84xmd")
-_tileset = NodePath("../DiggableTiles")
 _tileMaterial = 1
+_tileset = NodePath("../DiggableTiles")
 
 [node name="NonDiggableTiles" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1163171344]
 tile_set = SubResource("TileSet_3vko6")
 
 [node name="NavigationRegionWurm" type="NavigationRegion2D" parent="Environment" unique_id=1225948905]
+visible = false
 position = Vector2(730, -2177)
 navigation_polygon = SubResource("NavigationPolygon_2n7st")
 navigation_layers = 2
@@ -1105,24 +1164,52 @@ texture = SubResource("NoiseTexture2D_4bxdr")
 
 [node name="Barrel" parent="Environment/Destroyables" unique_id=1254847722 instance=ExtResource("17_bdqn0")]
 position = Vector2(-1924, 687)
+rotation = -2.0612338
 
 [node name="Barrel2" parent="Environment/Destroyables" unique_id=564173038 instance=ExtResource("17_bdqn0")]
 position = Vector2(-2110, 494)
 
 [node name="Barrel3" parent="Environment/Destroyables" unique_id=202305615 instance=ExtResource("17_bdqn0")]
 position = Vector2(-1921, 354)
+rotation = 2.2619467
 
 [node name="Barrel4" parent="Environment/Destroyables" unique_id=1762319015 instance=ExtResource("17_bdqn0")]
 position = Vector2(-2505, 707)
+rotation = -2.7646015
 
 [node name="Barrel5" parent="Environment/Destroyables" unique_id=1847212717 instance=ExtResource("17_bdqn0")]
 position = Vector2(-1956, 1181)
 
 [node name="Barrel6" parent="Environment/Destroyables" unique_id=62178547 instance=ExtResource("17_bdqn0")]
 position = Vector2(-1962, 927)
+rotation = -1.5707964
 
 [node name="Barrel7" parent="Environment/Destroyables" unique_id=1416175979 instance=ExtResource("17_bdqn0")]
 position = Vector2(-2079, 1650)
+
+[node name="Eye" parent="Environment/Destroyables" unique_id=354279181 instance=ExtResource("21_ak3tc")]
+position = Vector2(3588, -1722)
+
+[node name="Eye2" parent="Environment/Destroyables" unique_id=1142776581 instance=ExtResource("21_ak3tc")]
+position = Vector2(4206, -1276)
+rotation = 1.3264502
+
+[node name="Bottle" parent="Environment/Destroyables" unique_id=802451325 instance=ExtResource("22_i8irj")]
+position = Vector2(-1400, 1267)
+
+[node name="Bottle2" parent="Environment/Destroyables" unique_id=778998085 instance=ExtResource("22_i8irj")]
+position = Vector2(-1304, 1405)
+rotation = -1.558579
+
+[node name="Barrel8" parent="Environment/Destroyables" unique_id=1690983965 instance=ExtResource("17_bdqn0")]
+position = Vector2(-394, 1393)
+
+[node name="BarrelGoo" parent="Environment/Destroyables" unique_id=561902516 instance=ExtResource("23_q06vh")]
+position = Vector2(-2144, 1389)
+rotation = -1.2653637
+
+[node name="Node2D" parent="Environment/Destroyables" unique_id=1401644319 instance=ExtResource("24_lcbdk")]
+position = Vector2(-609, 467)
 
 [node name="Enemies" type="Node2D" parent="Environment" unique_id=560303521]
 
@@ -1203,6 +1290,7 @@ position = Vector2(3093, 389)
 rotation = -3.007104
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1322107412]
+visible = false
 color = Color(0.48178947, 0.48178947, 0.48178947, 1)
 
 [node name="Player" parent="." unique_id=1111194495 node_paths=PackedStringArray("DiggableTiles", "CustomCursor") instance=ExtResource("32_fn36s")]
