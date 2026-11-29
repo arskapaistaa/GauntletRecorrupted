@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://wkjv4ym7sb7n"]
 
 [ext_resource type="Script" uid="uid://cid7tt8h405k" path="res://Scripts/UI/PlayerCloneDiedScene.cs" id="1_5j8lr"]
-[ext_resource type="VideoStream" uid="uid://xnuekkolayyr" path="res://Art/Cutscenes/RevealAnimation.ogv" id="2_5j8lr"]
+[ext_resource type="VideoStream" uid="uid://5dxyd3h6wdx4" path="res://Art/Cutscenes/RevealAnimation (1).ogv" id="2_5j8lr"]
 
 [node name="PlayerCloneDiedScene" type="Control" unique_id=1738517671 node_paths=PackedStringArray("_video")]
 layout_mode = 3
