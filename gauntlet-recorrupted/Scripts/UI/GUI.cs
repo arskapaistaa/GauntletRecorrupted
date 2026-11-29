@@ -221,11 +221,7 @@ public partial class GUI : Control
 
 	private void OnExitReady()
     {
-<<<<<<< HEAD
 		if (_exitIndicatorBumped == null)
-=======
-       	if (_exitIndicator == null)
->>>>>>> main
 		{
 			GD.PrintErr("GUI is missing Exit Indicator");
 		}
