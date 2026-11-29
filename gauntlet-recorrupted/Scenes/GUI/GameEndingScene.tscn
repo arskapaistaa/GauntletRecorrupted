@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b83ewn235dcs8"]
 
 [ext_resource type="Script" uid="uid://e7qyydfprrjg" path="res://Scripts/UI/GameEndingScene.cs" id="1_clk65"]
-[ext_resource type="VideoStream" uid="uid://bsakkoweke3qj" path="res://Art/Cutscenes/HellsWellStartingIntroFinalFinal.ogv" id="2_v81n3"]
+[ext_resource type="VideoStream" uid="uid://slwnqdlqqts8" path="res://Art/Cutscenes/EndingAnimationPlaceholder.ogv" id="2_b1317"]
 [ext_resource type="Theme" uid="uid://betifo50ocmef" path="res://Theme/Title.tres" id="3_b1317"]
 [ext_resource type="Texture2D" uid="uid://y6gj40nhkjik" path="res://Art/UserInterface/Kills.png" id="4_b1317"]
 [ext_resource type="PackedScene" uid="uid://cletpwf7c6kab" path="res://Scenes/GUI/MainMenuFog.tscn" id="5_a8355"]
@@ -117,7 +117,8 @@ ratio = 1.7778
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Video" unique_id=1867128672]
 layout_mode = 2
-stream = ExtResource("2_v81n3")
+stream = ExtResource("2_b1317")
+volume_db = -6.39
 autoplay = true
 expand = true
 
