@@ -32,8 +32,6 @@
 [ext_resource type="PackedScene" uid="uid://dlx6idtihed6y" path="res://Scenes/GUI/GUI.tscn" id="31_ld8ag"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_sp5nc"]
-vertices = PackedVector2Array(6850, 5952, 6850, 6384, 6594, 6384, 6162, 5952, 6162, 6640, 6594, 6640, 6082, 5360, 3602, 5360, 3602, 3136, 6082, 3136, 6850, 5360, 6418, 5360, 6418, 4160, 6850, 4160, 8642, 5360, 7186, 5360, 7186, 4928, 8642, 4928, 9410, 5360, 8978, 5360, 8978, 4928, 9410, 4928, 10178, 5360, 9746, 5360, 9746, 4928, 10178, 4928, 7618, 4592, 7186, 4592, 7186, 3136, 7618, 3136, 9410, 4592, 7954, 4592, 7954, 3136, 9410, 3136, 9773.602, 4467.0625, 10021.992, 4592, 9746, 4592, 9746, 4160, 9899.43, 4216.922, 10178, 4160, 10149.57, 4342.75, 10178, 4592, 10024.18, 4592, 6850, 3824, 6418, 3824, 6418, 3136, 6850, 3136, 10178, 3824, 9746, 3824, 9746, 3136, 10178, 3136, 4290, 2800, 786, 2800, 786, 1856, 4290, 1856, 5570, 2800, 4626, 2800, 4626, 1856, 5570, 1856, 6850, 2800, 5906, 2800, 5906, 1088, 6850, 1088, 7618, 2800, 7186, 2800, 7186, 2368, 7618, 2368, 8642, 2800, 7954, 2800, 7954, 2368, 8642, 2368, 10178, 2800, 8978, 2800, 8978, 2368, 10178, 2368, 450, 2544, 18, 2544, 18, 576, 450, 576, 9154, 752, 8722, 752, 8722, 320, 9154, 320, 3522, 1520, 786, 1520, 786, -448, 3522, -448, 5570, 1520, 3858, 1520, 3858, -192, 5570, -192, 6082, 752, 5906, 752, 5906, 320, 6082, 320, 6850, 752, 6418, 752, 6418, 320, 6850, 320, 6850, -16, 5906, -16, 5906, -448, 6850, -448, 5570, -528, 3858, -528, 3858, -1216, 5570, -1216, -318, -784, -750, -784, -750, -960, -318, -960, 1986, -784, 786, -784, 786, -1984, 1986, -1984, 2754, -784, 2322, -784, 2322, -1216, 2754, -1216, 3522, -784, 3090, -784, 3090, -1216, 3522, -1216, 6850, -784, 5906, -784, 5906, -960, 6850, -960, 6850, -1296, 5906, -1296, 5906, -1984, 6850, -1984, 8386, -1296, 7186, -1296, 7186, -1984, 8386, -1984, 10178, -1296, 8722, -1296, 8722, -1984, 10178, -1984, 11202, -1296, 10514, -1296, 10514, -1984, 11202, -1984, 2498, -1552, 2322, -1552, 2322, -1984, 2498, -1984, 4802, -1552, 2834, -1552, 2834, -1984, 4802, -1984, 5570, -1552, 5138, -1552, 5138, -1984, 5570, -1984, 6850, -2320, 5906, -2320, 5906, -3264, 6850, -3264, 10178, -960, 10178, 2032, 9490, 1088, 9490, -16, 7186, 2032, 8386, 1088, 7186, -960, 8386, -16, 2198.539, 4703.9297, 3266, 3136, 3266, 5360, 2137.2188, 4977.133, 786, 3136, 1925.3281, 4642.6094, 786, 5360, 1864.0078, 4915.8203)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 3, 2, 5), PackedInt32Array(6, 7, 8, 9), PackedInt32Array(10, 11, 12, 13), PackedInt32Array(14, 15, 16, 17), PackedInt32Array(18, 19, 20, 21), PackedInt32Array(22, 23, 24, 25), PackedInt32Array(26, 27, 28, 29), PackedInt32Array(30, 31, 32, 33), PackedInt32Array(34, 35, 36), PackedInt32Array(34, 36, 37), PackedInt32Array(38, 34, 37), PackedInt32Array(38, 37, 39), PackedInt32Array(40, 38, 39), PackedInt32Array(40, 39, 41), PackedInt32Array(40, 41, 42), PackedInt32Array(43, 44, 45, 46), PackedInt32Array(47, 48, 49, 50), PackedInt32Array(51, 52, 53, 54), PackedInt32Array(55, 56, 57, 58), PackedInt32Array(59, 60, 61, 62), PackedInt32Array(63, 64, 65, 66), PackedInt32Array(67, 68, 69, 70), PackedInt32Array(71, 72, 73, 74), PackedInt32Array(75, 76, 77, 78), PackedInt32Array(79, 80, 81, 82), PackedInt32Array(83, 84, 85, 86), PackedInt32Array(87, 88, 89, 90), PackedInt32Array(91, 92, 93, 94), PackedInt32Array(95, 96, 97, 98), PackedInt32Array(99, 100, 101, 102), PackedInt32Array(103, 104, 105, 106), PackedInt32Array(107, 108, 109, 110), PackedInt32Array(111, 112, 113, 114), PackedInt32Array(115, 116, 117, 118), PackedInt32Array(119, 120, 121, 122), PackedInt32Array(123, 124, 125, 126), PackedInt32Array(127, 128, 129, 130), PackedInt32Array(131, 132, 133, 134), PackedInt32Array(135, 136, 137, 138), PackedInt32Array(139, 140, 141, 142), PackedInt32Array(143, 144, 145, 146), PackedInt32Array(147, 148, 149, 150), PackedInt32Array(151, 152, 153, 154), PackedInt32Array(155, 156, 157, 158), PackedInt32Array(159, 160, 161, 162), PackedInt32Array(161, 160, 163, 164), PackedInt32Array(164, 163, 165, 166), PackedInt32Array(166, 165, 159, 162), PackedInt32Array(167, 168, 169, 170), PackedInt32Array(171, 168, 167, 172), PackedInt32Array(173, 171, 172, 174), PackedInt32Array(169, 173, 174, 170)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-2742, -5080, 13542, -4702, 13565, 8121, -2647, 8397)])
 agent_radius = 40.0
 
@@ -880,9 +878,11 @@ tile_map_data = PackedByteArray("AADx//r/AQACAAEAAADx/wgAAQACAAEAAADx/wkAAQACAAE
 tile_set = SubResource("TileSet_3vko6")
 
 [node name="StoneConnect" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1130507526 node_paths=PackedStringArray("_tileset") instance=ExtResource("10_fhvn6")]
+z_index = 6
 _tileset = NodePath("../DiggableTiles")
 
 [node name="FleshConnect" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1808250631 node_paths=PackedStringArray("_tileset") instance=ExtResource("10_fhvn6")]
+z_index = 6
 _tileset = NodePath("../DiggableTiles")
 _tileMaterial = 1
 
@@ -1169,6 +1169,7 @@ position = Vector2(8460, 4340)
 rotation = 3.1404202
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1322107412]
+visible = false
 color = Color(0.48178947, 0.48178947, 0.48178947, 1)
 
 [node name="Player" parent="." unique_id=1111194495 node_paths=PackedStringArray("DiggableTiles", "CustomCursor") instance=ExtResource("29_gdjf7")]
