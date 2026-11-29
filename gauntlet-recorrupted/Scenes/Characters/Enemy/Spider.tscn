@@ -171,7 +171,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Walk",
-"speed": 3.0
+"speed": 9.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_26j5x"]
@@ -241,10 +241,8 @@ FromIdleToState = 2
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=624132966]
 material = ExtResource("3_tlmfb")
 sprite_frames = SubResource("SpriteFrames_13vbl")
-animation = &"Attack"
+animation = &"Walk"
 autoplay = "Idle"
-frame = 4
-frame_progress = 1.0
 
 [node name="CharacterCollision" type="CollisionShape2D" parent="." unique_id=1210553099]
 rotation = -1.5707964
