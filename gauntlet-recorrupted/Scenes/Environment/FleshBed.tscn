@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bfiggsmp6wvca"]
+
+[ext_resource type="Texture2D" uid="uid://cin5bk8eg1fgd" path="res://Art/Environment/FleshBed.png" id="1_hyind"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plhvl"]
+size = Vector2(618, 353)
+
+[node name="Node2D" type="StaticBody2D" unique_id=1401644319]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=280718724]
+rotation = 0.2268928
+texture = ExtResource("1_hyind")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1191230713]
+position = Vector2(-6, -2)
+shape = SubResource("RectangleShape2D_plhvl")
