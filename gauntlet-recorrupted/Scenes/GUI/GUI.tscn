@@ -266,7 +266,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cfvno")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Opening",
 "speed": 5.0
 }]
@@ -483,8 +483,8 @@ Revolver = NodePath("Revolver")
 Shotgun = NodePath("Shotgun")
 _revolverAmmoSprite = NodePath("Revolver/TextureRect/RevolverAmmo")
 _shotgunAmmoSprite = NodePath("Shotgun/TextureRect/ShotgunAmmo")
-_exitOpenParticles = NodePath("")
-_exitOpenParticlesSmall = NodePath("")
+_exitOpenParticles = NodePath("Exit/ExitIndicatorBumped/Particles")
+_exitOpenParticlesSmall = NodePath("Exit/ExitIndicatorBumped/ParticlesSmall")
 
 [node name="TextureRect" type="TextureRect" parent="GUI" unique_id=2073629210]
 layout_mode = 0
@@ -560,9 +560,7 @@ animation = &"Opening"
 [node name="ExitIndicatorBumped" type="AnimatedSprite2D" parent="GUI/Exit" unique_id=1636551941]
 position = Vector2(24, 45)
 sprite_frames = SubResource("SpriteFrames_b8td4")
-animation = &"Closed"
-frame = 2
-frame_progress = 0.07924901
+animation = &"Opening"
 
 [node name="GoosebumpEyes" type="AnimatedSprite2D" parent="GUI/Exit/ExitIndicatorBumped" unique_id=882886170]
 sprite_frames = SubResource("SpriteFrames_0bbjp")

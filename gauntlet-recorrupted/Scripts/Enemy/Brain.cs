@@ -270,9 +270,14 @@ public partial class Brain : Node
 	/// <param name="state">The next state</param>
 	public void SetCurrentState(State state)
 	{
+		if (CurrentState == State.Defeat)
+		{
+			return;
+		}
+
 		if (_isBehaviourRandomized)
 		{
-			if (AfterThisStateGetRandomizedList.Contains(CurrentState))
+			if (state != State.Defeat && AfterThisStateGetRandomizedList.Contains(CurrentState))
 			{
 				state = RandomizedState();
 			}
