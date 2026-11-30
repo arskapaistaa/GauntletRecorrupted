@@ -279,7 +279,8 @@ position = Vector2(4, -7)
 sprite_frames = SubResource("SpriteFrames_kxvjs")
 animation = &"Defeat"
 autoplay = "Idle"
-frame_progress = 0.27311543
+frame = 4
+frame_progress = 0.9283726
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=518760545]
 shape = SubResource("CapsuleShape2D_bfutn")

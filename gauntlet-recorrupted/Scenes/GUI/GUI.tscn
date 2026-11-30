@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bomdb4be3gg7a" path="res://Scenes/PlayTestScene/PauseMenu.tscn" id="2_17j7b"]
 [ext_resource type="Texture2D" uid="uid://d0r62pe33mx2o" path="res://Art/UserInterface/HeartHealthbar.png" id="3_e1ed1"]
 [ext_resource type="PackedScene" uid="uid://c5ayn855gwmmj" path="res://Scenes/PlayTestScene/DeathMenu.tscn" id="3_n3sgb"]
-[ext_resource type="Texture2D" uid="uid://c0f7s1d4ldcy7" path="res://Art/UserInterface/ArtUiExit.png" id="3_nkhw3"]
 [ext_resource type="Theme" uid="uid://ds6x7gmdv38w1" path="res://Theme/DefaultTheme.tres" id="4_234st"]
 [ext_resource type="Texture2D" uid="uid://djnutyln1yhif" path="res://Art/UserInterface/RevolverAmmoBase.png" id="5_nkhw3"]
 [ext_resource type="PackedScene" uid="uid://cw4mey2oa0yje" path="res://Scenes/Particles/ExitParticles.tscn" id="6_bbnj7"]
@@ -50,115 +49,6 @@ animations = [{
 }],
 "loop": 2,
 "name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ga83m"]
-atlas = ExtResource("3_nkhw3")
-region = Rect2(0, 0, 94, 94)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rc3oj"]
-atlas = ExtResource("3_nkhw3")
-region = Rect2(94, 0, 94, 94)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nxkp4"]
-atlas = ExtResource("3_nkhw3")
-region = Rect2(188, 0, 94, 94)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rea8g"]
-atlas = ExtResource("3_nkhw3")
-region = Rect2(94, 94, 94, 94)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_c82cv"]
-atlas = ExtResource("3_nkhw3")
-region = Rect2(188, 94, 94, 94)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5tl2s"]
-atlas = ExtResource("3_nkhw3")
-region = Rect2(282, 94, 94, 94)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_aul4t"]
-atlas = ExtResource("3_nkhw3")
-region = Rect2(376, 94, 94, 94)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_i3rc6"]
-atlas = ExtResource("3_nkhw3")
-region = Rect2(188, 0, 94, 94)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1d3ul"]
-atlas = ExtResource("3_nkhw3")
-region = Rect2(282, 0, 94, 94)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vb6qx"]
-atlas = ExtResource("3_nkhw3")
-region = Rect2(376, 0, 94, 94)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_okxml"]
-atlas = ExtResource("3_nkhw3")
-region = Rect2(470, 0, 94, 94)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jopcm"]
-atlas = ExtResource("3_nkhw3")
-region = Rect2(0, 94, 94, 94)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2sbyh"]
-atlas = ExtResource("3_nkhw3")
-region = Rect2(94, 94, 94, 94)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_dxocv"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ga83m")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rc3oj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nxkp4")
-}],
-"loop": 1,
-"name": &"Closed",
-"speed": 1.5
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rea8g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c82cv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5tl2s")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_aul4t")
-}],
-"loop": 1,
-"name": &"Open",
-"speed": 3.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_i3rc6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1d3ul")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vb6qx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_okxml")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jopcm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2sbyh")
-}],
-"loop": 0,
-"name": &"Opening",
 "speed": 5.0
 }]
 
@@ -483,8 +373,8 @@ Revolver = NodePath("Revolver")
 Shotgun = NodePath("Shotgun")
 _revolverAmmoSprite = NodePath("Revolver/TextureRect/RevolverAmmo")
 _shotgunAmmoSprite = NodePath("Shotgun/TextureRect/ShotgunAmmo")
-_exitOpenParticles = NodePath("")
-_exitOpenParticlesSmall = NodePath("")
+_exitOpenParticles = NodePath("Exit/ExitIndicatorBumped/Particles")
+_exitOpenParticlesSmall = NodePath("Exit/ExitIndicatorBumped/ParticlesSmall")
 
 [node name="TextureRect" type="TextureRect" parent="GUI" unique_id=2073629210]
 layout_mode = 0
@@ -552,21 +442,14 @@ offset_left = -64.0
 offset_bottom = 64.0
 grow_horizontal = 0
 
-[node name="ExitIndicator" type="AnimatedSprite2D" parent="GUI/Exit" unique_id=1524370158]
-position = Vector2(148, 38)
-sprite_frames = SubResource("SpriteFrames_dxocv")
-animation = &"Opening"
-
 [node name="ExitIndicatorBumped" type="AnimatedSprite2D" parent="GUI/Exit" unique_id=1636551941]
 position = Vector2(24, 45)
 sprite_frames = SubResource("SpriteFrames_b8td4")
 animation = &"Closed"
-frame = 2
-frame_progress = 0.07924901
 
 [node name="GoosebumpEyes" type="AnimatedSprite2D" parent="GUI/Exit/ExitIndicatorBumped" unique_id=882886170]
 sprite_frames = SubResource("SpriteFrames_0bbjp")
-animation = &"Default"
+animation = &"Scared"
 
 [node name="Particles" parent="GUI/Exit/ExitIndicatorBumped" unique_id=662982838 instance=ExtResource("6_bbnj7")]
 

@@ -65,7 +65,7 @@ modulate_color = Color(1, 1, 1, 0.5882353)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mpywm"]
 
-[node name="Bestiary" type="NinePatchRect" unique_id=1638658974 node_paths=PackedStringArray("_leftBtn", "_rightBtn")]
+[node name="Bestiary" type="NinePatchRect" unique_id=1638658974 node_paths=PackedStringArray("_beastContainers", "_leftBtn", "_rightBtn")]
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
@@ -85,6 +85,7 @@ patch_margin_top = 50
 patch_margin_right = 50
 patch_margin_bottom = 50
 script = ExtResource("3_jl0s4")
+_beastContainers = [NodePath("RoachContainer"), NodePath("TickContainer"), NodePath("BabyContainer"), NodePath("AdultContainer"), NodePath("LieroContainer"), NodePath("SpiderContainer"), NodePath("WurmContainer"), NodePath("BearContainer")]
 _leftBtn = NodePath("LeftBtn")
 _rightBtn = NodePath("RightBtn")
 
