@@ -810,8 +810,8 @@ limit_bottom = 6440
 
 [node name="CanvasLayer" parent="." unique_id=1183544404 instance=ExtResource("12_cxlxt")]
 
-[node name="Cursor" parent="." unique_id=318096938 node_paths=PackedStringArray("PlayerCharacter") instance=ExtResource("13_emdry")]
-PlayerCharacter = NodePath("../Player")
+[node name="Cursor" parent="." unique_id=318096938 node_paths=PackedStringArray("_player") instance=ExtResource("13_emdry")]
+_player = NodePath("../Player")
 
 [node name="EventTimer" type="Timer" parent="." unique_id=475063518]
 wait_time = 5.0

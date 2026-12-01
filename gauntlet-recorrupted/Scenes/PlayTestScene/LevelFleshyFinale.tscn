@@ -1171,12 +1171,11 @@ rotation = 0.011892438
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1322107412]
 color = Color(0.48178947, 0.48178947, 0.48178947, 1)
 
-[node name="Player" parent="." unique_id=1111194495 node_paths=PackedStringArray("DiggableTiles", "CustomCursor") instance=ExtResource("16_n2tsd")]
+[node name="Player" parent="." unique_id=1111194495 node_paths=PackedStringArray("DiggableTiles") instance=ExtResource("16_n2tsd")]
 position = Vector2(5002, -6013)
 rotation = 1.5448637
 RecoilForce = 1000.0
 DiggableTiles = NodePath("../Environment/NavigationRegionBasic/TileMap/DiggableTiles")
-CustomCursor = NodePath("../Cursor")
 
 [node name="AnimatedSprite2D" parent="Player" index="0" unique_id=724770627]
 animation = &"Dig"
@@ -1190,8 +1189,8 @@ limit_bottom = 7221
 [node name="RayCast2D" parent="Player" index="9" unique_id=348875303]
 target_position = Vector2(9, 135)
 
-[node name="Cursor" parent="." unique_id=318096938 node_paths=PackedStringArray("PlayerCharacter") instance=ExtResource("17_fvpj7")]
-PlayerCharacter = NodePath("../Player")
+[node name="Cursor" parent="." unique_id=318096938 node_paths=PackedStringArray("_player") instance=ExtResource("17_fvpj7")]
+_player = NodePath("../Player")
 
 [node name="CanvasLayer" parent="." unique_id=1183544404 instance=ExtResource("18_50kde")]
 

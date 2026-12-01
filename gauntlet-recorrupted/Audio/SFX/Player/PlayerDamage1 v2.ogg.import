@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dx7p6sdjb1r2m"
+path="res://.godot/imported/PlayerDamage1 v2.ogg-904bb17d4f5592a5c37cc965e24f1acc.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/SFX/Player/PlayerDamage1 v2.ogg"
+dest_files=["res://.godot/imported/PlayerDamage1 v2.ogg-904bb17d4f5592a5c37cc965e24f1acc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

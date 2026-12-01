@@ -1138,10 +1138,9 @@ _currentLevel = NodePath("../..")
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1322107412]
 color = Color(0.48178947, 0.48178947, 0.48178947, 1)
 
-[node name="Player" parent="." unique_id=1111194495 node_paths=PackedStringArray("DiggableTiles", "CustomCursor") instance=ExtResource("30_f1q6r")]
+[node name="Player" parent="." unique_id=1111194495 node_paths=PackedStringArray("DiggableTiles") instance=ExtResource("30_f1q6r")]
 RecoilForce = 1000.0
 DiggableTiles = NodePath("../Environment/NavigationRegionBasic/TileMap/DiggableTiles")
-CustomCursor = NodePath("../Cursor")
 
 [node name="Camera2D" parent="Player" index="6" unique_id=292159288]
 limit_left = -2859
@@ -1149,8 +1148,8 @@ limit_top = -5363
 limit_right = 4838
 limit_bottom = 3098
 
-[node name="Cursor" parent="." unique_id=318096938 node_paths=PackedStringArray("PlayerCharacter") instance=ExtResource("31_tr5od")]
-PlayerCharacter = NodePath("../Player")
+[node name="Cursor" parent="." unique_id=318096938 node_paths=PackedStringArray("_player") instance=ExtResource("31_tr5od")]
+_player = NodePath("../Player")
 
 [node name="CanvasLayer" parent="." unique_id=1183544404 instance=ExtResource("32_qqwr0")]
 

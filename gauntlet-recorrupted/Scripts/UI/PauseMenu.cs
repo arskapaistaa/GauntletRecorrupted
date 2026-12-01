@@ -6,40 +6,18 @@ public partial class PauseMenu : Control
 	[Export] private Button ResumeButton;
 	[Export] private Button MainMenuButton;
 	[Export] private Label _playTimeLabel = null;
-	[Export(PropertyHint.File, "*.tscn")] private PackedScene MainMenuScene;
+	[Export(PropertyHint.File, "*.tscn")] private string MainMenuScene;
 	[Export] private AnimationPlayer _animationPlayer = null;
-	// Called when the node enters the scene tree for the first time.
+
+	private PlayerCharacter _player = null;
+
 	public override void _Ready()
 	{
 		Visible = false;
 		ResumeButton.Pressed += OnResumeButtonPressed;
 		MainMenuButton.Pressed += OnMainMenuButtonPressed;
-	}
 
-	public void ShowPauseMenu()
-	{
-		GetTree().Paused = true;
-		Visible = true;
-		ResumeButton.GrabFocus();
-		Input.MouseMode = Input.MouseModeEnum.Visible;
-		UpdatePlayTimeLabel();
-	}
-
-	private void OnResumeButtonPressed()
-	{
-		GetTree().Paused = false;
-		Visible = false;
-	}
-
-	private void OnMainMenuButtonPressed()
-	{
-		GameManager.Instance.ResetStats();
-
-		GetTree().Paused = false;
-		if (MainMenuScene != null)
-		{
-			GetTree().ChangeSceneToPacked(MainMenuScene);
-		}
+		_player = Level.Current.Player;
 	}
 
 	public override void _Process(double delta)
@@ -48,17 +26,47 @@ public partial class PauseMenu : Control
 		{
 			if (Visible)
 			{
-				GetTree().Paused = false;
-				Visible = false;
+				HidePauseMenu();
 			}
-			else
+			else if (CanPause())
 			{
 				ShowPauseMenu();
 			}
 		}
-		if (!Visible)
+	}
+
+	public void ShowPauseMenu()
+	{
+		GetTree().Paused = true;
+		Visible = true;
+		ResumeButton.GrabFocus();
+		UpdatePlayTimeLabel();
+	}
+
+	private void HidePauseMenu()
+	{
+		GetTree().Paused = false;
+		Visible = false;
+	}
+
+	private bool CanPause()
+	{
+		return _player != null && _player.IsAlive();
+	}
+
+	private void OnResumeButtonPressed()
+	{
+		HidePauseMenu();
+	}
+
+	private void OnMainMenuButtonPressed()
+	{
+		GameManager.Instance.ResetStats();
+
+		GetTree().Paused = false;
+		if (!string.IsNullOrEmpty(MainMenuScene))
 		{
-			Input.MouseMode = Input.MouseModeEnum.Hidden;
+			GetTree().ChangeSceneToFile(MainMenuScene);
 		}
 	}
 

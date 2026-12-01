@@ -9,7 +9,7 @@ public partial class DeathMenu : Control
 	[Export(PropertyHint.File, "*.tscn")] private string MainMenuScene;
 
 	private PlayerCharacter _player = null;
-	// Called when the node enters the scene tree for the first time.
+
 	public override void _Ready()
 	{
 		Visible = false;
@@ -23,20 +23,18 @@ public partial class DeathMenu : Control
 		}
 	}
 
-    public override void _ExitTree()
-    {
-    	if (_player != null)
+	public override void _ExitTree()
+	{
+		if (_player != null)
 		{
 			_player.PlayerDied -= OnPlayerDied;
 		}
-    }
+	}
 
-    public void ShowDeathMenu()
+	public void ShowDeathMenu()
 	{
 		Visible = true;
 		RestartButton.GrabFocus();
-		Input.MouseMode = Input.MouseModeEnum.Visible;
-
 		UpdateKillsLabel();
 	}
 
@@ -61,17 +59,17 @@ public partial class DeathMenu : Control
 	{
 		GameManager.Instance.ResetStats();
 
-		if (MainMenuScene != null)
+		if (!string.IsNullOrEmpty(MainMenuScene))
 		{
 			GetTree().ChangeSceneToFile(MainMenuScene);
 		}
 	}
 
 	private void OnPlayerDied()
-    {
+	{
 		if (!Visible)
 		{
 			ShowDeathMenu();
 		}
-    }
+	}
 }

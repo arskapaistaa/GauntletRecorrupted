@@ -22,6 +22,10 @@
 [ext_resource type="AudioStream" uid="uid://b1ixjmtyjpmhu" path="res://Audio/SFX/Guns/Equip.ogg" id="20_j3py3"]
 [ext_resource type="AudioStream" uid="uid://d3vgdm4xt82" path="res://Audio/SFX/Guns/Equip2.ogg" id="21_3rlv1"]
 [ext_resource type="AudioStream" uid="uid://fgm18ym6ob1" path="res://Audio/SFX/Player/melee.ogg" id="22_3rlv1"]
+[ext_resource type="AudioStream" uid="uid://dx7p6sdjb1r2m" path="res://Audio/SFX/Player/PlayerDamage1 v2.ogg" id="23_e22tp"]
+[ext_resource type="AudioStream" uid="uid://h8pt7ht6fndl" path="res://Audio/SFX/Player/PlayerDamage2 v2.ogg" id="24_pgg0w"]
+[ext_resource type="AudioStream" uid="uid://duglhg3tryh2q" path="res://Audio/SFX/Player/PlayerDamage3 v2.ogg" id="25_x4njw"]
+[ext_resource type="AudioStream" uid="uid://krpvulm201yh" path="res://Audio/SFX/Player/PlayerDeath v2.ogg" id="26_pd7sa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lhk5l"]
 atlas = ExtResource("3_4t8qp")
@@ -672,7 +676,7 @@ streams_count = 2
 stream_0/stream = ExtResource("13_lhk5l")
 stream_1/stream = ExtResource("14_1ht1w")
 
-[node name="Player" type="CharacterBody2D" unique_id=1111194495 node_paths=PackedStringArray("MuzzlePoint", "PlayerSprite", "MeleeArea", "AimArrow", "DigRay", "AudioListener", "_dustParticles", "_movementSFX", "_diggingSFX", "_revolverSFX", "_shotgunSFX", "_reloadRevolverSFX", "_reloadShotgunSFX", "_switchToRevolverSFX", "_switchToShotgunSFX")]
+[node name="Player" type="CharacterBody2D" unique_id=1111194495 node_paths=PackedStringArray("MuzzlePoint", "PlayerSprite", "MeleeArea", "AimArrow", "DigRay", "AudioListener", "_dustParticles", "_movementSFX", "_diggingSFX", "_meleeSFX", "_revolverSFX", "_shotgunSFX", "_reloadRevolverSFX", "_reloadShotgunSFX", "_switchToRevolverSFX", "_switchToShotgunSFX", "_deathSFX", "_damageSFX1", "_damageSFX2", "_damageSFX3")]
 z_index = 3
 collision_mask = 70
 script = ExtResource("1_nu4k2")
@@ -695,12 +699,17 @@ AudioListener = NodePath("AudioListener2D")
 _dustParticles = NodePath("Particles/Dust")
 _movementSFX = NodePath("Audios/MovementSFX")
 _diggingSFX = NodePath("Audios/DiggingSFX")
+_meleeSFX = NodePath("Audios/MeleeSFX")
 _revolverSFX = NodePath("Audios/RevolverSFX")
 _shotgunSFX = NodePath("Audios/ShotgunSFX")
 _reloadRevolverSFX = NodePath("Audios/RevolverReloadSFX")
 _reloadShotgunSFX = NodePath("Audios/ShotgunReloadSFX")
 _switchToRevolverSFX = NodePath("Audios/SwitchToRevolverSFX")
 _switchToShotgunSFX = NodePath("Audios/SwitchToShotgunSFX")
+_deathSFX = NodePath("Audios/DeathSFX")
+_damageSFX1 = NodePath("Audios/DamageSFX1")
+_damageSFX2 = NodePath("Audios/DamageSFX2")
+_damageSFX3 = NodePath("Audios/DamageSFX3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=724770627]
 light_mask = 4
@@ -815,6 +824,18 @@ bus = &"SFX"
 stream = ExtResource("22_3rlv1")
 volume_db = -6.0
 bus = &"SFX"
+
+[node name="DamageSFX1" type="AudioStreamPlayer2D" parent="Audios" unique_id=60614508]
+stream = ExtResource("23_e22tp")
+
+[node name="DamageSFX2" type="AudioStreamPlayer2D" parent="Audios" unique_id=255346549]
+stream = ExtResource("24_pgg0w")
+
+[node name="DamageSFX3" type="AudioStreamPlayer2D" parent="Audios" unique_id=867162150]
+stream = ExtResource("25_x4njw")
+
+[node name="DeathSFX" type="AudioStreamPlayer2D" parent="Audios" unique_id=56986773]
+stream = ExtResource("26_pd7sa")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=348875303]
 collision_mask = 4

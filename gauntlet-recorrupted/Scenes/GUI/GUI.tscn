@@ -698,6 +698,7 @@ expand = true
 
 [node name="PauseMenu" parent="." unique_id=1923251465 instance=ExtResource("2_17j7b")]
 visible = false
+MainMenuScene = "uid://cfmj0l8f6okh5"
 
 [node name="GameOverMenu" parent="." unique_id=828802279 instance=ExtResource("3_n3sgb")]
 visible = false

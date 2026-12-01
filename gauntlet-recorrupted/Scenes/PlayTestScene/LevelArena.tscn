@@ -974,11 +974,10 @@ _maxIdleTime = 2.0
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1322107412]
 color = Color(0.48178947, 0.48178947, 0.48178947, 1)
 
-[node name="Player" parent="." unique_id=1111194495 node_paths=PackedStringArray("DiggableTiles", "CustomCursor") instance=ExtResource("22_uiao1")]
+[node name="Player" parent="." unique_id=1111194495 node_paths=PackedStringArray("DiggableTiles") instance=ExtResource("22_uiao1")]
 position = Vector2(-56, 416)
 RecoilForce = 1000.0
 DiggableTiles = NodePath("../Environment/NavigationRegionBasic/TileMap/DiggableTiles")
-CustomCursor = NodePath("../Cursor")
 
 [node name="Camera2D" parent="Player" index="6" unique_id=292159288]
 limit_left = -4039
@@ -989,10 +988,13 @@ limit_bottom = 7221
 [node name="RayCast2D" parent="Player" index="9" unique_id=348875303]
 target_position = Vector2(9, 135)
 
-[node name="Cursor" parent="." unique_id=318096938 node_paths=PackedStringArray("PlayerCharacter") instance=ExtResource("23_0ufs7")]
-PlayerCharacter = NodePath("../Player")
+[node name="Cursor" parent="." unique_id=318096938 node_paths=PackedStringArray("_player") instance=ExtResource("23_0ufs7")]
+_player = NodePath("../Player")
 
 [node name="CanvasLayer" parent="." unique_id=1183544404 instance=ExtResource("24_0firu")]
+
+[node name="PauseMenu" parent="CanvasLayer" index="2" unique_id=1923251465]
+MainMenuScene = ""
 
 [node name="EventTimer" type="Timer" parent="." unique_id=475063518]
 wait_time = 5.0

@@ -21,7 +21,6 @@ public partial class GUI : Control
 	private int _reloadFractionAmount = 0;
 	private int _reloadFractionAmountMax = 0;
 
-	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		if (_player == null)
@@ -56,24 +55,33 @@ public partial class GUI : Control
 		{
 			_revolverAmmoSprite.Frame = 6;
 			_player.UpdateRevolverAmmo += UpdateRevolverAmmo;
-			_player.Reload += ReloadAnimation;
 		}
+
 		if (_shotgunAmmoSprite != null)
 		{
 			_shotgunAmmoSprite.Frame = 6;
 			_player.UpdateShotgunAmmo += UpdateShotgunAmmo;
+		}
+
+		if (_revolverAmmoSprite != null || _shotgunAmmoSprite != null)
+		{
 			_player.Reload += ReloadAnimation;
 		}
 	}
 
-    public override void _ExitTree()
-    {
-        if (_player != null)
+	public override void _ExitTree()
+	{
+		if (_player != null)
 		{
 			_player.PlayerHealthChanged -= UpdateHealthIndicators;
 			_player.UpdateRevolverAmmo -= UpdateRevolverAmmo;
 			_player.UpdateShotgunAmmo -= UpdateShotgunAmmo;
 			_player.Reload -= ReloadAnimation;
+		}
+
+		if (_currentLevel != null)
+		{
+			_currentLevel.ExitReady -= OnExitReady;
 		}
 
 		if (_exitIndicatorBumped != null)
@@ -85,15 +93,15 @@ public partial class GUI : Control
 		{
 			_exitOpenParticles.Finished -= OnExitOpenParticlesFinished;
 		}
-    }
+	}
 
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
 		if (_fpsLabel != null)
 		{
 			_fpsLabel.Text = Engine.GetFramesPerSecond().ToString();
 		}
+
 		if (_reloadFractionAmount > 0 && _reloadFractionTimer >= 0)
 		{
 			_reloadFractionTimer -= (float)delta;
@@ -113,11 +121,16 @@ public partial class GUI : Control
 				_reloadFractionTimer = _currentReloadFraction;
 			}
 		}
+
 		UpdateWeaponVisibility();
-		if (_revolverAmmoSprite.Frame != _player.GetRevolverAmmo() || _shotgunAmmoSprite.Frame != _player.GetShotgunAmmo())
+
+		if (_revolverAmmoSprite != null && _shotgunAmmoSprite != null && !_player.IsReloading())
 		{
-			UpdateRevolverAmmo(_player.GetRevolverAmmo());
-			UpdateShotgunAmmo(_player.GetShotgunAmmo());
+			if (_revolverAmmoSprite.Frame != _player.GetRevolverAmmo() || _shotgunAmmoSprite.Frame != _player.GetShotgunAmmo())
+			{
+				UpdateRevolverAmmo(_player.GetRevolverAmmo());
+				UpdateShotgunAmmo(_player.GetShotgunAmmo());
+			}
 		}
 	}
 
@@ -220,37 +233,42 @@ public partial class GUI : Control
 	}
 
 	private void OnExitReady()
-    {
-		if (_exitIndicatorBumped == null)
+	{
+		if (_exitIndicatorBumped != null)
+		{
+			_exitIndicatorBumped.Play("Opening");
+		}
+		else
 		{
 			GD.PrintErr("GUI is missing Exit Indicator");
 		}
 
-		if (_exitOpenParticles == null)
+		if (_exitOpenParticles != null)
+		{
+			_exitOpenParticles.Restart();
+		}
+		else
 		{
 			GD.PrintErr("GUI is missing Exit particles");
 		}
-
-		_exitIndicatorBumped.Play("Opening");
-		_exitOpenParticles.Restart();
-    }
+	}
 
 	private void OnExitOpenParticlesFinished()
-    {
-        if (_exitOpenParticlesSmall != null)
+	{
+		if (_exitOpenParticlesSmall != null)
 		{
 			_exitOpenParticlesSmall.Emitting = true;
 		}
-    }
+	}
 
 	private void OnExitIndicatorBumpedAnimationFinished()
-    {
-        if (_exitIndicatorBumped == null)
+	{
+		if (_exitIndicatorBumped == null)
 		{
 			GD.PrintErr("GUI is missing Exit Indicator");
 			return;
 		}
 
 		_exitIndicatorBumped.Play("Open");
-    }
+	}
 }
