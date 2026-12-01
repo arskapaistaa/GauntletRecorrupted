@@ -949,6 +949,7 @@ agent_radius = 40.0
 
 [node name="TickTestScene" type="Node2D" unique_id=1074352428 node_paths=PackedStringArray("_navRegion", "Player", "_eventCheckTimer")]
 script = ExtResource("1_bcjrb")
+LevelID = 2
 _maxTotalEnemyCount = 48
 _spawnerCount = 4
 _presetEnemyCount = 27

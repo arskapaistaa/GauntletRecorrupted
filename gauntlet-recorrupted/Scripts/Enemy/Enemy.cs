@@ -583,14 +583,6 @@ public partial class Enemy : CharacterBody2D
 				RushAttackMovement(delta, AttackSpeed);
 			}
 		}
-
-		/* if (_sprite.Animation == "Attack")
-		{
-			if (_attackSfx.Playing == false)
-			{
-				_attackSfx.Play();
-			}
-		 } */
 	}
 
 	public void DashAttackMovement(float speed)
@@ -848,11 +840,6 @@ public partial class Enemy : CharacterBody2D
 			Defeat();
 			return;
 		}
-
-		/* if (_damagedSfx != null)
-		{
-			_damagedSfx.Play();
-		} */
 	}
 
 	private void Defeat()
@@ -1000,7 +987,7 @@ public partial class Enemy : CharacterBody2D
 		{
 			if (CheckTargetReachable(body.GlobalPosition))
 			{
-			_brain.PlayerEntered();
+				_brain.PlayerEntered();
 			}
 		}
 	}
@@ -1251,7 +1238,10 @@ public partial class Enemy : CharacterBody2D
 
 	private void OnIdleTimerTimedOut()
 	{
-		_brain.IdleTimerTimedOut();
+		if (_brain.CurrentState == Brain.State.Idle)
+		{
+			_brain.IdleTimerTimedOut();
+		}
 	}
 
 	private void OnRangedCooldownTimerTimedOut()

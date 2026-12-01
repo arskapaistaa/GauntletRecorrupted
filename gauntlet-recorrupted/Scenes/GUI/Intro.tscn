@@ -5,6 +5,7 @@
 [ext_resource type="Theme" uid="uid://betifo50ocmef" path="res://Theme/Title.tres" id="2_xkxkw"]
 [ext_resource type="VideoStream" uid="uid://cllhj1wac1psj" path="res://Art/Cutscenes/FinalFinalFinalStarAnim.ogv" id="4_an2ni"]
 [ext_resource type="AudioStream" uid="uid://dr7uxq7nq0gcg" path="res://Audio/Cutscenes/Intro.ogg" id="4_jlrgt"]
+[ext_resource type="Theme" uid="uid://ds6x7gmdv38w1" path="res://Theme/DefaultTheme.tres" id="4_p87ff"]
 [ext_resource type="AudioStream" uid="uid://bfemnmlywstpk" path="res://Audio/Cutscenes/PlayceboVer5.wav" id="6_an2ni"]
 
 [sub_resource type="Animation" id="Animation_jlrgt"]
@@ -330,7 +331,9 @@ theme_override_constants/separation = 2
 [node name="Controller" type="Label" parent="Playcebo/Labels/VBoxContainer2/VBoxContainer" unique_id=574855460]
 visible = false
 layout_mode = 2
+theme = ExtResource("4_p87ff")
 theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_colors/font_shadow_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
 theme_override_font_sizes/font_size = 32
 text = "CONTROLLER "
 horizontal_alignment = 1
@@ -338,7 +341,9 @@ horizontal_alignment = 1
 [node name="HeadPhones" type="Label" parent="Playcebo/Labels/VBoxContainer2/VBoxContainer" unique_id=442602229]
 visible = false
 layout_mode = 2
+theme = ExtResource("4_p87ff")
 theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_colors/font_shadow_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
 theme_override_font_sizes/font_size = 32
 text = "& HEADPHONES "
 horizontal_alignment = 1
@@ -346,7 +351,9 @@ horizontal_alignment = 1
 [node name="Recommended" type="Label" parent="Playcebo/Labels/VBoxContainer2" unique_id=1305218368]
 visible = false
 layout_mode = 2
+theme = ExtResource("4_p87ff")
 theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_colors/font_shadow_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
 theme_override_font_sizes/font_size = 32
 text = "RECOMMENDED"
 horizontal_alignment = 1
@@ -367,7 +374,6 @@ expand = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=388078017]
 libraries/ = SubResource("AnimationLibrary_an2ni")
-autoplay = &"Start"
 
 [node name="IntroSfx" type="AudioStreamPlayer" parent="." unique_id=1167368469]
 stream = ExtResource("4_jlrgt")
