@@ -219,7 +219,7 @@ public partial class EnemySpawner : StaticBody2D
 
 		SetParticleAmountRatio(Level.Current.Player.BaseParticleAmountRatio);
 
-		_spawnTimer.QueueFree();
+		_spawnTimer.Stop();
 
 		Level.Current.ChangeSpawnerCount();
 		GameManager.Instance.OnSpawnerDestroyedChanged();

@@ -36,6 +36,10 @@ region_rect = Rect2(29.100067, 11.645903, 97.73526, 25.719805)
 texture = ExtResource("4_wj1e5")
 region_rect = Rect2(23, 4, 110, 40)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nglh5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sawbk"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5w5s1"]
 content_margin_left = 8.0
 content_margin_bottom = 8.0
@@ -63,6 +67,20 @@ corner_radius_top_left = 2
 corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yq620"]
+load_path = "res://.godot/imported/Button2Hovered.png-b2fd197eb11108ee2f212e7a4fed8ffb.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6mkqu"]
+texture = SubResource("CompressedTexture2D_yq620")
+region_rect = Rect2(23, 4, 110, 40)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rhaqv"]
+load_path = "res://.godot/imported/Button2Hovered.png-b2fd197eb11108ee2f212e7a4fed8ffb.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_50bao"]
+texture = SubResource("CompressedTexture2D_rhaqv")
+region_rect = Rect2(23, 4, 110, 40)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xi264"]
 bg_color = Color(0.03529412, 0.0627451, 0.12941177, 1)
@@ -96,6 +114,8 @@ Button/styles/normal = SubResource("StyleBoxTexture_tm233")
 Button/styles/pressed = SubResource("StyleBoxTexture_rbhxe")
 CheckButton/icons/checked = ExtResource("5_wj1e5")
 CheckButton/icons/unchecked = ExtResource("6_yq620")
+CheckButton/styles/focus = SubResource("StyleBoxEmpty_nglh5")
+CheckButton/styles/hover = SubResource("StyleBoxEmpty_sawbk")
 FlowContainer/constants/h_separation = 40
 GridContainer/constants/h_separation = 24
 HBoxContainer/constants/separation = 64
@@ -114,6 +134,8 @@ MarginContainer/constants/margin_right = 40
 MarginContainer/constants/margin_top = 40
 OptionButton/colors/font_color = Color(0.03529412, 0.0627451, 0.12941177, 1)
 OptionButton/fonts/font = null
+OptionButton/styles/focus = SubResource("StyleBoxTexture_6mkqu")
+OptionButton/styles/hover = SubResource("StyleBoxTexture_50bao")
 Panel/styles/panel = SubResource("StyleBoxFlat_xi264")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_yq620")
 PopupMenu/fonts/font = ExtResource("1_wj1e5")

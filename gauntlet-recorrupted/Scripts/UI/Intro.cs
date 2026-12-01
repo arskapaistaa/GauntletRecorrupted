@@ -16,6 +16,7 @@ public partial class Intro : Control
 
 		if (_animation != null)
 		{
+			_animation.Play("Start");
 			_animation.AnimationFinished += OnAnimationFinished;
 		}
 	}

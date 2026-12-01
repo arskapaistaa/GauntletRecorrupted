@@ -325,7 +325,7 @@ bus = &"SFX"
 
 [node name="DefeatSFX" type="AudioStreamPlayer2D" parent="." unique_id=1421641782]
 stream = ExtResource("7_aarbx")
-volume_db = -6.0
+volume_db = -8.0
 bus = &"SFX"
 
 [node name="PlayerDetectionArea" type="Area2D" parent="." unique_id=393377432]

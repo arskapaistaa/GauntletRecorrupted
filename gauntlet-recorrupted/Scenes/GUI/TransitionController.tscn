@@ -139,7 +139,7 @@ _animationPlayer = NodePath("AnimationPlayer")
 _picture = NodePath("CanvasLayer/Control/Tip/TextureRect")
 _tipLabel = NodePath("CanvasLayer/Control/Tip/Label")
 _pictureTextures = Array[Texture2D]([ExtResource("2_ld0q4"), ExtResource("3_dc182"), ExtResource("4_hctf7"), ExtResource("5_as54p"), ExtResource("6_3oxr2")])
-_tipText = PackedStringArray("Enemies takes more damage while attacking.", "Don\'t take damage...", "Your health restores start of every new level.", "Some of the destroyables damages nearby.", "Try to melee enemy.")
+_tipText = PackedStringArray("Enemies takes more damage while attacking.", "Don\'t take damage...", "Your health restores start of every new level.", "Some of the destroyables damages nearby.", "Try to melee enemy.", "Some of the enemies can move while damaged.")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=932540395]
 libraries/ = SubResource("AnimationLibrary_pwykd")

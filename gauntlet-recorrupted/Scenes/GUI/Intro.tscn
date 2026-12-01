@@ -374,7 +374,6 @@ expand = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=388078017]
 libraries/ = SubResource("AnimationLibrary_an2ni")
-autoplay = &"Start"
 
 [node name="IntroSfx" type="AudioStreamPlayer" parent="." unique_id=1167368469]
 stream = ExtResource("4_jlrgt")
