@@ -23,6 +23,7 @@ public partial class EnemySpawner : StaticBody2D
 	[Export] private AnimatedSprite2D _sprite = null;
 	[Export] private GpuParticles2D _takeDmgParticles = null;
 	[Export] private AudioStreamPlayer2D _takeDmgSFX = null;
+	[Export] private AudioStreamPlayer2D _defeatSFX = null;
 	[Export] private Marker2D _spawnPoint = null; // Can be left null. If you want enemy to go spawn position, then set this.
 	[Export] private Area2D _playerDetectionArea = null;
 
@@ -50,13 +51,10 @@ public partial class EnemySpawner : StaticBody2D
 
 	public override void _Ready()
 	{
-		if (_spawnTimer == null)
+		if (_spawnTimer != null)
 		{
-			GD.PrintErr("Spawner has no timer");
-			return;
+			_spawnTimer.Timeout += OnSpawnTimerTimeout;
 		}
-
-		_spawnTimer.Timeout += OnSpawnTimerTimeout;
 
 		if (_spawnTimer.IsStopped())
 		{
@@ -83,7 +81,10 @@ public partial class EnemySpawner : StaticBody2D
 
 	public override void _ExitTree()
 	{
-		_spawnTimer.Timeout -= OnSpawnTimerTimeout;
+		if (_spawnTimer != null)
+		{
+			_spawnTimer.Timeout -= OnSpawnTimerTimeout;
+		}
 
 		if (!_spawnTimer.IsStopped())
 		{
@@ -210,6 +211,11 @@ public partial class EnemySpawner : StaticBody2D
 	{
 		IsAlive = false;
 		CurrentState = State.Defeat;
+
+		if (_defeatSFX != null)
+		{
+			_defeatSFX.Play();
+		}
 
 		SetParticleAmountRatio(Level.Current.Player.BaseParticleAmountRatio);
 

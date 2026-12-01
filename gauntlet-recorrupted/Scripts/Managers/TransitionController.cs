@@ -10,8 +10,11 @@ public partial class TransitionController : Node
 	}
 
 	private string _pathToNextScene = "";
-	private AnimationPlayer _animationPlayer = null;
-
+	[Export] private AnimationPlayer _animationPlayer = null;
+	[Export] private TextureRect _picture = null;
+	[Export] private Label _tipLabel = null;
+	[Export] private Texture2D[] _pictureTextures;
+	[Export] private string[] _tipText;
 	[Signal] public delegate void TransitionFinishedEventHandler();
 
     public override void _EnterTree()
@@ -24,11 +27,6 @@ public partial class TransitionController : Node
 		{
 			QueueFree();
 			return;
-		}
-
-		if (_animationPlayer == null)
-		{
-			_animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
 		}
 
 		if (_animationPlayer != null)
@@ -56,6 +54,8 @@ public partial class TransitionController : Node
 		{
 			_pathToNextScene = path;
 
+			Instantiate();
+
 			switch (animationName)
 			{
 				case "FadeInAndOut":
@@ -65,6 +65,18 @@ public partial class TransitionController : Node
 		}
 	}
 
+	private void Instantiate()
+	{
+		if (_picture != null)
+		{
+			_picture.Texture = _pictureTextures[RandomizeTip(_pictureTextures.Length)];
+		}
+
+		if (_tipLabel != null)
+		{
+			_tipLabel.Text = _tipText[RandomizeTip(_tipText.Length)];
+		}
+	}
 	private void OnAnimationFinished(StringName animName)
     {
 		if (animName == "FadeIn")
@@ -74,7 +86,11 @@ public partial class TransitionController : Node
 			_animationPlayer.Play("FadeOut");
 			EmitSignal(SignalName.TransitionFinished);
 		}
-
-
     }
+
+	private int RandomizeTip(int length)
+	{
+		int randomNum = GD.RandRange(0, length - 1);
+		return randomNum;
+	}
 }

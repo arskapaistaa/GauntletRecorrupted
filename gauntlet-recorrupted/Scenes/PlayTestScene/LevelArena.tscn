@@ -24,8 +24,8 @@
 [ext_resource type="PackedScene" uid="uid://dlx6idtihed6y" path="res://Scenes/GUI/GUI.tscn" id="24_0firu"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_vibt6"]
-vertices = PackedVector2Array(4034, 1520, 4034, 2368, 3346, 2112, 3346, 1520, 6594, 576, 6594, 1088, 4370, 832, 6338, 576, 6338, 320, 4370, 496, 5826, 320, 4882, 1856, 4882, 1520, 6338, 1776, 6338, 2032, 6082, 2032, 4034, -448, 4802, -448, 4802, -192, 4034, 496, 5570, -192, 5570, 64, 5826, 64, 4034, 832, 3346, 832, 3346, 496, 2834, -448, 6850, 1088, 6850, 1264, 6594, 1264, 6594, 1776, 4370, 2368, 4370, 1856, 5826, 2288, 5314, 2800, 4802, 3056, 6082, 2288, 5826, 2800, 5314, 3056, 4802, 3312, 4546, 3312, 4546, 3568, 4034, 3568, 4034, 3824, 3778, 3824, 3778, 4080, 3346, 4080, 3346, 3824, 2834, 3824, 2834, 3568, 2578, 3568, 2578, 3312, 2754, 2112, 2322, 3312, 2322, 3056, 1810, 3056, 1810, 2800, 1298, 2800, 1298, 2544, 1042, 2544, 1042, 2288, 786, 2288, 786, 2032, 1042, 1088, 530, 2032, 530, 1776, 274, 1776, 274, 1344, 530, 1344, 530, 1088, 1042, 576, 1298, 576, 2754, 1520, 1298, 320, 1554, 320, 3010, 832, 1554, 64, 1810, 64, 3010, 496, 1810, -192, 2066, -192, 2066, -448, 2834, -704, 4034, -704)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 7, 6, 9, 10), PackedInt32Array(11, 12, 13, 14, 15), PackedInt32Array(16, 17, 18, 9, 19), PackedInt32Array(18, 20, 21, 9), PackedInt32Array(21, 22, 10, 9), PackedInt32Array(19, 23, 24, 25), PackedInt32Array(16, 19, 25, 26), PackedInt32Array(5, 27, 28, 29), PackedInt32Array(6, 29, 30, 13, 12), PackedInt32Array(31, 32, 11, 33, 34, 35), PackedInt32Array(15, 36, 33, 11), PackedInt32Array(33, 37, 34), PackedInt32Array(34, 38, 35), PackedInt32Array(31, 35, 39, 40, 1), PackedInt32Array(1, 40, 41, 42, 2), PackedInt32Array(42, 43, 44, 2), PackedInt32Array(44, 45, 46, 47), PackedInt32Array(47, 48, 49, 2), PackedInt32Array(2, 49, 50, 51, 52), PackedInt32Array(51, 53, 54, 52), PackedInt32Array(54, 55, 56, 52), PackedInt32Array(56, 57, 58), PackedInt32Array(58, 59, 60), PackedInt32Array(60, 61, 62, 63), PackedInt32Array(62, 64, 65), PackedInt32Array(65, 66, 67, 68), PackedInt32Array(68, 69, 63, 62), PackedInt32Array(63, 70, 71, 72, 52, 56, 58), PackedInt32Array(71, 73, 74, 72), PackedInt32Array(75, 72, 74, 76, 77, 78), PackedInt32Array(77, 79, 80, 78), PackedInt32Array(78, 80, 81, 26, 25), PackedInt32Array(26, 82, 83, 16), PackedInt32Array(6, 5, 29), PackedInt32Array(6, 12, 0, 23), PackedInt32Array(24, 23, 0, 3), PackedInt32Array(75, 24, 3, 72), PackedInt32Array(2, 44, 47), PackedInt32Array(63, 58, 60), PackedInt32Array(68, 62, 65)])
+vertices = PackedVector2Array(3049.2813, 834.28906, 3046.9922, 832, 3346, 832, 3619.2813, 1660.7109, 4034, 1520, 4034, 2368, 3346, 2112, 3580.711, 1699.2813, 2066, -192, 3010, 496, 3010, 795.52344, 2958, 781.59375, 1810, 64, 1810, -192, 3475.289, 1516.7188, 3063.4063, 887, 3528, 1502.5938, 6594, 576, 6594, 1088, 4370, 832, 6338, 576, 6338, 320, 4370, 496, 5826, 320, 4882, 1856, 4882, 1520, 6338, 1776, 6338, 2032, 6082, 2032, 4034, -448, 4802, -448, 4802, -192, 4034, 496, 5570, -192, 5570, 64, 5826, 64, 4034, 832, 3346, 496, 2834, -448, 6850, 1088, 6850, 1264, 6594, 1264, 6594, 1776, 4370, 2368, 4370, 1856, 5826, 2288, 5314, 2800, 4802, 3056, 6082, 2288, 5826, 2800, 5314, 3056, 4802, 3312, 4546, 3312, 4546, 3568, 4034, 3568, 4034, 3824, 3778, 3824, 3778, 4080, 3346, 4080, 3346, 3824, 2834, 3824, 2834, 3568, 2578, 3568, 2578, 3312, 2754, 2112, 2322, 3312, 2322, 3056, 1810, 3056, 1810, 2800, 2754, 1520, 1298, 2800, 1298, 2544, 2866.7188, 939.71094, 2905.289, 978.28125, 1042, 2544, 1042, 2288, 2852.5938, 887, 786, 2288, 786, 2032, 1042, 1088, 1298, 576, 1554, 320, 530, 2032, 530, 1776, 274, 1776, 274, 1344, 530, 1344, 530, 1088, 1042, 576, 1298, 320, 2866.7188, 834.28906, 1554, 64, 2905.289, 795.71875, 2066, -448, 2834, -704, 4034, -704, 3633.4063, 1608, 3619.2813, 1555.2891, 3580.711, 1516.7188, 3049.2813, 939.71094, 3010.711, 978.28125, 3436.7188, 1555.2891, 3346, 1520, 2958, 992.40625, 3422.5938, 1608, 3528, 1713.4063, 3475.289, 1699.2813, 3436.7188, 1660.7109)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(3, 4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11, 12, 13), PackedInt32Array(14, 15, 0, 2, 16), PackedInt32Array(17, 18, 19, 20), PackedInt32Array(21, 20, 19, 22, 23), PackedInt32Array(24, 25, 26, 27, 28), PackedInt32Array(29, 30, 31, 22, 32), PackedInt32Array(31, 33, 34, 22), PackedInt32Array(34, 35, 23, 22), PackedInt32Array(32, 36, 2, 37), PackedInt32Array(29, 32, 37, 38), PackedInt32Array(18, 39, 40, 41), PackedInt32Array(19, 41, 42, 26, 25), PackedInt32Array(43, 44, 24, 45, 46, 47), PackedInt32Array(28, 48, 45, 24), PackedInt32Array(45, 49, 46), PackedInt32Array(46, 50, 47), PackedInt32Array(43, 47, 51, 52, 5), PackedInt32Array(5, 52, 53, 54, 6), PackedInt32Array(54, 55, 56, 6), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(59, 60, 61, 6), PackedInt32Array(6, 61, 62, 63, 64), PackedInt32Array(63, 65, 66, 64), PackedInt32Array(64, 66, 67, 68, 69), PackedInt32Array(68, 70, 71, 72, 73), PackedInt32Array(71, 74, 75, 72), PackedInt32Array(76, 72, 75, 77, 78, 79, 80, 81), PackedInt32Array(78, 82, 83, 79), PackedInt32Array(83, 84, 85, 86), PackedInt32Array(86, 87, 79), PackedInt32Array(79, 88, 80), PackedInt32Array(80, 89, 81), PackedInt32Array(90, 81, 91, 12, 92), PackedInt32Array(9, 8, 93, 38, 37), PackedInt32Array(38, 94, 95, 29), PackedInt32Array(4, 96, 97), PackedInt32Array(19, 18, 41), PackedInt32Array(19, 25, 4, 36), PackedInt32Array(2, 36, 4, 97, 98), PackedInt32Array(2, 98, 16), PackedInt32Array(99, 15, 14), PackedInt32Array(100, 99, 14, 101), PackedInt32Array(12, 11, 92), PackedInt32Array(81, 90, 76), PackedInt32Array(6, 56, 59), PackedInt32Array(102, 103, 100, 101, 104), PackedInt32Array(83, 86, 79), PackedInt32Array(68, 73, 103, 69), PackedInt32Array(3, 96, 4), PackedInt32Array(105, 7, 6), PackedInt32Array(106, 105, 6), PackedInt32Array(107, 106, 6), PackedInt32Array(107, 6, 102, 104), PackedInt32Array(103, 102, 69)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-2742, -5080, 13579, -5083, 13565, 8121, -2647, 8397)])
 agent_radius = 40.0
 
@@ -845,6 +845,7 @@ seamless = true
 
 [node name="TickTestScene" type="Node2D" unique_id=1074352428 node_paths=PackedStringArray("_navRegion", "Player", "DiggableTiles", "_eventCheckTimer")]
 script = ExtResource("1_byvwr")
+LevelID = 5
 CurrentEndingCondition = 1
 _maxTotalEnemyCount = 20
 _spawnerCount = 1
@@ -918,6 +919,15 @@ _tileMaterial = 1
 [node name="NonDiggableTiles" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1163171344]
 tile_set = SubResource("TileSet_3vko6")
 
+[node name="Destroyables" type="Node2D" parent="Environment/NavigationRegionBasic" unique_id=508917312]
+position = Vector2(1514, 792)
+
+[node name="Bottle" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=1254847722 instance=ExtResource("14_75wyx")]
+position = Vector2(1444, 95)
+
+[node name="Bottle2" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=522746236 instance=ExtResource("14_75wyx")]
+position = Vector2(2014, 816)
+
 [node name="NavigationRegionWurm" type="NavigationRegion2D" parent="Environment" unique_id=1225948905]
 position = Vector2(-905, -4068)
 navigation_polygon = SubResource("NavigationPolygon_qjwe3")
@@ -954,14 +964,6 @@ material = SubResource("ShaderMaterial_tyw8m")
 position = Vector2(3586, 1955.9998)
 scale = Vector2(110.87891, 82.9375)
 texture = SubResource("NoiseTexture2D_4bxdr")
-
-[node name="Destroyables" type="Node2D" parent="Environment" unique_id=508917312]
-
-[node name="Bottle" parent="Environment/Destroyables" unique_id=1254847722 instance=ExtResource("14_75wyx")]
-position = Vector2(1444, 95)
-
-[node name="Bottle2" parent="Environment/Destroyables" unique_id=522746236 instance=ExtResource("14_75wyx")]
-position = Vector2(2014, 816)
 
 [node name="Enemies" type="Node2D" parent="Environment" unique_id=560303521]
 
