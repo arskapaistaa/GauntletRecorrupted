@@ -295,7 +295,6 @@ texture_region_size = Vector2i(256, 256)
 2:3/0 = 0
 2:2/0 = 0
 3:2/0 = 0
-3:3/0 = 0
 0:3/0 = 0
 1:2/0 = 0
 
@@ -489,7 +488,6 @@ seamless = true
 
 [node name="LevelFinale" type="Node2D" unique_id=1074352428 node_paths=PackedStringArray("_navRegion", "Player", "_eventCheckTimer")]
 script = ExtResource("1_s478h")
-LevelID = 1
 _maxTotalEnemyCount = 30
 _spawnerCount = 3
 _presetEnemyCount = 19
