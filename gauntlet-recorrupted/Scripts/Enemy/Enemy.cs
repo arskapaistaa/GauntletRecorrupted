@@ -190,6 +190,8 @@ public partial class Enemy : CharacterBody2D
 
 	public Vector2 SpawnPoint;
 
+	[Signal] public delegate void BearHealthUpdatedEventHandler();
+
 	public override void _Ready()
 	{
 		if (_brain == null)
@@ -832,6 +834,11 @@ public partial class Enemy : CharacterBody2D
 		if (_health > 0)
 		{
 			_health -= dmg;
+
+			if (ThisEnemyType == EnemyType.Bear)
+			{
+				EmitSignal(SignalName.BearHealthUpdated);
+			}
 		}
 
 		// Defeat

@@ -71,6 +71,10 @@ public partial class Bullet : Area2D
 	{
 		if (body is Enemy enemy)
 		{
+			if (enemy.ThisEnemyType == Enemy.EnemyType.Bear && WeaponType == 1)
+			{
+				Damage = Damage / 2;
+			}
 			// Check if enemy is in attack state. Return if true.
 			if (enemy.Brain.CurrentState == Brain.State.Attack)
 			{
@@ -90,7 +94,16 @@ public partial class Bullet : Area2D
 		}
 		else if (body is EnemySpawner spawner)
 		{
-			spawner.TakeDmg(Damage);
+			// Half the shotgundmg
+			if (WeaponType == 1)
+			{
+				spawner.TakeDmg(Damage / 2);
+			}
+			else
+			{
+				spawner.TakeDmg(Damage);
+			}
+
 		}
 		else if (body is DiggableTiles tile)
 		{

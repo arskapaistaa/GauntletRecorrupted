@@ -359,7 +359,7 @@ file = "res://Art/Cutscenes/HellsWellStartingIntroFinalFinal.ogv"
 [node name="GUI" type="CanvasLayer" unique_id=1183544404]
 process_mode = 3
 
-[node name="GUI" type="Control" parent="." unique_id=691931920 node_paths=PackedStringArray("_fpsLabel", "_healthLabel", "_healthIndicator", "_exitIndicatorBumped", "Revolver", "Shotgun", "_revolverAmmoSprite", "_shotgunAmmoSprite", "_exitOpenParticles", "_exitOpenParticlesSmall")]
+[node name="GUI" type="Control" parent="." unique_id=691931920 node_paths=PackedStringArray("_fpsLabel", "_healthLabel", "_healthIndicator", "_exitIndicatorBumped", "Revolver", "Shotgun", "_bearHealthbar", "_revolverAmmoSprite", "_shotgunAmmoSprite", "_exitOpenParticles", "_exitOpenParticlesSmall")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -373,6 +373,7 @@ _healthIndicator = NodePath("Heart/HeartIndicator")
 _exitIndicatorBumped = NodePath("Exit/ExitIndicatorBumped")
 Revolver = NodePath("Revolver")
 Shotgun = NodePath("Shotgun")
+_bearHealthbar = NodePath("BearHealthbar")
 _revolverAmmoSprite = NodePath("Revolver/TextureRect/RevolverAmmo")
 _shotgunAmmoSprite = NodePath("Shotgun/TextureRect/ShotgunAmmo")
 _exitOpenParticles = NodePath("Exit/ExitIndicatorBumped/Particles")
@@ -532,19 +533,23 @@ frame = 2
 frame_progress = 1.0
 centered = false
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="GUI" unique_id=16195752]
-visible = false
+[node name="BearHealthbar" type="TextureProgressBar" parent="GUI" unique_id=16195752]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -256.0
-offset_right = 256.0
-offset_bottom = 256.0
+offset_left = -186.0
+offset_top = 42.999996
+offset_right = 186.0
+offset_bottom = 75.0
 grow_horizontal = 2
-value = 100.0
+scale = Vector2(0.7, 0.7)
+pivot_offset = Vector2(186, 0)
+max_value = 400.0
+value = 400.0
 texture_under = ExtResource("14_ol1bw")
 texture_progress = ExtResource("15_ga83m")
+texture_progress_offset = Vector2(8, 4)
 
 [node name="Animations" type="Control" parent="." unique_id=1911091305]
 layout_mode = 3
