@@ -34,6 +34,10 @@ public partial class PlayerCharacter : CharacterBody2D
 	[Export] private RayCast2D DigRay;
 	[Export] private AudioListener2D AudioListener;
 	[Export] private GpuParticles2D _dustParticles;
+	[ExportGroup("Cheat")]
+	[Export] private Cheat _cheatCode = null;
+	[Export] private PointLight2D _visionCone;
+	[Export] private AnimationPlayer _animationPlayer;
 
 	[ExportGroup("Audios")]
 	[Export] private AudioStreamPlayer2D _movementSFX = null;
@@ -50,7 +54,7 @@ public partial class PlayerCharacter : CharacterBody2D
 	[Export] private AudioStreamPlayer2D _damageSFX2 = null;
 	[Export] private AudioStreamPlayer2D _damageSFX3 = null;
 
-	// Signals
+	// Signals:
 	[Signal] public delegate void WeaponSwitchedEventHandler(int newWeaponType);
 	[Signal] public delegate void UpdateRevolverAmmoEventHandler(int currentAmmo);
 	[Signal] public delegate void UpdateShotgunAmmoEventHandler(int currentAmmo);
@@ -68,6 +72,7 @@ public partial class PlayerCharacter : CharacterBody2D
 	private int _currentAmmoShotgun;
 
 	private float _reloadSpeedMultiplier = 1.0f;
+	private float _cheatSpeedMultiplier = 1.0f;
 
 	private float _shootTimer = 0;
 	private bool _canShoot = true;
@@ -106,6 +111,8 @@ public partial class PlayerCharacter : CharacterBody2D
 	public override void _Ready()
 	{
 		PlayerSprite.AnimationFinished += OnAnimationFinished;
+		_animationPlayer.AnimationFinished += OnGarethAnimationFinished;
+		_animationPlayer.AnimationStarted += OnGarethAnimationStarted;
 		if (WeaponType == 0)
 		{
 			ReloadTime = RevolverReloadTime;
@@ -123,6 +130,22 @@ public partial class PlayerCharacter : CharacterBody2D
 		_currentAmmoShotgun = _maxAmmoShotgun;
 
 		SetDustParticlesEmittingAmountRatio(BaseParticleAmountRatio);
+
+		if (_cheatCode != null)
+		{
+			_cheatCode.CheatActivated += OnCheatActivated;
+		}
+		if (GameManager.Instance.IsGarethModeOn() && _animationPlayer != null)
+		{
+			_animationPlayer.Play("ActivateGareth");
+		}
+	}
+	public override void _ExitTree()
+	{
+		if (_cheatCode != null)
+		{
+			_cheatCode.CheatActivated -= OnCheatActivated;
+		}
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -198,7 +221,7 @@ public partial class PlayerCharacter : CharacterBody2D
 			}
 		}
 		Vector2 velocity = _moveVelocity;
-		float currentSpeed = Speed * _reloadSpeedMultiplier;
+		float currentSpeed = Speed * _reloadSpeedMultiplier * _cheatSpeedMultiplier;
 
 
 		Vector2 direction = Input.GetVector("Left", "Right", "Up", "Down");
@@ -238,6 +261,21 @@ public partial class PlayerCharacter : CharacterBody2D
 				PlayerSprite.Play(ANIMATION_REVOLVER_IDLE);
 			else if (WeaponType == 1)
 				PlayerSprite.Play(ANIMATION_SHOTGUN_IDLE);
+		}
+	}
+
+	private void OnGarethAnimationStarted(StringName animName)
+	{
+		if (animName == "ActivateGareth")
+		{
+			_visionCone.ShadowEnabled = false;
+		}
+	}
+	private void OnGarethAnimationFinished(StringName animName)
+	{
+		if (animName == "DeactivateGareth")
+		{
+			_visionCone.ShadowEnabled = true;
 		}
 	}
 
@@ -286,13 +324,13 @@ public partial class PlayerCharacter : CharacterBody2D
 			Shoot();
 			EmitSignal(SignalName.ShotCameraShake, WeaponType);
 
-			if (WeaponType == 0)
+			if (WeaponType == 0 && !GameManager.Instance.IsGarethModeOn())
 			{
 				_currentAmmoRevolver--;
 				EmitSignal(SignalName.UpdateRevolverAmmo, _currentAmmoRevolver);
 				_shootTimer = RevolverCooldown;
 			}
-			else
+			else if (WeaponType == 1 && !GameManager.Instance.IsGarethModeOn())
 			{
 				_currentAmmoShotgun--;
 				EmitSignal(SignalName.UpdateShotgunAmmo, _currentAmmoShotgun);
@@ -572,10 +610,10 @@ public partial class PlayerCharacter : CharacterBody2D
 
 	public void TakeDmg(int damage)
 	{
-		if (Health > 0 && _isLiving)
-		{
+		if (GameManager.Instance.IsGarethModeOn() && Health > 0 && _isLiving)
+			Health -= damage / 4;
+		else if (!(GameManager.Instance.IsGarethModeOn() && Health > 0) && _isLiving)
 			Health -= damage;
-		}
 
 		if (Health <= 0)
 		{
@@ -758,6 +796,20 @@ public partial class PlayerCharacter : CharacterBody2D
 		{
 			_meleeSFX.Play();
 		}
+	}
+	private void OnCheatActivated()
+	{
+		if (_animationPlayer != null && !GameManager.Instance.IsGarethModeOn())
+		{
+			_animationPlayer.Play("ActivateGareth");
+			_cheatSpeedMultiplier = 2.0f;
+		}
+		else
+		{
+			_animationPlayer.Play("DeactivateGareth");
+			_cheatSpeedMultiplier = 1.0f;
+		}
+		GameManager.Instance.ToggleGarethMode();
 	}
 	public int GetRevolverAmmo()
 	{
