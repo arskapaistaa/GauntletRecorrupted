@@ -1258,6 +1258,9 @@ public partial class Enemy : CharacterBody2D
 
 	private void OnDestroyTimerTimedOut()
 	{
+		Level.Current.ChangeEnemyCount(-1);
+		GameManager.Instance.OnKillsChanged(ThisEnemyType.ToString());
+
 		QueueFree();
 	}
 }
