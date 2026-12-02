@@ -49,8 +49,6 @@ public partial class DeathMenu : Control
 
 	private void OnRestartButtonPressed()
 	{
-		GameManager.Instance.ResetStats();
-
 		GetTree().ReloadCurrentScene();
 		Visible = false;
 	}

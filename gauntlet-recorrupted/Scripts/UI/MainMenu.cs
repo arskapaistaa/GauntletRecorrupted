@@ -4,7 +4,10 @@ using System;
 public partial class MainMenu : Control
 {
 	[Export] private AnimationPlayer _animations = null;
-
+	[Export] private Control _grabFocusTitle = null;
+	[Export] private Control _grabFocusSettings = null;
+	[Export] private Control _grabFocusStats = null;
+	[Export] private Control _grabFocusExit = null;
 	public bool ComingFormInGameMenu = false;
 	public override void _Ready()
 	{
@@ -45,11 +48,41 @@ public partial class MainMenu : Control
         if (animName == "OpenSettings")
 		{
 			GameManager.Instance.SetGameState(GameManager.GameState.Settings);
+			_grabFocusSettings.GrabFocus();
 		}
 
 		if (animName == "CloseSettings")
 		{
 			GameManager.Instance.SetGameState(GameManager.GameState.Menu);
+			_grabFocusTitle.GrabFocus();
+		}
+
+		if (animName == "OpenStats")
+		{
+			_grabFocusStats.GrabFocus();
+		}
+
+		if (animName == "OpenExit")
+		{
+			_grabFocusExit.GrabFocus();
+		}
+
+		if (animName == "CloseStats")
+		{
+			_grabFocusTitle.GrabFocus();
+		}
+
+		if (animName == "CloseExit")
+		{
+			_grabFocusTitle.GrabFocus();
 		}
     }
+
+	public void GrabFocus(Control control)
+	{
+		if (control != null)
+		{
+			control.GrabFocus();
+		}
+	}
 }

@@ -5,6 +5,7 @@ public partial class Level : Node2D
 {
 	public static Level Current;
 
+	[Export] public int LevelID = 0;
 	[Export] public bool IsThisTutorialLevel = false;
 	[Export] public bool IsThisFinalLevel = false;
 
@@ -69,8 +70,6 @@ public partial class Level : Node2D
 	public override void _EnterTree()
 	{
 		Current = this;
-
-
 	}
 	public override void _Ready()
 	{
