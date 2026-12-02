@@ -190,6 +190,8 @@ public partial class Enemy : CharacterBody2D
 
 	public Vector2 SpawnPoint;
 
+	[Signal] public delegate void BearHealthUpdatedEventHandler();
+
 	public override void _Ready()
 	{
 		if (_brain == null)
@@ -583,14 +585,6 @@ public partial class Enemy : CharacterBody2D
 				RushAttackMovement(delta, AttackSpeed);
 			}
 		}
-
-		/* if (_sprite.Animation == "Attack")
-		{
-			if (_attackSfx.Playing == false)
-			{
-				_attackSfx.Play();
-			}
-		 } */
 	}
 
 	public void DashAttackMovement(float speed)
@@ -840,6 +834,11 @@ public partial class Enemy : CharacterBody2D
 		if (_health > 0)
 		{
 			_health -= dmg;
+
+			if (ThisEnemyType == EnemyType.Bear)
+			{
+				EmitSignal(SignalName.BearHealthUpdated);
+			}
 		}
 
 		// Defeat
@@ -848,11 +847,6 @@ public partial class Enemy : CharacterBody2D
 			Defeat();
 			return;
 		}
-
-		/* if (_damagedSfx != null)
-		{
-			_damagedSfx.Play();
-		} */
 	}
 
 	private void Defeat()
@@ -1000,7 +994,7 @@ public partial class Enemy : CharacterBody2D
 		{
 			if (CheckTargetReachable(body.GlobalPosition))
 			{
-			_brain.PlayerEntered();
+				_brain.PlayerEntered();
 			}
 		}
 	}
@@ -1251,7 +1245,10 @@ public partial class Enemy : CharacterBody2D
 
 	private void OnIdleTimerTimedOut()
 	{
-		_brain.IdleTimerTimedOut();
+		if (_brain.CurrentState == Brain.State.Idle)
+		{
+			_brain.IdleTimerTimedOut();
+		}
 	}
 
 	private void OnRangedCooldownTimerTimedOut()
@@ -1268,6 +1265,9 @@ public partial class Enemy : CharacterBody2D
 
 	private void OnDestroyTimerTimedOut()
 	{
+		Level.Current.ChangeEnemyCount(-1);
+		GameManager.Instance.OnKillsChanged(ThisEnemyType.ToString());
+
 		QueueFree();
 	}
 }

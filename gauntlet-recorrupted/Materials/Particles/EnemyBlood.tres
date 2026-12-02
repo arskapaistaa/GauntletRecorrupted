@@ -18,5 +18,5 @@ radial_velocity_max = 199.99997
 gravity = Vector3(0, 0, 0)
 damping_min = 50.000004
 damping_max = 100.00001
-color = Color(0.7948266, 0.78562605, 0.6737601, 1)
+color = Color(0.552962, 1.3596937e-06, 4.813075e-07, 1)
 color_ramp = SubResource("GradientTexture1D_dxocv")

@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://ceso6ufuuph7m" path="res://Art/UserInterface/ArtUiEyes.png" id="8_ol1bw"]
 [ext_resource type="Texture2D" uid="uid://kxqgpae4mmm5" path="res://Art/UserInterface/ShotgunAmmo2Bullets.png" id="9_1vt16"]
 [ext_resource type="Texture2D" uid="uid://hlvtra4hg7ep" path="res://Art/Environment/ArtExit.png" id="9_bbnj7"]
+[ext_resource type="Texture2D" uid="uid://cqoa3ehxlxapc" path="res://Art/UserInterface/BossHealthbarBase.png" id="14_ol1bw"]
+[ext_resource type="Texture2D" uid="uid://bxoxg5vl6d0pm" path="res://Art/UserInterface/BossHealthbar.png" id="15_ga83m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l23vg"]
 atlas = ExtResource("3_e1ed1")
@@ -156,7 +158,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cfvno")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Opening",
 "speed": 5.0
 }]
@@ -357,7 +359,7 @@ file = "res://Art/Cutscenes/HellsWellStartingIntroFinalFinal.ogv"
 [node name="GUI" type="CanvasLayer" unique_id=1183544404]
 process_mode = 3
 
-[node name="GUI" type="Control" parent="." unique_id=691931920 node_paths=PackedStringArray("_fpsLabel", "_healthLabel", "_healthIndicator", "_exitIndicatorBumped", "Revolver", "Shotgun", "_revolverAmmoSprite", "_shotgunAmmoSprite", "_exitOpenParticles", "_exitOpenParticlesSmall")]
+[node name="GUI" type="Control" parent="." unique_id=691931920 node_paths=PackedStringArray("_fpsLabel", "_healthLabel", "_healthIndicator", "_exitIndicatorBumped", "Revolver", "Shotgun", "_bearHealthbar", "_revolverAmmoSprite", "_shotgunAmmoSprite", "_exitOpenParticles", "_exitOpenParticlesSmall")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -371,6 +373,7 @@ _healthIndicator = NodePath("Heart/HeartIndicator")
 _exitIndicatorBumped = NodePath("Exit/ExitIndicatorBumped")
 Revolver = NodePath("Revolver")
 Shotgun = NodePath("Shotgun")
+_bearHealthbar = NodePath("BearHealthbar")
 _revolverAmmoSprite = NodePath("Revolver/TextureRect/RevolverAmmo")
 _shotgunAmmoSprite = NodePath("Shotgun/TextureRect/ShotgunAmmo")
 _exitOpenParticles = NodePath("Exit/ExitIndicatorBumped/Particles")
@@ -445,11 +448,11 @@ grow_horizontal = 0
 [node name="ExitIndicatorBumped" type="AnimatedSprite2D" parent="GUI/Exit" unique_id=1636551941]
 position = Vector2(24, 45)
 sprite_frames = SubResource("SpriteFrames_b8td4")
-animation = &"Closed"
+animation = &"Opening"
 
 [node name="GoosebumpEyes" type="AnimatedSprite2D" parent="GUI/Exit/ExitIndicatorBumped" unique_id=882886170]
 sprite_frames = SubResource("SpriteFrames_0bbjp")
-animation = &"Scared"
+animation = &"Default"
 
 [node name="Particles" parent="GUI/Exit/ExitIndicatorBumped" unique_id=662982838 instance=ExtResource("6_bbnj7")]
 
@@ -530,6 +533,24 @@ frame = 2
 frame_progress = 1.0
 centered = false
 
+[node name="BearHealthbar" type="TextureProgressBar" parent="GUI" unique_id=16195752]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -186.0
+offset_top = 42.999996
+offset_right = 186.0
+offset_bottom = 75.0
+grow_horizontal = 2
+scale = Vector2(0.7, 0.7)
+pivot_offset = Vector2(186, 0)
+max_value = 400.0
+value = 400.0
+texture_under = ExtResource("14_ol1bw")
+texture_progress = ExtResource("15_ga83m")
+texture_progress_offset = Vector2(8, 4)
+
 [node name="Animations" type="Control" parent="." unique_id=1911091305]
 layout_mode = 3
 anchors_preset = 15
@@ -583,6 +604,7 @@ expand = true
 
 [node name="PauseMenu" parent="." unique_id=1923251465 instance=ExtResource("2_17j7b")]
 visible = false
+MainMenuScene = "uid://cfmj0l8f6okh5"
 
 [node name="GameOverMenu" parent="." unique_id=828802279 instance=ExtResource("3_n3sgb")]
 visible = false

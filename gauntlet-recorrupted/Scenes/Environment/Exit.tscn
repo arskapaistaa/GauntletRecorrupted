@@ -188,7 +188,6 @@ script = ExtResource("1_cilr6")
 _sprite = NodePath("AnimatedSprite2D")
 _exitOpenParticles = NodePath("Particles")
 _exitLight = NodePath("PointLight2D")
-_nextLevelPath = "res://Scenes/PlayTestScene/TestMenu.tscn"
 _transitionName = "FadeInAndOut"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1806105699]
@@ -198,7 +197,6 @@ animation = &"Open"
 autoplay = "UnReady"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=121279905]
-visible = false
 shape = SubResource("RectangleShape2D_sopei")
 
 [node name="Particles" parent="." unique_id=662982838 instance=ExtResource("4_43o76")]

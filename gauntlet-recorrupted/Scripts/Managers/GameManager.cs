@@ -10,7 +10,7 @@ public partial class GameManager : Node
 	}
 
 	[Export] private AudioStreamPlayer _buttonSFX;
-	[Export] private AudioStreamPlayer _gameplayMusic;
+	[Export] private AudioStreamPlayer[] _gameplayMusic;
 	[Signal] public delegate void SkipLevelEventHandler();
 
 	private int _kills;
@@ -25,7 +25,7 @@ public partial class GameManager : Node
 
 	public int CurrentLevel
 	{
-		set { _currentLevel = Mathf.Clamp(_currentLevel, 1, 10); }
+		set { _currentLevel = Mathf.Clamp(_currentLevel, 0, 10); }
 		get { return _currentLevel; }
 	}
 
@@ -134,6 +134,8 @@ public partial class GameManager : Node
 	/// <param name="state">Next state</param>
 	public void SetGameState(GameState state)
 	{
+		GameState previous = CurrentGameState;
+
 		CurrentGameState = state;
 		GD.Print(CurrentGameState.ToString());
 		if (CurrentGameState != GameState.Game && !_usingController)
@@ -141,11 +143,11 @@ public partial class GameManager : Node
 
 		if (state == GameState.Game)
 		{
-			PlayGameplayMusic();
+			PlayGameplayMusic(Level.Current.LevelID);
 		}
 		else
 		{
-			StopGameplayMusic();
+			StopGameplayMusic(CurrentLevel);
 		}
 	}
 
@@ -212,24 +214,30 @@ public partial class GameManager : Node
 		}
 	}
 
-	public void PlayGameplayMusic()
+	public void PlayGameplayMusic(int levelID)
 	{
 		if (_gameplayMusic != null)
 		{
-			if (_gameplayMusic.Playing == false)
+			if (_gameplayMusic[CurrentLevel].Playing == true)
 			{
-				_gameplayMusic.Play();
+				StopGameplayMusic(CurrentLevel);
+			}
+
+			if (_gameplayMusic[levelID].Playing == false)
+			{
+				CurrentLevel = levelID;
+				_gameplayMusic[levelID].Play();
 			}
 		}
 	}
 
-	public void StopGameplayMusic()
+	public void StopGameplayMusic(int levelID)
 	{
 		if (_gameplayMusic != null)
 		{
-			if (_gameplayMusic.Playing == true)
+			if (_gameplayMusic[levelID].Playing == true)
 			{
-				_gameplayMusic.Stop();
+				_gameplayMusic[levelID].Stop();
 			}
 		}
 	}

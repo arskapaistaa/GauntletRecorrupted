@@ -116,7 +116,6 @@ public partial class Brain : Node
 
 	/// <summary>
 	/// What happens when enemy dies.
-	/// Also tell for Level and Gamemanager that enemy is died.
 	/// </summary>
 	public void Defeat()
 	{
@@ -124,9 +123,6 @@ public partial class Brain : Node
 		if (CurrentState != State.Defeat)
 		{
 			SetCurrentState(State.Defeat);
-
-			Level.Current.ChangeEnemyCount(-1);
-			GameManager.Instance.OnKillsChanged(_enemy.ThisEnemyType.ToString());
 		}
 	}
 
@@ -270,9 +266,14 @@ public partial class Brain : Node
 	/// <param name="state">The next state</param>
 	public void SetCurrentState(State state)
 	{
+		if (CurrentState == State.Defeat)
+		{
+			return;
+		}
+
 		if (_isBehaviourRandomized)
 		{
-			if (AfterThisStateGetRandomizedList.Contains(CurrentState))
+			if (state != State.Defeat && AfterThisStateGetRandomizedList.Contains(CurrentState))
 			{
 				state = RandomizedState();
 			}

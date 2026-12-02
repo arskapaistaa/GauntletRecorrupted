@@ -5,6 +5,7 @@ public partial class Level : Node2D
 {
 	public static Level Current;
 
+	[Export] public int LevelID = 0;
 	[Export] public bool IsThisTutorialLevel = false;
 	[Export] public bool IsThisFinalLevel = false;
 
@@ -26,8 +27,10 @@ public partial class Level : Node2D
 	[ExportCategory("Node preferences")]
 	[Export] public NavigationRegion2D _navRegion = null;
 	[Export] public PlayerCharacter Player = null;
+	[Export] public Enemy Bear = null;
 	[Export] public DiggableTiles DiggableTiles = null;
 	[Export] private Timer _eventCheckTimer = null;
+
 
 	public enum EndingCondition
 	{
@@ -69,8 +72,6 @@ public partial class Level : Node2D
 	public override void _EnterTree()
 	{
 		Current = this;
-
-
 	}
 	public override void _Ready()
 	{
@@ -138,10 +139,6 @@ public partial class Level : Node2D
 		if (_navRegion != null && !_navRegion.IsBaking())
 		{
 			_navRegion.BakeNavigationPolygon();
-		}
-		else
-		{
-			GD.PrintErr("Level is missing NavRegion");
 		}
 	}
 

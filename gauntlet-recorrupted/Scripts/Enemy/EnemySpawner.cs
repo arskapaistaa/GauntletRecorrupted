@@ -23,6 +23,7 @@ public partial class EnemySpawner : StaticBody2D
 	[Export] private AnimatedSprite2D _sprite = null;
 	[Export] private GpuParticles2D _takeDmgParticles = null;
 	[Export] private AudioStreamPlayer2D _takeDmgSFX = null;
+	[Export] private AudioStreamPlayer2D _defeatSFX = null;
 	[Export] private Marker2D _spawnPoint = null; // Can be left null. If you want enemy to go spawn position, then set this.
 	[Export] private Area2D _playerDetectionArea = null;
 
@@ -50,13 +51,10 @@ public partial class EnemySpawner : StaticBody2D
 
 	public override void _Ready()
 	{
-		if (_spawnTimer == null)
+		if (_spawnTimer != null)
 		{
-			GD.PrintErr("Spawner has no timer");
-			return;
+			_spawnTimer.Timeout += OnSpawnTimerTimeout;
 		}
-
-		_spawnTimer.Timeout += OnSpawnTimerTimeout;
 
 		if (_spawnTimer.IsStopped())
 		{
@@ -81,9 +79,12 @@ public partial class EnemySpawner : StaticBody2D
 		_playerCheckTimer = _playerCheckInterval;
 	}
 
-    public override void _ExitTree()
-    {
-        _spawnTimer.Timeout -= OnSpawnTimerTimeout;
+	public override void _ExitTree()
+	{
+		if (_spawnTimer != null)
+		{
+			_spawnTimer.Timeout -= OnSpawnTimerTimeout;
+		}
 
 		if (!_spawnTimer.IsStopped())
 		{
@@ -101,11 +102,11 @@ public partial class EnemySpawner : StaticBody2D
 			_playerDetectionArea.BodyEntered -= OnBodyEntered;
 			_playerDetectionArea.BodyExited -= OnBodyExited;
 		}
-    }
+	}
 
-    public override void _Process(double delta)
-    {
-        UpdateAnimation();
+	public override void _Process(double delta)
+	{
+		UpdateAnimation();
 
 		if (_playerEnteredArea)
 		{
@@ -117,7 +118,7 @@ public partial class EnemySpawner : StaticBody2D
 				_playerCheckTimer = _playerCheckInterval;
 			}
 		}
-    }
+	}
 
 	/// <summary>
 	/// Method that starts the spawning event.
@@ -206,18 +207,23 @@ public partial class EnemySpawner : StaticBody2D
 		EmitSignal(SignalName.SpawnerDamaged);
 	}
 
-    private void Destroy()
-    {
+	private void Destroy()
+	{
 		IsAlive = false;
-        CurrentState = State.Defeat;
+		CurrentState = State.Defeat;
+
+		if (_defeatSFX != null)
+		{
+			_defeatSFX.Play();
+		}
 
 		SetParticleAmountRatio(Level.Current.Player.BaseParticleAmountRatio);
 
-		_spawnTimer.QueueFree();
+		_spawnTimer.Stop();
 
 		Level.Current.ChangeSpawnerCount();
 		GameManager.Instance.OnSpawnerDestroyedChanged();
-    }
+	}
 
 	public void IncreaseActiveEnemiesCount()
 	{
@@ -295,31 +301,31 @@ public partial class EnemySpawner : StaticBody2D
 	}
 
 	private void OnSpawnTimerTimeout()
-    {
-        StartSpawning();
-    }
+	{
+		StartSpawning();
+	}
 
 	private void OnPlayerCheckTimerTimeout()
-    {
-        CheckDistanceToPlayer();
-    }
+	{
+		CheckDistanceToPlayer();
+	}
 
 	private void OnFrameChanged()
-    {
+	{
 		// Spawn only on one frame.
 		// If needed, spawning can be also checked in _Process.
-        if (_sprite.Animation == "Spawn")
+		if (_sprite.Animation == "Spawn")
 		{
 			if (_sprite.Frame == _spawnFrame)
 			{
 				Spawn();
 			}
 		}
-    }
+	}
 
 	private void OnAnimationFinished()
-    {
-        if (_sprite.Animation == "Spawn")
+	{
+		if (_sprite.Animation == "Spawn")
 		{
 			CurrentState = State.Idle;
 		}
@@ -333,22 +339,22 @@ public partial class EnemySpawner : StaticBody2D
 		{
 			QueueFree();
 		}
-    }
+	}
 
 	private void OnBodyEntered(Node2D body)
-    {
-        if (body is PlayerCharacter)
+	{
+		if (body is PlayerCharacter)
 		{
 			_playerEnteredArea = true;
 		}
-    }
+	}
 
 	private void OnBodyExited(Node2D body)
-    {
-        if (body is PlayerCharacter)
+	{
+		if (body is PlayerCharacter)
 		{
 			_playerEnteredArea = false;
 			SetParticleAmountRatio(Level.Current.Player.BaseParticleAmountRatio);
 		}
-    }
+	}
 }

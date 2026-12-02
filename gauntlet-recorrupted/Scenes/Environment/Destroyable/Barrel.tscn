@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://c0g0adlynj64m" path="res://Art/Environment/BarrelSpritesheet.png" id="1_3lhxn"]
 [ext_resource type="Script" uid="uid://chc4ebnnhaukj" path="res://Scripts/Environment/Destroyable.cs" id="2_tg5a2"]
 [ext_resource type="PackedScene" uid="uid://ccmo7dj4cop0l" path="res://Scenes/Particles/BarrelParticles.tscn" id="3_tg5a2"]
-[ext_resource type="AudioStream" uid="uid://dd7ygupxdbi0r" path="res://Audio/SFX/Environment/Destroyables/Damage2.ogg" id="4_48ej3"]
+[ext_resource type="AudioStream" uid="uid://rttyxiw3oygi" path="res://Audio/SFX/Environment/Destroyables/Barrel.ogg" id="4_48ej3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3lhxn"]
 atlas = ExtResource("1_3lhxn")

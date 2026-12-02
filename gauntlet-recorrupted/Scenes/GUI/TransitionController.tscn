@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://cdoi22w881ase"]
 
 [ext_resource type="Script" uid="uid://dmg1sjbj5galy" path="res://Scripts/Managers/TransitionController.cs" id="1_877fm"]
+[ext_resource type="Texture2D" uid="uid://tmcht3b216jr" path="res://Art/Portrait/ArtPortraitRoach.png" id="2_ld0q4"]
+[ext_resource type="Theme" uid="uid://ds6x7gmdv38w1" path="res://Theme/DefaultTheme.tres" id="3_5aigg"]
+[ext_resource type="Texture2D" uid="uid://cy1boieiva85" path="res://Art/Portrait/ArtPortraitTick.png" id="3_dc182"]
+[ext_resource type="Texture2D" uid="uid://dyeo3c4ow8gh3" path="res://Art/Portrait/ArtPortraitAdult.png" id="4_hctf7"]
+[ext_resource type="Texture2D" uid="uid://cui8d2yrx2ial" path="res://Art/Portrait/ArtPortraitLiero.png" id="5_as54p"]
+[ext_resource type="Texture2D" uid="uid://vffclkdihnak" path="res://Art/Portrait/ArtPortraitSpider.png" id="6_3oxr2"]
 
 [sub_resource type="Animation" id="Animation_ggudn"]
 resource_name = "FadeIn"
+length = 5.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -28,6 +35,18 @@ tracks/1/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Control/Tip:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_pwykd"]
 resource_name = "FadeOut"
@@ -38,10 +57,10 @@ tracks/0/path = NodePath("CanvasLayer/Control/ColorRect:color")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -54,6 +73,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Control/Tip:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_2sxs1"]
@@ -82,6 +113,18 @@ tracks/1/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/Control/Tip:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_pwykd"]
 _data = {
@@ -90,8 +133,14 @@ _data = {
 &"RESET": SubResource("Animation_2sxs1")
 }
 
-[node name="TransitionController" type="Node" unique_id=1356249380]
+[node name="TransitionController" type="Node" unique_id=1356249380 node_paths=PackedStringArray("_animationPlayer", "_picture", "_tipLabel")]
+process_mode = 3
 script = ExtResource("1_877fm")
+_animationPlayer = NodePath("AnimationPlayer")
+_picture = NodePath("CanvasLayer/Control/Tip/TextureRect")
+_tipLabel = NodePath("CanvasLayer/Control/Tip/Label")
+_pictureTextures = Array[Texture2D]([ExtResource("2_ld0q4"), ExtResource("3_dc182"), ExtResource("4_hctf7"), ExtResource("5_as54p"), ExtResource("6_3oxr2")])
+_tipText = PackedStringArray("Enemies takes more damage while attacking.", "Don\'t take damage...", "Some of the destroyables damages nearby.", "Try to melee enemy.", "You don\'t have to take every fight, try to go stealthly.")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=932540395]
 libraries/ = SubResource("AnimationLibrary_pwykd")
@@ -115,3 +164,53 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0)
+
+[node name="Tip" type="Control" parent="CanvasLayer/Control" unique_id=1402954233]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -55.0
+offset_right = 20.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/Tip" unique_id=709868912]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -75.0
+offset_right = 75.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ld0q4")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/Tip" unique_id=643748994]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -165.0
+offset_top = 95.0
+offset_right = 165.0
+offset_bottom = 136.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_5aigg")
+theme_override_colors/font_color = Color(0.92729557, 0.81704146, 0.7774709, 1)
+theme_override_colors/font_shadow_color = Color(0.5845201, 0.21349213, 0.18226218, 1)
+text = "Did you know?
+Enemies takes critical damage while attacking."
+horizontal_alignment = 1

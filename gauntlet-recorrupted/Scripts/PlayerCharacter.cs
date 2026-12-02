@@ -30,7 +30,6 @@ public partial class PlayerCharacter : CharacterBody2D
 	[Export] private PackedScene BreakEffectScene;
 	[Export] private AnimatedSprite2D PlayerSprite;
 	[Export] private Area2D MeleeArea;
-	[Export] private Cursor CustomCursor;
 	[Export] private AnimatedSprite2D AimArrow;
 	[Export] private RayCast2D DigRay;
 	[Export] private AudioListener2D AudioListener;
@@ -46,6 +45,10 @@ public partial class PlayerCharacter : CharacterBody2D
 	[Export] private AudioStreamPlayer2D _reloadShotgunSFX = null;
 	[Export] private AudioStreamPlayer2D _switchToRevolverSFX = null;
 	[Export] private AudioStreamPlayer2D _switchToShotgunSFX = null;
+	[Export] private AudioStreamPlayer2D _deathSFX = null;
+	[Export] private AudioStreamPlayer2D _damageSFX1 = null;
+	[Export] private AudioStreamPlayer2D _damageSFX2 = null;
+	[Export] private AudioStreamPlayer2D _damageSFX3 = null;
 
 	// Signals
 	[Signal] public delegate void WeaponSwitchedEventHandler(int newWeaponType);
@@ -166,13 +169,13 @@ public partial class PlayerCharacter : CharacterBody2D
 		if (_shootTimer > 0)
 		{
 			_shootTimer -= (float)delta;
-		}
-		else
-		{
-			_shootTimer = 0;
-			if (_isReloading)
+			if (_shootTimer <= 0)
 			{
-				FinishReload();
+				_shootTimer = 0;
+				if (_isReloading)
+				{
+					FinishReload();
+				}
 			}
 		}
 	}
@@ -456,7 +459,7 @@ public partial class PlayerCharacter : CharacterBody2D
 		}
 		else
 		{
-			aimDirection = (GetGlobalMousePosition() - MuzzlePoint.GlobalPosition).Normalized();
+			aimDirection = (GetGlobalMousePosition() - GlobalPosition).Normalized();
 		}
 
 		if (WeaponType == 0)
@@ -470,9 +473,9 @@ public partial class PlayerCharacter : CharacterBody2D
 			for (int i = 0; i < ShotgunPelletCount; i++)
 			{
 				float spreadDegrees = (float)GD.RandRange(-ShotgunSpreadAngle, ShotgunSpreadAngle);
-					float spreadRadians = Mathf.DegToRad(spreadDegrees);
-					Vector2 shotDirection = aimDirection.Rotated(spreadRadians);
-					SpawnBullet(shotDirection);
+				float spreadRadians = Mathf.DegToRad(spreadDegrees);
+				Vector2 shotDirection = aimDirection.Rotated(spreadRadians);
+				SpawnBullet(shotDirection);
 			}
 			_knockback = -aimDirection * RecoilForce;
 		}
@@ -584,8 +587,21 @@ public partial class PlayerCharacter : CharacterBody2D
 			GameManager.Instance.OnDeathsChanged();
 			EmitSignal(SignalName.PlayerDied);
 		}
-		FlashSprite();
 
+		if (Health > 0 && _damageSFX1 != null && _damageSFX2 != null && _damageSFX3 != null)
+		{
+			int randomSFX = (int)(GD.Randi() % 3);
+			if (randomSFX == 0)
+				_damageSFX1.Play();
+			else if (randomSFX == 1)
+				_damageSFX2.Play();
+			else if (randomSFX == 2)
+				_damageSFX3.Play();
+		}
+		if (Health <= 0 && _deathSFX != null)
+			_deathSFX.Play();
+
+		FlashSprite();
 		EmitSignal(SignalName.PlayerHealthChanged);
 	}
 
@@ -781,5 +797,10 @@ public partial class PlayerCharacter : CharacterBody2D
 	public bool IsAlive()
 	{
 		return _isLiving;
+	}
+
+	public bool IsReloading()
+	{
+		return _isReloading;
 	}
 }

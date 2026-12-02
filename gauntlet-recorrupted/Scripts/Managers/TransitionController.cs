@@ -10,8 +10,11 @@ public partial class TransitionController : Node
 	}
 
 	private string _pathToNextScene = "";
-	private AnimationPlayer _animationPlayer = null;
-
+	[Export] private AnimationPlayer _animationPlayer = null;
+	[Export] private TextureRect _picture = null;
+	[Export] private Label _tipLabel = null;
+	[Export] private Texture2D[] _pictureTextures;
+	[Export] private string[] _tipText;
 	[Signal] public delegate void TransitionFinishedEventHandler();
 
     public override void _EnterTree()
@@ -24,11 +27,6 @@ public partial class TransitionController : Node
 		{
 			QueueFree();
 			return;
-		}
-
-		if (_animationPlayer == null)
-		{
-			_animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
 		}
 
 		if (_animationPlayer != null)
@@ -56,6 +54,8 @@ public partial class TransitionController : Node
 		{
 			_pathToNextScene = path;
 
+			Instantiate();
+			SlowDown();
 			switch (animationName)
 			{
 				case "FadeInAndOut":
@@ -65,16 +65,47 @@ public partial class TransitionController : Node
 		}
 	}
 
+	private void Instantiate()
+	{
+		if (_picture != null)
+		{
+			_picture.Texture = _pictureTextures[RandomizeTip(_pictureTextures.Length)];
+		}
+
+		if (_tipLabel != null)
+		{
+			_tipLabel.Text = _tipText[RandomizeTip(_tipText.Length)];
+		}
+	}
 	private void OnAnimationFinished(StringName animName)
     {
 		if (animName == "FadeIn")
 		{
 			GetTree().CallDeferred("change_scene_to_file", _pathToNextScene);
 
+			GetTree().Paused = false;
 			_animationPlayer.Play("FadeOut");
 			EmitSignal(SignalName.TransitionFinished);
 		}
-
-
     }
+
+	private int RandomizeTip(int length)
+	{
+		int randomNum = GD.RandRange(0, length - 1);
+		return randomNum;
+	}
+
+	private void SlowDown()
+	{
+		Tween tween = CreateTween();
+		tween.TweenProperty(Engine.Singleton, "time_scale", 0.2f, 0.5f);
+
+		tween.Finished += () =>
+		{
+			GetTree().Paused = true;
+
+			Tween tweenResume = CreateTween();
+			tweenResume.TweenProperty(Engine.Singleton, "time_scale", 1f, 0.2f);
+		};
+	}
 }
