@@ -1200,7 +1200,7 @@ PlayerCharacter = NodePath("../Player")
 [node name="CanvasLayer" parent="." unique_id=1183544404 instance=ExtResource("10_8tc7b")]
 
 [node name="ExitIndicatorBumped" parent="CanvasLayer/GUI/Exit" parent_id_path=PackedInt32Array(1183544404, 1075959590) index="0" unique_id=1636551941]
-animation = &"Closed"
+position = Vector2(25, 44)
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=259437725]
 z_index = 1000
