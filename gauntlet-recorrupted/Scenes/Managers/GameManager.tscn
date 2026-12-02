@@ -20,16 +20,19 @@ volume_db = -6.0
 bus = &"Music"
 
 [node name="GameplayMusic1" type="AudioStreamPlayer" parent="GlobalAudio" unique_id=135150392]
+process_mode = 3
 stream = ExtResource("3_lyu6u")
 volume_db = -24.0
 bus = &"Music"
 
 [node name="GameplayMusic2" type="AudioStreamPlayer" parent="GlobalAudio" unique_id=1059311283]
+process_mode = 3
 stream = ExtResource("4_3bpoc")
 volume_db = -24.0
 bus = &"Music"
 
 [node name="GameplayMusic3" type="AudioStreamPlayer" parent="GlobalAudio" unique_id=987464230]
+process_mode = 3
 stream = ExtResource("5_lyu6u")
 volume_db = -24.0
 bus = &"Music"

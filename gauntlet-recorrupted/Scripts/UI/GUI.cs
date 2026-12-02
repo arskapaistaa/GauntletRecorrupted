@@ -9,6 +9,7 @@ public partial class GUI : Control
 	[Export] private AnimatedSprite2D _exitIndicatorBumped = null;
 	[Export] private TextureRect Revolver = null;
 	[Export] private TextureRect Shotgun = null;
+	[Export] private TextureProgressBar _bearHealthbar = null;
 	[Export] private AnimatedSprite2D _revolverAmmoSprite = null;
 	[Export] private AnimatedSprite2D _shotgunAmmoSprite = null;
 	[Export] private GpuParticles2D _exitOpenParticles = null;
@@ -16,6 +17,7 @@ public partial class GUI : Control
 
 	private PlayerCharacter _player = null;
 	private Level _currentLevel = null;
+	private Enemy _bear = null;
 	private float _currentReloadFraction = 0;
 	private float _reloadFractionTimer = 0;
 	private int _reloadFractionAmount = 0;
@@ -34,6 +36,27 @@ public partial class GUI : Control
 			_currentLevel = Level.Current;
 			_currentLevel.ExitReady += OnExitReady;
 		}
+
+		if (_bear == null && _currentLevel.LevelID == 5)
+		{
+			if (Level.Current.Bear != null)
+			{
+				_bear = Level.Current.Bear;
+			}
+
+			_bear.BearHealthUpdated += OnBearHealthUpdated;
+
+			if (_bearHealthbar != null)
+			{
+				_bearHealthbar.MaxValue = _bear.Health;
+				_bearHealthbar.Visible = true;
+				OnBearHealthUpdated();
+			}
+		}
+		else
+			{
+				_bearHealthbar.Visible = false;
+			}
 
 		if (_player != null && _healthLabel != null)
 		{
@@ -93,7 +116,12 @@ public partial class GUI : Control
 		{
 			_exitOpenParticles.Finished -= OnExitOpenParticlesFinished;
 		}
-	}
+
+		if (_bear != null)
+		{
+			_bear.BearHealthUpdated -= OnBearHealthUpdated;
+		}
+    }
 
 	public override void _Process(double delta)
 	{
@@ -191,6 +219,14 @@ public partial class GUI : Control
 			}
 		}
 	}
+
+	private void OnBearHealthUpdated()
+    {
+        if (_bearHealthbar != null)
+		{
+			_bearHealthbar.Value = _bear.Health;
+		}
+    }
 
 	private void ReloadAnimation(int weaponType)
 	{

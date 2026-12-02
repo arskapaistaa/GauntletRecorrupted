@@ -19,15 +19,18 @@
 [ext_resource type="Shader" uid="uid://3cxnjyced5ui" path="res://Materials/Shaders/PixelatedFog.gdshader" id="13_rxnlt"]
 [ext_resource type="PackedScene" uid="uid://b1i01plpso6s3" path="res://Scenes/Environment/Destroyable/Bottle.tscn" id="14_75wyx"]
 [ext_resource type="PackedScene" uid="uid://dw87ycdqt76cg" path="res://Scenes/Characters/Enemy/Bear.tscn" id="14_qjwe3"]
+[ext_resource type="PackedScene" uid="uid://4gswrml3a4rk" path="res://Scenes/Environment/Destroyable/Barrel.tscn" id="14_v5jak"]
+[ext_resource type="PackedScene" uid="uid://sh2l5n4u772q" path="res://Scenes/Environment/Destroyable/BarrelGoo.tscn" id="15_rktb2"]
+[ext_resource type="PackedScene" uid="uid://dwnpjo514hvmw" path="res://Scenes/Characters/Enemy/Liero.tscn" id="22_0vh7a"]
 [ext_resource type="PackedScene" uid="uid://bsdr5k6msb208" path="res://Scenes/Characters/PlayerCharacter.tscn" id="22_uiao1"]
 [ext_resource type="PackedScene" uid="uid://cwpccqdv8gmmx" path="res://Scenes/Cursor.tscn" id="23_0ufs7"]
 [ext_resource type="PackedScene" uid="uid://dlx6idtihed6y" path="res://Scenes/GUI/GUI.tscn" id="24_0firu"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_vibt6"]
-vertices = PackedVector2Array(3049.2813, 834.28906, 3046.9922, 832, 3346, 832, 3619.2813, 1660.7109, 4034, 1520, 4034, 2368, 3346, 2112, 3580.711, 1699.2813, 2066, -192, 3010, 496, 3010, 795.52344, 2958, 781.59375, 1810, 64, 1810, -192, 3475.289, 1516.7188, 3063.4063, 887, 3528, 1502.5938, 6594, 576, 6594, 1088, 4370, 832, 6338, 576, 6338, 320, 4370, 496, 5826, 320, 4882, 1856, 4882, 1520, 6338, 1776, 6338, 2032, 6082, 2032, 4034, -448, 4802, -448, 4802, -192, 4034, 496, 5570, -192, 5570, 64, 5826, 64, 4034, 832, 3346, 496, 2834, -448, 6850, 1088, 6850, 1264, 6594, 1264, 6594, 1776, 4370, 2368, 4370, 1856, 5826, 2288, 5314, 2800, 4802, 3056, 6082, 2288, 5826, 2800, 5314, 3056, 4802, 3312, 4546, 3312, 4546, 3568, 4034, 3568, 4034, 3824, 3778, 3824, 3778, 4080, 3346, 4080, 3346, 3824, 2834, 3824, 2834, 3568, 2578, 3568, 2578, 3312, 2754, 2112, 2322, 3312, 2322, 3056, 1810, 3056, 1810, 2800, 2754, 1520, 1298, 2800, 1298, 2544, 2866.7188, 939.71094, 2905.289, 978.28125, 1042, 2544, 1042, 2288, 2852.5938, 887, 786, 2288, 786, 2032, 1042, 1088, 1298, 576, 1554, 320, 530, 2032, 530, 1776, 274, 1776, 274, 1344, 530, 1344, 530, 1088, 1042, 576, 1298, 320, 2866.7188, 834.28906, 1554, 64, 2905.289, 795.71875, 2066, -448, 2834, -704, 4034, -704, 3633.4063, 1608, 3619.2813, 1555.2891, 3580.711, 1516.7188, 3049.2813, 939.71094, 3010.711, 978.28125, 3436.7188, 1555.2891, 3346, 1520, 2958, 992.40625, 3422.5938, 1608, 3528, 1713.4063, 3475.289, 1699.2813, 3436.7188, 1660.7109)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(3, 4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11, 12, 13), PackedInt32Array(14, 15, 0, 2, 16), PackedInt32Array(17, 18, 19, 20), PackedInt32Array(21, 20, 19, 22, 23), PackedInt32Array(24, 25, 26, 27, 28), PackedInt32Array(29, 30, 31, 22, 32), PackedInt32Array(31, 33, 34, 22), PackedInt32Array(34, 35, 23, 22), PackedInt32Array(32, 36, 2, 37), PackedInt32Array(29, 32, 37, 38), PackedInt32Array(18, 39, 40, 41), PackedInt32Array(19, 41, 42, 26, 25), PackedInt32Array(43, 44, 24, 45, 46, 47), PackedInt32Array(28, 48, 45, 24), PackedInt32Array(45, 49, 46), PackedInt32Array(46, 50, 47), PackedInt32Array(43, 47, 51, 52, 5), PackedInt32Array(5, 52, 53, 54, 6), PackedInt32Array(54, 55, 56, 6), PackedInt32Array(56, 57, 58, 59), PackedInt32Array(59, 60, 61, 6), PackedInt32Array(6, 61, 62, 63, 64), PackedInt32Array(63, 65, 66, 64), PackedInt32Array(64, 66, 67, 68, 69), PackedInt32Array(68, 70, 71, 72, 73), PackedInt32Array(71, 74, 75, 72), PackedInt32Array(76, 72, 75, 77, 78, 79, 80, 81), PackedInt32Array(78, 82, 83, 79), PackedInt32Array(83, 84, 85, 86), PackedInt32Array(86, 87, 79), PackedInt32Array(79, 88, 80), PackedInt32Array(80, 89, 81), PackedInt32Array(90, 81, 91, 12, 92), PackedInt32Array(9, 8, 93, 38, 37), PackedInt32Array(38, 94, 95, 29), PackedInt32Array(4, 96, 97), PackedInt32Array(19, 18, 41), PackedInt32Array(19, 25, 4, 36), PackedInt32Array(2, 36, 4, 97, 98), PackedInt32Array(2, 98, 16), PackedInt32Array(99, 15, 14), PackedInt32Array(100, 99, 14, 101), PackedInt32Array(12, 11, 92), PackedInt32Array(81, 90, 76), PackedInt32Array(6, 56, 59), PackedInt32Array(102, 103, 100, 101, 104), PackedInt32Array(83, 86, 79), PackedInt32Array(68, 73, 103, 69), PackedInt32Array(3, 96, 4), PackedInt32Array(105, 7, 6), PackedInt32Array(106, 105, 6), PackedInt32Array(107, 106, 6), PackedInt32Array(107, 6, 102, 104), PackedInt32Array(103, 102, 69)])
+vertices = PackedVector2Array(2378.3281, 237.90625, 2400.8203, 154, 5530, 104, 5786, 104, 3621.0234, 192.25781, 4922, 1896, 6042, 1992, 6042, 2248, 5786, 2248, 4942.8438, 2171.3984, 4900.711, 2095.4219, 5364.6016, 1068.8828, 6298, 1736, 6298, 1992, 4922, 1480, 5297, 1123.4297, 3386, 2152, 3386, 1626.0078, 3400.8594, 1681.4219, 3400.8594, 1534.5781, 3386, 1589.9766, 3386, 1480, 1594, 104, 1752.5391, 104, 1735.4766, 113.25781, 3454.5781, 1735.1406, 5027, 938.8203, 5071.922, 926.77344, 5062.133, 952.1719, 3994, 1480, 3454.5781, 1480.8594, 1690.0938, 187.34375, 1594, 360, 1687.8203, 274.17188, 5172.328, 687.09375, 5168.383, 683.1406, 5186.172, 677.53906, 5246.828, 803.1328, 5183.547, 813.03125, 5194.8203, 771, 5786, 360, 3994, 2408, 3674.8281, 1608, 3655.1406, 1534.5781, 3655.1406, 1681.4219, 3601.4219, 1735.1406, 3104.8281, 887, 3100.8125, 872, 3386, 872, 2970, 456, 2970, 743.3828, 2958, 740.1719, 1338, 616, 1729.2578, 350.52344, 1777, 1838.1797, 1693.0938, 1860.6719, 1082, 1128, 4410, 872, 4859.1797, 771, 4881.672, 854.90625, 4410, 456, 4881.672, 687.09375, 2362, 3016, 2134.7969, 2144.2188, 2165.0938, 2062.789, 2714, 1480, 2714, 2152, 2618, 3272, 2150.5938, 1977.1406, 6298, 616, 6554, 616, 6554, 1128, 5395.867, 987.8281, 5382.4297, 902, 3994, 3528, 3528, 1754.8281, 4506, 3272, 4506, 3528, 4941.3203, 2258.2578, 5786, 2760, 5274, 2760, 4826.258, 2050.6797, 4410, 1896, 4739.3984, 2049.1563, 4663.4063, 2091.289, 4410, 2408, 4618.6875, 2165.7422, 4617.1484, 2252.5938, 4659.289, 2328.5781, 4762, 3016, 4762, 3272, 4928.3438, 543.3281, 4953.422, 622.8906, 4943.0938, 625.6719, 2811.1719, 887, 2830.8594, 960.4219, 2095.2188, 1910.2031, 2233, 321.8203, 2316.9063, 299.32813, 4896.578, 2332.711, 5274, 3016, 2010.1484, 2215.9063, 2009.0391, 2209.539, 2067.8594, 2199.5938, 5088.672, 368.34375, 3793.7422, 355.02344, 3768.789, 271.8203, 3994, -408, 4762, -408, 4762, -152, 2378.3281, 70.09375, 5530, -152, 6298, 360, 5327.883, 834.39844, 3994, 456, 3994, 872, 3630.9766, 527.7422, 3714.1797, 502.78906, 6810, 1128, 6810, 1224, 6554, 1224, 6554, 1736, 4820.6016, 2374.8438, 4733.742, 2373.3203, 3994, 3784, 3738, 3784, 3738, 4040, 3386, 4040, 3386, 3784, 2874, 3784, 2874, 3528, 2618, 3528, 2362, 3272, 1850, 3016, 1850, 2760, 1828.0781, 2368.1484, 1338, 2760, 1338, 2504, 1746.5078, 2338.2969, 1675.8516, 2186.0781, 1690.7813, 2271.6719, 1082, 2504, 1082, 2248, 1631.6719, 2089.9063, 826, 2248, 826, 1992, 1609.1797, 2006, 570, 1992, 570, 1736, 314, 1736, 314, 1384, 570, 1384, 570, 1128, 1082, 616, 1338, 360, 1850, 72.8125, 1850, -152, 2106, -152, 1898.6563, 74.09375, 1972.7422, 119.47656, 2149.0938, 8.671875, 2087.6719, 70.09375, 2106, -408, 2874, -408, 2316.9063, 8.671875, 2233, -13.8203125, 2874, -664, 3994, -664, 2065.1797, 154, 2014.1797, 195.82813, 2087.6719, 237.90625, 2011.9063, 282.65625, 1928.1484, 1894.4219, 1909.8125, 1909.5703, 1860.9063, 1860.6719, 1890.1719, 398.1797, 5211.172, 1136.8672, 5130.117, 1105.6016, 1966.5234, 356.7422, 2149.0938, 299.32813, 2013.7891, 1879.9297, 2884.5781, 759.8594, 3528, 1461.1719, 3085.1406, 960.4219, 3601.4219, 1480.8594, 4947.133, 458.5078, 5075.5703, 1038, 4943.0938, 916.3281, 3031.4219, 1014.1406, 2958, 1033.8281, 2884.5781, 1014.1406, 5244.867, 613.4922, 5263.6563, 528.6719, 5237.539, 445.82813, 1689.7734, 2148.0078, 1980.2969, 2297.5, 1913.6563, 2353.2266, 1631.6719, 1922.0938, 1803.3438, 395.90625, 2830.8594, 813.5781, 5173.492, 387.1328, 3705.5703, 212.24219, 5005.828, 394.46094, 3386, 456, 3478.2422, 280.4297, 3458.2578, 364.97656, 3537.8203, 217.21094, 3483.211, 448.1797, 3546.4297, 507.7578, 3773.7578, 439.5703)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(5, 6, 7, 8, 9, 10), PackedInt32Array(11, 12, 13, 6, 5, 14, 15), PackedInt32Array(16, 17, 18), PackedInt32Array(19, 20, 21), PackedInt32Array(22, 23, 24), PackedInt32Array(16, 18, 25), PackedInt32Array(26, 27, 28, 29), PackedInt32Array(30, 19, 21), PackedInt32Array(22, 24, 31), PackedInt32Array(32, 22, 31, 33), PackedInt32Array(34, 35, 36), PackedInt32Array(37, 38, 39, 40), PackedInt32Array(29, 41, 42, 43), PackedInt32Array(44, 42, 41), PackedInt32Array(45, 44, 41), PackedInt32Array(46, 47, 48), PackedInt32Array(49, 50, 51), PackedInt32Array(52, 32, 33, 53, 54, 55, 56), PackedInt32Array(57, 58, 59, 29), PackedInt32Array(58, 57, 60, 61), PackedInt32Array(62, 63, 64, 65, 66, 67), PackedInt32Array(65, 64, 68), PackedInt32Array(69, 70, 71, 72, 73), PackedInt32Array(74, 16, 25, 75, 41, 76, 77), PackedInt32Array(78, 9, 8, 79, 80), PackedInt32Array(5, 10, 81), PackedInt32Array(82, 5, 81, 83), PackedInt32Array(82, 83, 84), PackedInt32Array(85, 82, 84, 86), PackedInt32Array(85, 86, 87), PackedInt32Array(76, 85, 87, 88, 89, 90), PackedInt32Array(91, 92, 93, 60), PackedInt32Array(94, 95, 65, 68, 96, 97, 98), PackedInt32Array(89, 99, 78, 80, 100), PackedInt32Array(101, 102, 103), PackedInt32Array(3, 40, 104, 105, 106), PackedInt32Array(107, 108, 109, 1, 110), PackedInt32Array(109, 111, 2, 1), PackedInt32Array(40, 112, 69, 73, 113), PackedInt32Array(114, 115, 48, 116, 117), PackedInt32Array(71, 118, 119, 120), PackedInt32Array(72, 120, 121, 12, 11), PackedInt32Array(122, 99, 89), PackedInt32Array(123, 122, 89), PackedInt32Array(74, 124, 125, 16), PackedInt32Array(125, 126, 127, 128), PackedInt32Array(128, 129, 130, 16), PackedInt32Array(16, 130, 131, 67, 66), PackedInt32Array(67, 132, 62), PackedInt32Array(63, 62, 133, 134, 103), PackedInt32Array(135, 134, 136, 137, 138), PackedInt32Array(139, 140, 137, 141, 142, 143), PackedInt32Array(143, 142, 144, 145, 56, 146), PackedInt32Array(145, 147, 148, 56), PackedInt32Array(148, 149, 150, 151), PackedInt32Array(151, 152, 56), PackedInt32Array(56, 153, 52), PackedInt32Array(52, 154, 32), PackedInt32Array(155, 156, 157, 158), PackedInt32Array(159, 158, 157, 160, 161), PackedInt32Array(157, 162, 163, 164, 165), PackedInt32Array(163, 166, 167, 107), PackedInt32Array(163, 107, 110, 164), PackedInt32Array(157, 165, 160), PackedInt32Array(159, 161, 168, 169), PackedInt32Array(169, 168, 170, 171), PackedInt32Array(172, 173, 174, 175), PackedInt32Array(72, 71, 120), PackedInt32Array(176, 15, 14), PackedInt32Array(177, 176, 14), PackedInt32Array(178, 171, 170, 179, 180), PackedInt32Array(75, 45, 41), PackedInt32Array(49, 51, 181, 98, 0), PackedInt32Array(182, 183, 46, 48, 184), PackedInt32Array(93, 61, 60), PackedInt32Array(185, 91, 60), PackedInt32Array(39, 34, 36, 40), PackedInt32Array(186, 177, 14, 29), PackedInt32Array(28, 186, 29), PackedInt32Array(187, 26, 29), PackedInt32Array(59, 187, 29), PackedInt32Array(115, 57, 29), PackedInt32Array(48, 115, 29, 43, 184), PackedInt32Array(183, 182, 30, 21), PackedInt32Array(183, 21, 65, 188), PackedInt32Array(189, 188, 65), PackedInt32Array(190, 189, 65), PackedInt32Array(40, 113, 37), PackedInt32Array(40, 36, 191), PackedInt32Array(40, 191, 192), PackedInt32Array(40, 192, 193), PackedInt32Array(95, 190, 65), PackedInt32Array(143, 194, 139), PackedInt32Array(148, 151, 56), PackedInt32Array(88, 123, 89), PackedInt32Array(41, 85, 76), PackedInt32Array(16, 125, 128), PackedInt32Array(101, 103, 134, 195), PackedInt32Array(196, 195, 134), PackedInt32Array(135, 196, 134), PackedInt32Array(140, 138, 137), PackedInt32Array(197, 146, 56), PackedInt32Array(55, 197, 56), PackedInt32Array(54, 53, 198), PackedInt32Array(54, 198, 175, 174), PackedInt32Array(180, 172, 175, 178), PackedInt32Array(180, 179, 97, 96), PackedInt32Array(199, 94, 98), PackedInt32Array(181, 199, 98), PackedInt32Array(40, 193, 200), PackedInt32Array(3, 106, 201), PackedInt32Array(202, 185, 60, 105), PackedInt32Array(203, 49, 0, 204, 205), PackedInt32Array(3, 201, 4), PackedInt32Array(0, 4, 206), PackedInt32Array(0, 206, 204), PackedInt32Array(203, 205, 207, 48), PackedInt32Array(48, 207, 208), PackedInt32Array(48, 208, 116), PackedInt32Array(114, 117, 209), PackedInt32Array(114, 209, 105, 60), PackedInt32Array(104, 202, 105), PackedInt32Array(104, 40, 200)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-2742, -5080, 13579, -5083, 13565, 8121, -2647, 8397)])
-agent_radius = 40.0
+agent_radius = 80.0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ivumw"]
 texture = ExtResource("3_rktb2")
@@ -843,16 +846,17 @@ noise = SubResource("FastNoiseLite_h2354")
 color_ramp = SubResource("Gradient_vopof")
 seamless = true
 
-[node name="TickTestScene" type="Node2D" unique_id=1074352428 node_paths=PackedStringArray("_navRegion", "Player", "DiggableTiles", "_eventCheckTimer")]
+[node name="LevelArena" type="Node2D" unique_id=1074352428 node_paths=PackedStringArray("_navRegion", "Player", "Bear", "DiggableTiles", "_eventCheckTimer")]
 script = ExtResource("1_byvwr")
 LevelID = 5
 CurrentEndingCondition = 1
 _maxTotalEnemyCount = 20
 _spawnerCount = 1
-_presetEnemyCount = 1
+_presetEnemyCount = 6
 _wurmPatrolStartChange = 0.5
 _navRegion = NodePath("Environment/NavigationRegionBasic")
 Player = NodePath("Player")
+Bear = NodePath("Environment/Enemies/Bear")
 DiggableTiles = NodePath("Environment/NavigationRegionBasic/TileMap/DiggableTiles")
 _eventCheckTimer = NodePath("EventTimer")
 
@@ -928,6 +932,43 @@ position = Vector2(1444, 95)
 [node name="Bottle2" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=522746236 instance=ExtResource("14_75wyx")]
 position = Vector2(2014, 816)
 
+[node name="Barrel" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=774618989 instance=ExtResource("14_v5jak")]
+position = Vector2(329, 1409)
+rotation = 1.6598082
+
+[node name="Barrel2" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=1209068150 instance=ExtResource("14_v5jak")]
+position = Vector2(263, 1214)
+
+[node name="Barrel3" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=295583893 instance=ExtResource("14_v5jak")]
+position = Vector2(484, 1255)
+rotation = 0.61784655
+
+[node name="BarrelGoo" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=1589859872 instance=ExtResource("15_rktb2")]
+position = Vector2(2112, -432)
+rotation = -0.5532694
+
+[node name="Barrel4" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=580528442 instance=ExtResource("14_v5jak")]
+position = Vector2(719, -638)
+
+[node name="Barrel5" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=332717073 instance=ExtResource("14_v5jak")]
+position = Vector2(337, -557)
+rotation = 1.3351768
+
+[node name="Barrel6" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=289751203 instance=ExtResource("14_v5jak")]
+position = Vector2(3513, -21)
+
+[node name="BarrelGoo2" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=1718645396 instance=ExtResource("15_rktb2")]
+position = Vector2(3582, -256)
+rotation = 0.47996554
+
+[node name="Barrel7" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=1618691790 instance=ExtResource("14_v5jak")]
+position = Vector2(3715, 178)
+rotation = -1.4643313
+
+[node name="Barrel8" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=469448081 instance=ExtResource("14_v5jak")]
+position = Vector2(3266, 1420)
+rotation = -0.2443461
+
 [node name="NavigationRegionWurm" type="NavigationRegion2D" parent="Environment" unique_id=1225948905]
 position = Vector2(-905, -4068)
 navigation_polygon = SubResource("NavigationPolygon_qjwe3")
@@ -972,6 +1013,21 @@ position = Vector2(2933, 375.99997)
 rotation = -3.1325657
 _minIdleTime = 1.0
 _maxIdleTime = 2.0
+
+[node name="Liero" parent="Environment/Enemies" unique_id=2001958667 instance=ExtResource("22_0vh7a")]
+position = Vector2(281, 1905)
+
+[node name="Liero2" parent="Environment/Enemies" unique_id=2040753546 instance=ExtResource("22_0vh7a")]
+position = Vector2(2046, 2909)
+
+[node name="Liero3" parent="Environment/Enemies" unique_id=137242784 instance=ExtResource("22_0vh7a")]
+position = Vector2(4376, 1295)
+
+[node name="Liero4" parent="Environment/Enemies" unique_id=554000762 instance=ExtResource("22_0vh7a")]
+position = Vector2(495, -793)
+
+[node name="Liero5" parent="Environment/Enemies" unique_id=141024832 instance=ExtResource("22_0vh7a")]
+position = Vector2(3866, -855)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1322107412]
 color = Color(0.48178947, 0.48178947, 0.48178947, 1)

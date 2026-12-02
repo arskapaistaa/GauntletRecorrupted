@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://daincwb71bucj"]
 
+[ext_resource type="Material" uid="uid://cd5bsk8pw12ms" path="res://Materials/UseThisMaterialForThingsThatMustRenderInLight.tres" id="1_1j1jj"]
 [ext_resource type="Script" uid="uid://da0tlsff6kya1" path="res://Scripts/Enemy/Enemy.cs" id="1_7y43k"]
 [ext_resource type="Script" uid="uid://cp0e0xk7g2pj8" path="res://Scripts/Enemy/Brain.cs" id="2_1j1jj"]
 [ext_resource type="Texture2D" uid="uid://b7hvnrykcoot5" path="res://Art/Enemies/ArtEnemyMe.png" id="3_7y43k"]
@@ -255,7 +256,7 @@ _enemyAudioPlayer = NodePath("Audios/AudioPlayer")
 _movementSfx = NodePath("Audios/MovementSFX")
 _damagedParticles = NodePath("Particles/EnemyDamaged")
 _destroyTimer = NodePath("Timers/DestroyTimer")
-_attackStartFrame = 3
+_attackStartFrame = 2
 _attackEndFrame = 4
 
 [node name="Brain" type="Node" parent="." unique_id=1975405378]
@@ -270,8 +271,10 @@ NavigationFinishedState = 3
 CantReachTargetState = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=897086355]
+material = ExtResource("1_1j1jj")
 sprite_frames = SubResource("SpriteFrames_ta8a7")
-animation = &"Walk"
+animation = &"Attack"
+frame = 2
 
 [node name="CharacterCollision" type="CollisionShape2D" parent="." unique_id=1210553099]
 rotation = -1.5707964
@@ -295,7 +298,7 @@ collision_layer = 0
 script = ExtResource("5_ilqds")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=134463378]
-position = Vector2(145, 0)
+position = Vector2(87, 0)
 shape = SubResource("RectangleShape2D_sopei")
 debug_color = Color(0.8822755, 0.31091788, 0.34309763, 0.41960785)
 
