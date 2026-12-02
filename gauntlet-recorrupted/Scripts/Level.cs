@@ -27,8 +27,10 @@ public partial class Level : Node2D
 	[ExportCategory("Node preferences")]
 	[Export] public NavigationRegion2D _navRegion = null;
 	[Export] public PlayerCharacter Player = null;
+	[Export] public Enemy Bear = null;
 	[Export] public DiggableTiles DiggableTiles = null;
 	[Export] private Timer _eventCheckTimer = null;
+
 
 	public enum EndingCondition
 	{
@@ -137,10 +139,6 @@ public partial class Level : Node2D
 		if (_navRegion != null && !_navRegion.IsBaking())
 		{
 			_navRegion.BakeNavigationPolygon();
-		}
-		else
-		{
-			GD.PrintErr("Level is missing NavRegion");
 		}
 	}
 
