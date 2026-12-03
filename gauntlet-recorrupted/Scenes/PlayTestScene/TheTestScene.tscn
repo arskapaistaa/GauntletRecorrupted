@@ -150,11 +150,10 @@ _currentLevel = NodePath("../..")
 
 [node name="CanvasModulateDarken" parent="." unique_id=521195149 instance=ExtResource("11_lpo5v")]
 
-[node name="Player" parent="." unique_id=1111194495 node_paths=PackedStringArray("DiggableTiles", "CustomCursor") instance=ExtResource("10_uicjp")]
+[node name="Player" parent="." unique_id=1111194495 node_paths=PackedStringArray("DiggableTiles") instance=ExtResource("10_uicjp")]
 position = Vector2(-3087, -1797)
 RecoilForce = 1000.0
 DiggableTiles = NodePath("../Environment/NavigationRegionBasic/TileMap/DiggableTiles")
-CustomCursor = NodePath("../Cursor")
 
 [node name="Camera2D" parent="Player" index="5" unique_id=292159288]
 limit_left = -4057
