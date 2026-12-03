@@ -5,9 +5,11 @@ public partial class PauseMenu : Control
 {
 	[Export] private Button ResumeButton;
 	[Export] private Button MainMenuButton;
+	[Export] private Button SettingsButton;
+	[Export] private Button SettingsCloseButton;
 	[Export] private Label _playTimeLabel = null;
+	[Export] private Control Settings;
 	[Export(PropertyHint.File, "*.tscn")] private string MainMenuScene;
-	[Export] private AnimationPlayer _animationPlayer = null;
 
 	private PlayerCharacter _player = null;
 
@@ -16,11 +18,13 @@ public partial class PauseMenu : Control
 		Visible = false;
 		ResumeButton.Pressed += OnResumeButtonPressed;
 		MainMenuButton.Pressed += OnMainMenuButtonPressed;
+		SettingsButton.Pressed += OnSettingsButtonPressed;
+		SettingsCloseButton.Pressed += OnSettingsCloseButtonPressed;
 
 		_player = Level.Current.Player;
 	}
 
-	public override void _Process(double delta)
+    public override void _Process(double delta)
 	{
 		if (Input.IsActionJustPressed("Menu"))
 		{
@@ -69,6 +73,32 @@ public partial class PauseMenu : Control
 			GetTree().ChangeSceneToFile(MainMenuScene);
 		}
 	}
+
+	private void OnSettingsButtonPressed()
+    {
+		if (Settings != null)
+		{
+			ResumeButton.Hide();
+			MainMenuButton.Hide();
+			SettingsButton.Hide();
+
+			Settings.Visible = true;
+			SettingsCloseButton.GrabFocus();
+		}
+    }
+
+	private void OnSettingsCloseButtonPressed()
+    {
+        if (Settings != null)
+		{
+			ResumeButton.Show();
+			MainMenuButton.Show();
+			SettingsButton.Show();
+
+			Settings.Visible = false;
+			ResumeButton.GrabFocus();
+		}
+    }
 
 	private void UpdatePlayTimeLabel()
 	{

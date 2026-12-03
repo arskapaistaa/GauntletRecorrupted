@@ -35,14 +35,6 @@ public partial class TransitionController : Node
 		}
     }
 
-    public override void _ExitTree()
-    {
-		if (_animationPlayer != null)
-		{
-			_animationPlayer.AnimationFinished -= OnAnimationFinished;
-		}
-    }
-
     /// <summary>
     /// Plays transitions.
     /// List of animations: FadeInAndOut
