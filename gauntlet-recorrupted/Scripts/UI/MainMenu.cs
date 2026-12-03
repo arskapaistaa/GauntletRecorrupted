@@ -59,22 +59,34 @@ public partial class MainMenu : Control
 
 		if (animName == "OpenStats")
 		{
-			_grabFocusStats.GrabFocus();
+			if (_grabFocusStats != null)
+			{
+				_grabFocusStats.GrabFocus();
+			}
 		}
 
-		if (animName == "OpenExit")
+		if (animName == "OpenExitPanel")
 		{
-			_grabFocusExit.GrabFocus();
+			if (_grabFocusExit != null)
+			{
+				_grabFocusExit.GrabFocus();
+			}
 		}
 
 		if (animName == "CloseStats")
 		{
-			_grabFocusTitle.GrabFocus();
+			if (_grabFocusTitle != null)
+			{
+				_grabFocusTitle.GrabFocus();
+			}
 		}
 
-		if (animName == "CloseExit")
+		if (animName == "CloseExitPanel")
 		{
-			_grabFocusTitle.GrabFocus();
+			if (_grabFocusTitle != null)
+			{
+				_grabFocusTitle.GrabFocus();
+			}
 		}
     }
 
