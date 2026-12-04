@@ -365,6 +365,42 @@ tracks/2/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Stats:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Bestiary:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Settings:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_j8qme"]
 resource_name = "OpenOptions"
@@ -802,7 +838,7 @@ script = ExtResource("1_jpbx2")
 _animations = NodePath("AnimationPlayer")
 _grabFocusTitle = NodePath("TitleScreen/StartBtn")
 _grabFocusSettings = NodePath("Settings/CloseBtn")
-_grabFocusStats = NodePath("Stats/CloseBtn")
+_grabFocusStats = NodePath("Stats/HBoxContainer/CloseBtn")
 _grabFocusExit = NodePath("ExitPanel/NinePatchRect/Buttons/NO")
 
 [node name="TitleScreen" type="Control" parent="." unique_id=1340800981]
@@ -933,7 +969,7 @@ _killsLabel = NodePath("StatsContainer/Kills/Kills2")
 _deathsLabel = NodePath("StatsContainer/Deaths/Deaths")
 _shotsFiredLabel = NodePath("StatsContainer/ShotsFired/ShotsFired")
 _fastestPlayTimeLabel = NodePath("StatsContainer/Time/Time2")
-_resetStatsButton = NodePath("Reset Stats")
+_resetStatsButton = NodePath("HBoxContainer/Reset Stats")
 
 [node name="StatsContainer" type="VBoxContainer" parent="Stats" unique_id=702806671]
 layout_mode = 1
@@ -1022,40 +1058,30 @@ theme_override_font_sizes/font_size = 32
 text = "Stats"
 horizontal_alignment = 1
 
-[node name="CloseBtn" type="Button" parent="Stats" unique_id=877304921 node_paths=PackedStringArray("_animations")]
+[node name="HBoxContainer" type="HBoxContainer" parent="Stats" unique_id=1978207561]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -40.0
-offset_top = -51.0
-offset_right = 40.0
-offset_bottom = -12.0
+anchors_preset = -1
+anchor_left = 0.14
+anchor_top = 0.8375
+anchor_right = 0.98
+anchor_bottom = 0.959375
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = 8
+metadata/_edit_use_anchors_ = true
+
+[node name="CloseBtn" type="Button" parent="Stats/HBoxContainer" unique_id=877304921 node_paths=PackedStringArray("_animations")]
+layout_mode = 2
 text = "Close"
 script = ExtResource("6_c3pg3")
-_animations = NodePath("../../AnimationPlayer")
+_animations = NodePath("../../../AnimationPlayer")
 _pressedAnimName = "CloseStats"
 
-[node name="Reset Stats" type="Button" parent="Stats" unique_id=317742265 node_paths=PackedStringArray("_animations")]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = 53.0
-offset_top = -51.0
-offset_right = 85.0
-offset_bottom = -12.0
-grow_horizontal = 2
-grow_vertical = 0
-text = "R"
+[node name="Reset Stats" type="Button" parent="Stats/HBoxContainer" unique_id=317742265 node_paths=PackedStringArray("_animations")]
+layout_mode = 2
+text = "Reset Stats"
 script = ExtResource("6_c3pg3")
-_animations = NodePath("../../AnimationPlayer")
+_animations = NodePath("../../../AnimationPlayer")
 
 [node name="Bestiary" parent="." unique_id=1638658974 instance=ExtResource("15_jpbx2")]
 visible = false
@@ -1086,9 +1112,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -150.0
-offset_top = -50.0
+offset_top = -60.0
 offset_right = 150.0
-offset_bottom = 50.0
+offset_bottom = 60.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("CompressedTexture2D_e76bc")
@@ -1130,14 +1156,14 @@ alignment = 1
 [node name="YES" type="Button" parent="ExitPanel/NinePatchRect/Buttons" unique_id=2060735018]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "yes"
+text = "Yes"
 script = ExtResource("6_c3pg3")
 _isExitButton = true
 
 [node name="NO" type="Button" parent="ExitPanel/NinePatchRect/Buttons" unique_id=1036419074 node_paths=PackedStringArray("_animations")]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "NO"
+text = "No"
 script = ExtResource("6_c3pg3")
 _animations = NodePath("../../../../AnimationPlayer")
 _pressedAnimName = "CloseExitPanel"

@@ -25,7 +25,7 @@ public partial class Intro : Control
     {
 		if (_animation.IsPlaying())
 		{
-			if (@event.IsActionPressed("Menu"))
+			if (@event.IsActionPressed("Menu", allowEcho: false))
 			{
 				_animation.Stop();
 				_video.Play();
@@ -35,7 +35,7 @@ public partial class Intro : Control
 
 		if (_video.IsPlaying())
 		{
-			if (@event.IsActionPressed("Menu"))
+			if (@event.IsActionPressed("Menu", allowEcho: false))
 			{
 				_video.Stop();
 

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dkd7earp367hu" path="res://Scripts/UI/PauseMenu.cs" id="1_lw475"]
 [ext_resource type="Theme" uid="uid://ds6x7gmdv38w1" path="res://Theme/DefaultTheme.tres" id="1_uvqs0"]
-[ext_resource type="PackedScene" uid="uid://cfmj0l8f6okh5" path="res://Scenes/PlayTestScene/MainMenu.tscn" id="2_7xvl2"]
 [ext_resource type="PackedScene" uid="uid://bltehx55p6bk" path="res://Scenes/GUI/Settings.tscn" id="4_qm8wn"]
 [ext_resource type="Script" uid="uid://bgoylf36s0f1w" path="res://Scripts/UI/BaseButton.cs" id="4_w3cdy"]
 [ext_resource type="Script" uid="uid://nnk21t7nw3yl" path="res://Scripts/Audio/AudioControl.cs" id="6_saibd"]
@@ -62,7 +61,7 @@ _data = {
 &"RESET": SubResource("Animation_qm8wn")
 }
 
-[node name="PauseMenu" type="Control" unique_id=1923251465 node_paths=PackedStringArray("ResumeButton", "MainMenuButton", "_playTimeLabel", "_animationPlayer")]
+[node name="PauseMenu" type="Control" unique_id=1923251465 node_paths=PackedStringArray("ResumeButton", "MainMenuButton", "SettingsButton", "SettingsCloseButton", "_playTimeLabel", "Settings")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -73,9 +72,10 @@ theme = ExtResource("1_uvqs0")
 script = ExtResource("1_lw475")
 ResumeButton = NodePath("ResumeBtn")
 MainMenuButton = NodePath("HBoxContainer/MainMenuBtn")
+SettingsButton = NodePath("HBoxContainer/SettingsBtn")
+SettingsCloseButton = NodePath("Settings/CloseBtn")
 _playTimeLabel = NodePath("PlayTimeLabel")
-MainMenuScene = ExtResource("2_7xvl2")
-_animationPlayer = NodePath("AnimationPlayer")
+Settings = NodePath("Settings")
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=820047733]

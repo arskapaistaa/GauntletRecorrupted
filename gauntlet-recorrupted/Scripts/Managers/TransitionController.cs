@@ -35,14 +35,6 @@ public partial class TransitionController : Node
 		}
     }
 
-    public override void _ExitTree()
-    {
-		if (_animationPlayer != null)
-		{
-			_animationPlayer.AnimationFinished -= OnAnimationFinished;
-		}
-    }
-
     /// <summary>
     /// Plays transitions.
     /// List of animations: FadeInAndOut
@@ -55,7 +47,7 @@ public partial class TransitionController : Node
 			_pathToNextScene = path;
 
 			Instantiate();
-
+			SlowDown();
 			switch (animationName)
 			{
 				case "FadeInAndOut":
@@ -83,6 +75,7 @@ public partial class TransitionController : Node
 		{
 			GetTree().CallDeferred("change_scene_to_file", _pathToNextScene);
 
+			GetTree().Paused = false;
 			_animationPlayer.Play("FadeOut");
 			EmitSignal(SignalName.TransitionFinished);
 		}
@@ -92,5 +85,19 @@ public partial class TransitionController : Node
 	{
 		int randomNum = GD.RandRange(0, length - 1);
 		return randomNum;
+	}
+
+	private void SlowDown()
+	{
+		Tween tween = CreateTween();
+		tween.TweenProperty(Engine.Singleton, "time_scale", 0.2f, 0.5f);
+
+		tween.Finished += () =>
+		{
+			GetTree().Paused = true;
+
+			Tween tweenResume = CreateTween();
+			tweenResume.TweenProperty(Engine.Singleton, "time_scale", 1f, 0.2f);
+		};
 	}
 }

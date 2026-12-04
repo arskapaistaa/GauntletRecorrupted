@@ -5,15 +5,38 @@ public partial class PauseMenu : Control
 {
 	[Export] private Button ResumeButton;
 	[Export] private Button MainMenuButton;
+	[Export] private Button SettingsButton;
+	[Export] private Button SettingsCloseButton;
 	[Export] private Label _playTimeLabel = null;
-	[Export(PropertyHint.File, "*.tscn")] private PackedScene MainMenuScene;
-	[Export] private AnimationPlayer _animationPlayer = null;
-	// Called when the node enters the scene tree for the first time.
+	[Export] private Control Settings;
+	[Export(PropertyHint.File, "*.tscn")] private string MainMenuScene;
+
+	private PlayerCharacter _player = null;
+
 	public override void _Ready()
 	{
 		Visible = false;
 		ResumeButton.Pressed += OnResumeButtonPressed;
 		MainMenuButton.Pressed += OnMainMenuButtonPressed;
+		SettingsButton.Pressed += OnSettingsButtonPressed;
+		SettingsCloseButton.Pressed += OnSettingsCloseButtonPressed;
+
+		_player = Level.Current.Player;
+	}
+
+    public override void _Process(double delta)
+	{
+		if (Input.IsActionJustPressed("Menu"))
+		{
+			if (Visible)
+			{
+				HidePauseMenu();
+			}
+			else if (CanPause())
+			{
+				ShowPauseMenu();
+			}
+		}
 	}
 
 	public void ShowPauseMenu()
@@ -21,14 +44,23 @@ public partial class PauseMenu : Control
 		GetTree().Paused = true;
 		Visible = true;
 		ResumeButton.GrabFocus();
-		Input.MouseMode = Input.MouseModeEnum.Visible;
 		UpdatePlayTimeLabel();
+	}
+
+	private void HidePauseMenu()
+	{
+		GetTree().Paused = false;
+		Visible = false;
+	}
+
+	private bool CanPause()
+	{
+		return _player != null && _player.IsAlive();
 	}
 
 	private void OnResumeButtonPressed()
 	{
-		GetTree().Paused = false;
-		Visible = false;
+		HidePauseMenu();
 	}
 
 	private void OnMainMenuButtonPressed()
@@ -36,31 +68,37 @@ public partial class PauseMenu : Control
 		GameManager.Instance.ResetStats();
 
 		GetTree().Paused = false;
-		if (MainMenuScene != null)
+		if (!string.IsNullOrEmpty(MainMenuScene))
 		{
-			GetTree().ChangeSceneToPacked(MainMenuScene);
+			GetTree().ChangeSceneToFile(MainMenuScene);
 		}
 	}
 
-	public override void _Process(double delta)
-	{
-		if (Input.IsActionJustPressed("Menu"))
+	private void OnSettingsButtonPressed()
+    {
+		if (Settings != null)
 		{
-			if (Visible)
-			{
-				GetTree().Paused = false;
-				Visible = false;
-			}
-			else
-			{
-				ShowPauseMenu();
-			}
+			ResumeButton.Hide();
+			MainMenuButton.Hide();
+			SettingsButton.Hide();
+
+			Settings.Visible = true;
+			SettingsCloseButton.GrabFocus();
 		}
-		if (!Visible)
+    }
+
+	private void OnSettingsCloseButtonPressed()
+    {
+        if (Settings != null)
 		{
-			Input.MouseMode = Input.MouseModeEnum.Hidden;
+			ResumeButton.Show();
+			MainMenuButton.Show();
+			SettingsButton.Show();
+
+			Settings.Visible = false;
+			ResumeButton.GrabFocus();
 		}
-	}
+    }
 
 	private void UpdatePlayTimeLabel()
 	{

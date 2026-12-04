@@ -30,11 +30,14 @@ public partial class PlayerCharacter : CharacterBody2D
 	[Export] private PackedScene BreakEffectScene;
 	[Export] private AnimatedSprite2D PlayerSprite;
 	[Export] private Area2D MeleeArea;
-	[Export] private Cursor CustomCursor;
 	[Export] private AnimatedSprite2D AimArrow;
 	[Export] private RayCast2D DigRay;
 	[Export] private AudioListener2D AudioListener;
 	[Export] private GpuParticles2D _dustParticles;
+	[ExportGroup("Cheat")]
+	[Export] private Cheat _cheatCode = null;
+	[Export] private PointLight2D _visionCone;
+	[Export] private AnimationPlayer _animationPlayer;
 
 	[ExportGroup("Audios")]
 	[Export] private AudioStreamPlayer2D _movementSFX = null;
@@ -46,8 +49,12 @@ public partial class PlayerCharacter : CharacterBody2D
 	[Export] private AudioStreamPlayer2D _reloadShotgunSFX = null;
 	[Export] private AudioStreamPlayer2D _switchToRevolverSFX = null;
 	[Export] private AudioStreamPlayer2D _switchToShotgunSFX = null;
+	[Export] private AudioStreamPlayer2D _deathSFX = null;
+	[Export] private AudioStreamPlayer2D _damageSFX1 = null;
+	[Export] private AudioStreamPlayer2D _damageSFX2 = null;
+	[Export] private AudioStreamPlayer2D _damageSFX3 = null;
 
-	// Signals
+	// Signals:
 	[Signal] public delegate void WeaponSwitchedEventHandler(int newWeaponType);
 	[Signal] public delegate void UpdateRevolverAmmoEventHandler(int currentAmmo);
 	[Signal] public delegate void UpdateShotgunAmmoEventHandler(int currentAmmo);
@@ -65,6 +72,7 @@ public partial class PlayerCharacter : CharacterBody2D
 	private int _currentAmmoShotgun;
 
 	private float _reloadSpeedMultiplier = 1.0f;
+	private float _cheatSpeedMultiplier = 1.0f;
 
 	private float _shootTimer = 0;
 	private bool _canShoot = true;
@@ -87,6 +95,7 @@ public partial class PlayerCharacter : CharacterBody2D
 	private const String ANIMATION_SHOTGUN_WALK = "ShotgunWalk";
 	private const String ANIMATION_SHOTGUN_SHOOT = "ShotgunShoot";
 	private const String ANIMATION_SHOTGUN_RELOAD = "ShotgunReload";
+	private const String ANIMATION_DEATH = "Death";
 
 	public enum FacingDirection
 	{
@@ -103,6 +112,8 @@ public partial class PlayerCharacter : CharacterBody2D
 	public override void _Ready()
 	{
 		PlayerSprite.AnimationFinished += OnAnimationFinished;
+		_animationPlayer.AnimationFinished += OnGarethAnimationFinished;
+		_animationPlayer.AnimationStarted += OnGarethAnimationStarted;
 		if (WeaponType == 0)
 		{
 			ReloadTime = RevolverReloadTime;
@@ -120,6 +131,22 @@ public partial class PlayerCharacter : CharacterBody2D
 		_currentAmmoShotgun = _maxAmmoShotgun;
 
 		SetDustParticlesEmittingAmountRatio(BaseParticleAmountRatio);
+
+		if (_cheatCode != null)
+		{
+			_cheatCode.CheatActivated += OnCheatActivated;
+		}
+		if (GameManager.Instance.IsGarethModeOn() && _animationPlayer != null)
+		{
+			_animationPlayer.Play("ActivateGareth");
+		}
+	}
+	public override void _ExitTree()
+	{
+		if (_cheatCode != null)
+		{
+			_cheatCode.CheatActivated -= OnCheatActivated;
+		}
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -137,6 +164,10 @@ public partial class PlayerCharacter : CharacterBody2D
 		{
 			MuzzlePoint.Position = new Vector2(124, 12);
 		}
+		if (GameManager.Instance.IsGarethModeOn())
+			_cheatSpeedMultiplier = 2;
+		else
+			_cheatSpeedMultiplier = 1;
 		HandleTimers(delta);
 		HandleInputs();
 		HandleMovement(delta);
@@ -166,13 +197,13 @@ public partial class PlayerCharacter : CharacterBody2D
 		if (_shootTimer > 0)
 		{
 			_shootTimer -= (float)delta;
-		}
-		else
-		{
-			_shootTimer = 0;
-			if (_isReloading)
+			if (_shootTimer <= 0)
 			{
-				FinishReload();
+				_shootTimer = 0;
+				if (_isReloading)
+				{
+					FinishReload();
+				}
 			}
 		}
 	}
@@ -195,7 +226,7 @@ public partial class PlayerCharacter : CharacterBody2D
 			}
 		}
 		Vector2 velocity = _moveVelocity;
-		float currentSpeed = Speed * _reloadSpeedMultiplier;
+		float currentSpeed = Speed * _reloadSpeedMultiplier * _cheatSpeedMultiplier;
 
 
 		Vector2 direction = Input.GetVector("Left", "Right", "Up", "Down");
@@ -235,6 +266,21 @@ public partial class PlayerCharacter : CharacterBody2D
 				PlayerSprite.Play(ANIMATION_REVOLVER_IDLE);
 			else if (WeaponType == 1)
 				PlayerSprite.Play(ANIMATION_SHOTGUN_IDLE);
+		}
+	}
+
+	private void OnGarethAnimationStarted(StringName animName)
+	{
+		if (animName == "ActivateGareth")
+		{
+			_visionCone.ShadowEnabled = false;
+		}
+	}
+	private void OnGarethAnimationFinished(StringName animName)
+	{
+		if (animName == "DeactivateGareth")
+		{
+			_visionCone.ShadowEnabled = true;
 		}
 	}
 
@@ -283,13 +329,13 @@ public partial class PlayerCharacter : CharacterBody2D
 			Shoot();
 			EmitSignal(SignalName.ShotCameraShake, WeaponType);
 
-			if (WeaponType == 0)
+			if (WeaponType == 0 && !GameManager.Instance.IsGarethModeOn())
 			{
 				_currentAmmoRevolver--;
 				EmitSignal(SignalName.UpdateRevolverAmmo, _currentAmmoRevolver);
 				_shootTimer = RevolverCooldown;
 			}
-			else
+			else if (WeaponType == 1 && !GameManager.Instance.IsGarethModeOn())
 			{
 				_currentAmmoShotgun--;
 				EmitSignal(SignalName.UpdateShotgunAmmo, _currentAmmoShotgun);
@@ -456,7 +502,7 @@ public partial class PlayerCharacter : CharacterBody2D
 		}
 		else
 		{
-			aimDirection = (GetGlobalMousePosition() - MuzzlePoint.GlobalPosition).Normalized();
+			aimDirection = (GetGlobalMousePosition() - GlobalPosition).Normalized();
 		}
 
 		if (WeaponType == 0)
@@ -470,9 +516,9 @@ public partial class PlayerCharacter : CharacterBody2D
 			for (int i = 0; i < ShotgunPelletCount; i++)
 			{
 				float spreadDegrees = (float)GD.RandRange(-ShotgunSpreadAngle, ShotgunSpreadAngle);
-					float spreadRadians = Mathf.DegToRad(spreadDegrees);
-					Vector2 shotDirection = aimDirection.Rotated(spreadRadians);
-					SpawnBullet(shotDirection);
+				float spreadRadians = Mathf.DegToRad(spreadDegrees);
+				Vector2 shotDirection = aimDirection.Rotated(spreadRadians);
+				SpawnBullet(shotDirection);
 			}
 			_knockback = -aimDirection * RecoilForce;
 		}
@@ -569,23 +615,43 @@ public partial class PlayerCharacter : CharacterBody2D
 
 	public void TakeDmg(int damage)
 	{
-		if (Health > 0 && _isLiving)
-		{
+		if (GameManager.Instance.IsGarethModeOn() && Health > 0 && _isLiving)
+			Health -= damage / 4;
+		else if (!(GameManager.Instance.IsGarethModeOn() && Health > 0) && _isLiving)
 			Health -= damage;
-		}
 
 		if (Health <= 0)
 		{
-			Health = 0;
-			GD.Print("Player is dead");
+			if (_isLiving)
+			{
+				Health = 0;
+				GD.Print("Player is dead");
+				RotationDegrees -= 180f;
+				_visionCone.RotationDegrees -= 180f;
+				PlayerSprite.Play(ANIMATION_DEATH);
+
+				// Tell Game Manager that player is dead -> Track deaths.
+				GameManager.Instance.OnDeathsChanged();
+				EmitSignal(SignalName.PlayerDied);
+			}
 			_isLiving = false;
-
-			// Tell Game Manager that player is dead -> Track deaths.
-			GameManager.Instance.OnDeathsChanged();
-			EmitSignal(SignalName.PlayerDied);
 		}
-		FlashSprite();
 
+		if (Health > 0 && _damageSFX1 != null && _damageSFX2 != null && _damageSFX3 != null)
+		{
+			int randomSFX = (int)(GD.Randi() % 3);
+			if (randomSFX == 0)
+				_damageSFX1.Play();
+			else if (randomSFX == 1)
+				_damageSFX2.Play();
+			else if (randomSFX == 2)
+				_damageSFX3.Play();
+		}
+		if (Health <= 0 && _deathSFX != null)
+			_deathSFX.Play();
+
+		if (_isLiving)
+			FlashSprite();
 		EmitSignal(SignalName.PlayerHealthChanged);
 	}
 
@@ -743,6 +809,18 @@ public partial class PlayerCharacter : CharacterBody2D
 			_meleeSFX.Play();
 		}
 	}
+	private void OnCheatActivated()
+	{
+		if (_animationPlayer != null && !GameManager.Instance.IsGarethModeOn())
+		{
+			_animationPlayer.Play("ActivateGareth");
+		}
+		else
+		{
+			_animationPlayer.Play("DeactivateGareth");
+		}
+		GameManager.Instance.ToggleGarethMode();
+	}
 	public int GetRevolverAmmo()
 	{
 		return _currentAmmoRevolver;
@@ -781,5 +859,10 @@ public partial class PlayerCharacter : CharacterBody2D
 	public bool IsAlive()
 	{
 		return _isLiving;
+	}
+
+	public bool IsReloading()
+	{
+		return _isReloading;
 	}
 }
