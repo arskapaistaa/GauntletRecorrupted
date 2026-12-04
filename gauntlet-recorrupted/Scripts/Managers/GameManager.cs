@@ -203,6 +203,7 @@ public partial class GameManager : Node
 		else if (@event is InputEventMouseMotion || @event is InputEventMouseButton || @event is InputEventKey)
 		{
 			_usingController = false;
+			Input.MouseMode = Input.MouseModeEnum.Visible;
 		}
 
 		if (Input.IsActionJustPressed("SkipLevel"))

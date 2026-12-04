@@ -1061,16 +1061,18 @@ horizontal_alignment = 1
 [node name="HBoxContainer" type="HBoxContainer" parent="Stats" unique_id=1978207561]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.14
+anchor_left = 0.1
 anchor_top = 0.8375
-anchor_right = 0.98
-anchor_bottom = 0.959375
+anchor_right = 0.94
+anchor_bottom = 0.9625
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 8
 metadata/_edit_use_anchors_ = true
 
 [node name="CloseBtn" type="Button" parent="Stats/HBoxContainer" unique_id=877304921 node_paths=PackedStringArray("_animations")]
+custom_minimum_size = Vector2(80, 40)
+custom_maximum_size = Vector2(80, 40)
 layout_mode = 2
 text = "Close"
 script = ExtResource("6_c3pg3")
@@ -1078,8 +1080,10 @@ _animations = NodePath("../../../AnimationPlayer")
 _pressedAnimName = "CloseStats"
 
 [node name="Reset Stats" type="Button" parent="Stats/HBoxContainer" unique_id=317742265 node_paths=PackedStringArray("_animations")]
+custom_minimum_size = Vector2(80, 40)
+custom_maximum_size = Vector2(80, 40)
 layout_mode = 2
-text = "Reset Stats"
+text = "Reset"
 script = ExtResource("6_c3pg3")
 _animations = NodePath("../../../AnimationPlayer")
 

@@ -76,6 +76,7 @@ SettingsButton = NodePath("HBoxContainer/SettingsBtn")
 SettingsCloseButton = NodePath("Settings/CloseBtn")
 _playTimeLabel = NodePath("PlayTimeLabel")
 Settings = NodePath("Settings")
+MainMenuScene = "uid://cfmj0l8f6okh5"
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=820047733]
@@ -172,6 +173,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Main Menu"
 script = ExtResource("4_w3cdy")
+_pathToScene = "res://Scenes/PlayTestScene/MainMenu.tscn"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1081524037]
 libraries/ = SubResource("AnimationLibrary_saibd")
