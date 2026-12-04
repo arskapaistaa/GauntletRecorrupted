@@ -889,7 +889,8 @@ limit_bottom = 7221
 [node name="RayCast2D" parent="Player" index="9" unique_id=348875303]
 target_position = Vector2(9, 135)
 
-[node name="Cursor" parent="." unique_id=318096938 instance=ExtResource("33_fl8m4")]
+[node name="Cursor" parent="." unique_id=318096938 node_paths=PackedStringArray("_player") instance=ExtResource("33_fl8m4")]
+_player = NodePath("../Player")
 
 [node name="CanvasLayer" parent="." unique_id=1183544404 instance=ExtResource("34_7mtgc")]
 

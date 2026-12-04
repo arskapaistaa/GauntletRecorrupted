@@ -469,9 +469,11 @@ tile_set = SubResource("TileSet_6gunp")
 [node name="DiggableTiles" parent="Environment/NavigationRegionBasic/TileMap" unique_id=999643897 instance=ExtResource("7_wcjmr")]
 tile_map_data = PackedByteArray("AAAiAOL/AAACAAEAAAAjAOL/AAACAAEAAAAkAOP/AAACAAEAAAAkAOH/AAACAAEAAAAmAOL/AAACAAEAAAAjAN//AAACAAEAAAAhAN//AAACAAEAAAAiAN7/AAACAAEAAAAjAN7/AAACAAEAAAAgAN//AAACAAEAAAAmAOD/AAACAAEAAAAlAN//AAACAAEAAAAnAN7/AAACAAEAAAAoAN//AAACAAEAAAAlAN3/AAACAAEAAAAmANz/AAACAAEAAAAnANz/AQACAAEAAAAnANv/AAACAAEAAAAnANr/AQACAAEAAAAoANr/AQACAAEAAAAoANn/AQACAAEAAAAnANn/AAACAAEAAAAnANj/AAACAAEAAAAoANj/AQACAAEAAAApANj/AQACAAEAAAApANf/AAACAAEAAAAqANf/AQACAAEAAAArANf/AQACAAEAAAAsANf/AAACAAEAAAAtANj/AQACAAEAAAAuANj/AQACAAEAAAAvANj/AQACAAEAAAAvANf/AQACAAEAAAAwANf/AQACAAEAAAAxANf/AQACAAEAAAApANz/AAACAAEAAAApANv/AAACAAEAAAApANr/AAACAAEAAAApANn/AQACAAEAAAAoANv/AQACAAEAAAAoANz/AAACAAEAAAAqANj/AQACAAEAAAAtANf/AAACAAEAAAArANj/AQACAAEAAAAqANn/AAACAAEAAAArANn/AAACAAEAAAAsANj/AQACAAEAAAAsANn/AQACAAEAAAAtANn/AQACAAEAAAAuANn/AAACAAEAAAAvANn/AAACAAEAAAAwANj/AQACAAEAAAAuANr/AAACAAEAAAAtANr/AAACAAEAAAAwANn/AAACAAEAAAAxANj/AAACAAEAAAAyANj/AAACAAEAAAAyANf/AQACAAEAAAAwANb/AQACAAEAAAAvANb/AAACAAEAAAAuANf/AQACAAEAAAAvANX/AAACAAEAAAAwANX/AAACAAEAAAAxANX/AAACAAEAAAAyANX/AAACAAEAAAAzANX/AAACAAEAAAAzANb/AAACAAEAAAA0ANb/AAACAAEAAAA0ANf/AAACAAEAAAAzANf/AAACAAEAAAAyANb/AQACAAEAAAAxANb/AQACAAEAAAAzANj/AAACAAEAAAAzANn/AAACAAEAAAAzANr/AAACAAEAAAA0ANj/AAACAAEAAAA0ANn/AAACAAEAAAA0ANr/AAACAAEAAAA1ANr/AAACAAEAAAAqAN3/AAACAAEAAAA=")
 
-[node name="StoneBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1130507526 instance=ExtResource("9_4nld8")]
+[node name="StoneBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1130507526 node_paths=PackedStringArray("_tileset") instance=ExtResource("9_4nld8")]
+_tileset = NodePath("../DiggableTiles")
 
-[node name="FleshBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=227996119 instance=ExtResource("9_4nld8")]
+[node name="FleshBorders" parent="Environment/NavigationRegionBasic/TileMap" unique_id=227996119 node_paths=PackedStringArray("_tileset") instance=ExtResource("9_4nld8")]
+_tileset = NodePath("../DiggableTiles")
 
 [node name="NonDiggableTiles" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1163171344]
 tile_set = SubResource("TileSet_3vko6")
@@ -558,7 +560,8 @@ limit_bottom = 7221
 [node name="RayCast2D" parent="Player" index="9" unique_id=348875303]
 target_position = Vector2(9, 135)
 
-[node name="Cursor" parent="." unique_id=318096938 instance=ExtResource("16_1f7y3")]
+[node name="Cursor" parent="." unique_id=318096938 node_paths=PackedStringArray("_player") instance=ExtResource("16_1f7y3")]
+_player = NodePath("../Player")
 
 [node name="CanvasLayer" parent="." unique_id=1183544404 instance=ExtResource("17_5idux")]
 

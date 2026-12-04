@@ -741,7 +741,8 @@ limit_top = -3832
 limit_right = 4088
 limit_bottom = 5112
 
-[node name="Cursor" parent="." unique_id=318096938 instance=ExtResource("11_r27b6")]
+[node name="Cursor" parent="." unique_id=318096938 node_paths=PackedStringArray("_player") instance=ExtResource("11_r27b6")]
+_player = NodePath("../Player")
 
 [node name="CanvasLayer" parent="." unique_id=1183544404 instance=ExtResource("10_8tc7b")]
 
