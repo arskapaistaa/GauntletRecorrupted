@@ -14,12 +14,14 @@
 [ext_resource type="Texture2D" uid="uid://df46hkj27ti4" path="res://Art/Environment/ArtTileWall.png" id="8_or3j3"]
 [ext_resource type="PackedScene" uid="uid://fpolu3ovr3ti" path="res://Scenes/Environment/Exit.tscn" id="8_tyw8m"]
 [ext_resource type="Texture2D" uid="uid://dpxaj20kgc22x" path="res://Art/Environment/ArtConnectWall.png" id="9_at47g"]
+[ext_resource type="Material" uid="uid://cd5bsk8pw12ms" path="res://Materials/UseThisMaterialForThingsThatMustRenderInLight.tres" id="9_kf2ny"]
 [ext_resource type="PackedScene" uid="uid://bsdr5k6msb208" path="res://Scenes/Characters/PlayerCharacter.tscn" id="9_l5mvp"]
 [ext_resource type="PackedScene" uid="uid://dlx6idtihed6y" path="res://Scenes/GUI/GUI.tscn" id="10_8tc7b"]
 [ext_resource type="Texture2D" uid="uid://4ligpdpntr2g" path="res://Art/Environment/ArtConnectUnbreakable.png" id="10_76sel"]
 [ext_resource type="PackedScene" uid="uid://djpak7hkkrvkp" path="res://Scenes/Environment/TileBorders.tscn" id="10_or3j3"]
 [ext_resource type="PackedScene" uid="uid://dpdpro6v125u1" path="res://Scenes/Environment/TutorialArea.tscn" id="11_3qguu"]
 [ext_resource type="PackedScene" uid="uid://cwpccqdv8gmmx" path="res://Scenes/Cursor.tscn" id="11_r27b6"]
+[ext_resource type="Texture2D" uid="uid://b6uyq35e7aibt" path="res://Art/Environment/Carpets.png" id="12_kd1t5"]
 [ext_resource type="Texture2D" uid="uid://cuvwpq0akwtdb" path="res://Art/UserInterface/Space.png" id="12_l5mvp"]
 [ext_resource type="Texture2D" uid="uid://bgmugk75lu6c" path="res://Art/UserInterface/MouseLeft.png" id="12_tyw8m"]
 [ext_resource type="PackedScene" uid="uid://ch28284riawxa" path="res://Scenes/Environment/Fog.tscn" id="12_xsbsw"]
@@ -250,11 +252,40 @@ texture_region_size = Vector2i(256, 256)
 1:3/0 = 0
 0:3/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5jp6g"]
+texture = ExtResource("12_kd1t5")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_oprqm"]
 tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetAtlasSource_oprqm")
 sources/1 = SubResource("TileSetAtlasSource_at47g")
 sources/2 = SubResource("TileSetAtlasSource_kf2ny")
+sources/3 = SubResource("TileSetAtlasSource_5jp6g")
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_fvt2s"]
 polygon = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
@@ -362,7 +393,7 @@ size = Vector2(584, 1424)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r27b6"]
 size = Vector2(2432, 1856)
 
-[sub_resource type="Gradient" id="Gradient_e5fvg"]
+[sub_resource type="Gradient" id="Gradient_vopof"]
 colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_dxocv"]
@@ -372,15 +403,15 @@ noise_type = 0
 width = 256
 height = 256
 noise = SubResource("FastNoiseLite_dxocv")
-color_ramp = SubResource("Gradient_e5fvg")
+color_ramp = SubResource("Gradient_vopof")
 seamless = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tyw8m"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6oyny"]
 shader = ExtResource("22_vopof")
 shader_parameter/noise_tex = SubResource("NoiseTexture2D_sopei")
 shader_parameter/fog_color = Color(0.8, 0.85, 0.9, 1)
 shader_parameter/density = 0.10000000475
-shader_parameter/tiling = Vector2(1, 1)
+shader_parameter/tiling = Vector2(2, 2)
 shader_parameter/speed_a = Vector2(-0.03, 0.05)
 shader_parameter/speed_b = Vector2(0.05, -0.03)
 shader_parameter/edge_low = 0.3
@@ -388,7 +419,7 @@ shader_parameter/edge_high = 0.8
 shader_parameter/pixelate = true
 shader_parameter/pixel_grid = Vector2(160, 90)
 
-[sub_resource type="Gradient" id="Gradient_vopof"]
+[sub_resource type="Gradient" id="Gradient_pppsw"]
 colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_h2354"]
@@ -398,7 +429,7 @@ noise_type = 0
 width = 256
 height = 256
 noise = SubResource("FastNoiseLite_h2354")
-color_ramp = SubResource("Gradient_vopof")
+color_ramp = SubResource("Gradient_pppsw")
 seamless = true
 
 [node name="TickTestScene2" type="Node2D" unique_id=1074352428 node_paths=PackedStringArray("_navRegion", "Player", "_eventCheckTimer")]
@@ -495,6 +526,17 @@ position = Vector2(10275, -1578)
 position = Vector2(9672.999, -2115.0005)
 rotation = -4.537856
 
+[node name="BarrelGoo5" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=359193282 instance=ExtResource("27_4bxdr")]
+position = Vector2(-7169, -138)
+rotation = -1.7592919
+
+[node name="Barrel12" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=2046842857 instance=ExtResource("24_4bxdr")]
+position = Vector2(-6920, -275)
+rotation = -3.5691984
+
+[node name="Barrel13" parent="Environment/NavigationRegionBasic/Destroyables" unique_id=1279466635 instance=ExtResource("24_4bxdr")]
+position = Vector2(-6507, 1)
+
 [node name="TileMap" type="TileMap" parent="Environment/NavigationRegionBasic" unique_id=1968180934]
 position = Vector2(1514, 792)
 format = 2
@@ -509,7 +551,8 @@ tile_set = SubResource("TileSet_80cxc")
 
 [node name="Props" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1382459935]
 z_index = 1
-tile_map_data = PackedByteArray("AADZ/+3/AQAAAAAAAGDZ/+n/AQABAAAAAGDd/+n/AQABAAEAAGDd/+3/AQAAAAEAAGDb//D/AQACAAMAAAD5/+H/AQAAAAIAADD5/+z/AQABAAMAAGD5//L/AQAFAAAAADAOAPL/AQAHAAAAADAMAPH/AQAFAAEAAAD5/+//AQAEAAAAAAAOAOH/AQAFAAAAAAALAOH/AQAGAAEAAAD7/+H/AQAGAAEAAAAEAOD/AQAGAAAAAAAEAOT/AQAGAAEAAAAAAOD/AQAFAAAAAAAIAOD/AQAHAAAAAAAqAOn/AQAFAAAAAAA1AP3/AQAFAAAAAGDJ/+//AQAJAAEAAAANAO//AQAJAAIAAADI/+L/AQACAAMAAFDY/+L/AQAKAAEAAGDc/+L/AQAKAAIAAGD4/zkAAQAKAAAAAAD8/zkAAQALAAAAAAD0/zkAAQAJAAAAAAD8/z0AAQALAAEAAAD8/0EAAQALAAIAAAD8/0UAAQALAAMAAAD4/0UAAQAKAAMAAAD0/0UAAQAJAAMAAADw/0UAAQAIAAMAAADw/0EAAQAIAAIAAADw/z0AAQAIAAEAAADw/zkAAQAIAAAAAADy/zQAAQADAAMAAAD2/zUAAQADAAMAADC2/zIAAQACAAMAAAD9/9//AQAJAAIAAAD9//L/AgADAAEAAAD6/+//AgAEAAAAAAAAAPP/AgAFAAAAAAAMAPP/AgAFAAAAAAAQAO//AgADAAEAAAAQAPD/AgADAAIAAAAJAOD/AgAEAAAAAAAPAOT/AgAFAAAAAAAMAOX/AgAFAAAAAAD9/+H/AgAFAAAAAAD+/+D/AgAFAAAAAAAPAOD/AgAAAAMAAADQ/+H/AgACAAAAAGDz/zcAAgALAAAAAAD5/zYAAgAJAAIAAAD2/zEAAgAJAAIAAAD+/zoAAgAFAAEAAADu/0UAAgAEAAMAAADx/0gAAgAFAAMAAAD//0EAAgAFAAEAAADu/0YAAgAGAAEAAGDx/zgAAgAFAAEAAADM//L/AgAJAAMAAAAoAOf/AgADAAEAAAAoAOz/AgADAAIAAAC7/zQAAgALAAMAAADA/zgAAgALAAMAAAC5/z8AAgAKAAMAAAC6/z0AAgADAAIAAADB/zkAAgADAAIAAAC//zUAAgADAAEAAADH/zsAAgAEAAAAAADF/z4AAgAFAAAAAADE/zsAAgAFAAAAAAC//0AAAgAFAAAAAAC8/z8AAgAEAAAAAAC1/z0AAgAEAAAAADCA/wIAAgAEAAAAADCD/wUAAgADAAIAAACH/wAAAgALAAMAAFCC//n/AgADAAIAAAB+//3/AgADAAIAAFB+//7/AgADAAEAAACI/wEAAgADAAEAAACK//n/AgAEAAAAAACS//n/AgADAAIAAACJ/wAAAgAEAAEAAAA=")
+material = ExtResource("9_kf2ny")
+tile_map_data = PackedByteArray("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")
 tile_set = SubResource("TileSet_oprqm")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=733672253]
@@ -657,7 +700,7 @@ texture = ExtResource("15_8tc7b")
 texture = ExtResource("25_rxg4t")
 
 [node name="Fog" parent="Environment" unique_id=699577285 instance=ExtResource("12_xsbsw")]
-material = SubResource("ShaderMaterial_tyw8m")
+material = SubResource("ShaderMaterial_6oyny")
 position = Vector2(-1484, 1440.0001)
 scale = Vector2(59.406242, 37.6875)
 texture = SubResource("NoiseTexture2D_4bxdr")
@@ -698,8 +741,7 @@ limit_top = -3832
 limit_right = 4088
 limit_bottom = 5112
 
-[node name="Cursor" parent="." unique_id=318096938 node_paths=PackedStringArray("_player") instance=ExtResource("11_r27b6")]
-_player = NodePath("../Player")
+[node name="Cursor" parent="." unique_id=318096938 instance=ExtResource("11_r27b6")]
 
 [node name="CanvasLayer" parent="." unique_id=1183544404 instance=ExtResource("10_8tc7b")]
 
