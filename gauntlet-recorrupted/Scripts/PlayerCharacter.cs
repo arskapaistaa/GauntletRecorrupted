@@ -273,7 +273,9 @@ public partial class PlayerCharacter : CharacterBody2D
 	{
 		if (animName == "ActivateGareth")
 		{
+			/*
 			_visionCone.ShadowEnabled = false;
+			*/
 		}
 	}
 	private void OnGarethAnimationFinished(StringName animName)
