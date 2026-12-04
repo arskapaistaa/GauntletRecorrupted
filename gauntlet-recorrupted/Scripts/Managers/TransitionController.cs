@@ -62,7 +62,7 @@ public partial class TransitionController : Node
 	{
 		if (_picture != null)
 		{
-			_picture.Texture = _pictureTextures[GD.RandRange(0, _pictureTextures.Length)];
+			_picture.Texture = _pictureTextures[GD.RandRange(0, _pictureTextures.Length - 1)];
 		}
 
 		if (_tipLabel != null)
