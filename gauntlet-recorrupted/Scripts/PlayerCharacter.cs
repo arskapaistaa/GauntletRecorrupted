@@ -95,6 +95,7 @@ public partial class PlayerCharacter : CharacterBody2D
 	private const String ANIMATION_SHOTGUN_WALK = "ShotgunWalk";
 	private const String ANIMATION_SHOTGUN_SHOOT = "ShotgunShoot";
 	private const String ANIMATION_SHOTGUN_RELOAD = "ShotgunReload";
+	private const String ANIMATION_DEATH = "Death";
 
 	public enum FacingDirection
 	{
@@ -163,6 +164,10 @@ public partial class PlayerCharacter : CharacterBody2D
 		{
 			MuzzlePoint.Position = new Vector2(124, 12);
 		}
+		if (GameManager.Instance.IsGarethModeOn())
+			_cheatSpeedMultiplier = 2;
+		else
+			_cheatSpeedMultiplier = 1;
 		HandleTimers(delta);
 		HandleInputs();
 		HandleMovement(delta);
@@ -617,13 +622,19 @@ public partial class PlayerCharacter : CharacterBody2D
 
 		if (Health <= 0)
 		{
-			Health = 0;
-			GD.Print("Player is dead");
-			_isLiving = false;
+			if (_isLiving)
+			{
+				Health = 0;
+				GD.Print("Player is dead");
+				RotationDegrees -= 180f;
+				_visionCone.RotationDegrees -= 180f;
+				PlayerSprite.Play(ANIMATION_DEATH);
 
-			// Tell Game Manager that player is dead -> Track deaths.
-			GameManager.Instance.OnDeathsChanged();
-			EmitSignal(SignalName.PlayerDied);
+				// Tell Game Manager that player is dead -> Track deaths.
+				GameManager.Instance.OnDeathsChanged();
+				EmitSignal(SignalName.PlayerDied);
+			}
+			_isLiving = false;
 		}
 
 		if (Health > 0 && _damageSFX1 != null && _damageSFX2 != null && _damageSFX3 != null)
@@ -639,7 +650,8 @@ public partial class PlayerCharacter : CharacterBody2D
 		if (Health <= 0 && _deathSFX != null)
 			_deathSFX.Play();
 
-		FlashSprite();
+		if (_isLiving)
+			FlashSprite();
 		EmitSignal(SignalName.PlayerHealthChanged);
 	}
 
@@ -802,12 +814,10 @@ public partial class PlayerCharacter : CharacterBody2D
 		if (_animationPlayer != null && !GameManager.Instance.IsGarethModeOn())
 		{
 			_animationPlayer.Play("ActivateGareth");
-			_cheatSpeedMultiplier = 2.0f;
 		}
 		else
 		{
 			_animationPlayer.Play("DeactivateGareth");
-			_cheatSpeedMultiplier = 1.0f;
 		}
 		GameManager.Instance.ToggleGarethMode();
 	}
