@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://b8m6v4fq5v0vj" path="res://Art/Environment/BackgroundProps2.png" id="6_t50ql"]
 [ext_resource type="Texture2D" uid="uid://bh6qw36ltps2c" path="res://Art/Environment/Underground_Repeatable_Tile.png" id="7_nlvwu"]
 [ext_resource type="Texture2D" uid="uid://dpxaj20kgc22x" path="res://Art/Environment/ArtConnectWall.png" id="7_sgstb"]
+[ext_resource type="Texture2D" uid="uid://duar657el4bff" path="res://Art/Environment/ArtBackgroundPropsOffice.png" id="7_t50ql"]
 [ext_resource type="PackedScene" uid="uid://b4e588opm2bn1" path="res://Scenes/Environment/Destroyable/DiggableTiles.tscn" id="8_4doif"]
 [ext_resource type="PackedScene" uid="uid://djpak7hkkrvkp" path="res://Scenes/Environment/TileBorders.tscn" id="8_e0qsn"]
 [ext_resource type="Texture2D" uid="uid://4ligpdpntr2g" path="res://Art/Environment/ArtConnectUnbreakable.png" id="8_nwsct"]
@@ -238,11 +239,144 @@ texture_region_size = Vector2i(256, 256)
 1:0/0 = 0
 0:0/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wbtyf"]
+texture = ExtResource("7_t50ql")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+12:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+14:1/0 = 0
+15:2/0 = 0
+15:1/0 = 0
+15:0/0 = 0
+14:2/0 = 0
+13:2/0 = 0
+12:1/0 = 0
+11:1/0 = 0
+10:1/0 = 0
+9:1/0 = 0
+8:1/0 = 0
+7:1/0 = 0
+6:1/0 = 0
+5:1/0 = 0
+4:1/0 = 0
+3:1/0 = 0
+2:1/0 = 0
+1:1/0 = 0
+1:2/0 = 0
+0:2/0 = 0
+2:2/0 = 0
+13:1/0 = 0
+0:1/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+15:3/0 = 0
+14:3/0 = 0
+10:3/0 = 0
+9:3/0 = 0
+8:3/0 = 0
+7:3/0 = 0
+6:3/0 = 0
+5:3/0 = 0
+4:3/0 = 0
+3:3/0 = 0
+2:3/0 = 0
+1:3/0 = 0
+0:3/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+13:3/0 = 0
+12:3/0 = 0
+11:3/0 = 0
+12:4/0 = 0
+11:4/0 = 0
+10:4/0 = 0
+9:4/0 = 0
+8:4/0 = 0
+7:4/0 = 0
+6:4/0 = 0
+5:4/0 = 0
+4:4/0 = 0
+3:4/0 = 0
+2:4/0 = 0
+1:4/0 = 0
+0:4/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+12:5/0 = 0
+11:5/0 = 0
+10:5/0 = 0
+9:5/0 = 0
+8:5/0 = 0
+7:5/0 = 0
+6:5/0 = 0
+5:5/0 = 0
+4:5/0 = 0
+3:5/0 = 0
+2:5/0 = 0
+1:5/0 = 0
+0:5/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+12:6/0 = 0
+13:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+9:6/0 = 0
+8:6/0 = 0
+7:6/0 = 0
+6:6/0 = 0
+5:6/0 = 0
+4:6/0 = 0
+3:6/0 = 0
+2:6/0 = 0
+1:6/0 = 0
+0:6/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+13:7/0 = 0
+14:7/0 = 0
+15:7/0 = 0
+6:7/0 = 0
+5:7/0 = 0
+4:7/0 = 0
+3:7/0 = 0
+2:7/0 = 0
+1:7/0 = 0
+0:7/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_oprqm"]
 tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetAtlasSource_76byb")
 sources/1 = SubResource("TileSetAtlasSource_sas02")
 sources/2 = SubResource("TileSetAtlasSource_a7scn")
+sources/3 = SubResource("TileSetAtlasSource_wbtyf")
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_fvt2s"]
 polygon = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
@@ -419,7 +553,7 @@ tile_set = SubResource("TileSet_80cxc")
 
 [node name="Props" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=1382459935]
 z_index = 1
-tile_map_data = PackedByteArray("AAD6/wkAAgACAAAAAADO/xsAAgADAAIAAADG/xgAAgADAAIAAADD/x4AAgADAAEAAADG/xoAAgAEAAAAAADU/x4AAgAEAAAAAADC/wwAAgAEAAAAAADH/w0AAgAKAAMAAADC/xcAAgALAAMAAADJ/x8AAgALAAMAAADJ/x4AAgADAAIAAGD2/+P/AgADAAIAAGDt/+H/AgADAAEAAAD5/97/AgAKAAMAAADx/9v/AgALAAMAAADz/9v/AgADAAEAAAD9/+j/AgADAAEAAAD9/+n/AgADAAIAAAAkAKv/AgADAAIAAAAkAKz/AgADAAIAAAAlAKv/AgADAAEAAAAlAK3/AgALAAMAAAAfALr/AgALAAMAAAAgALn/AgADAAIAAAAfALj/AgADAAEAAAApALT/AgADAAIAAGAqALT/AgADAAEAAAAqALX/AgADAAIAAAAuAKr/AgADAAIAAGAdALX/AgALAAMAAADY/8D/AgALAAMAAADZ/8D/AgADAAIAAADZ/77/AgADAAEAAADi/8H/AgADAAEAAGDh/8P/AgAEAAAAAADd/7j/AgAEAAAAAADd/7r/AgADAAIAAADn/7r/AgALAAMAAADT/8D/AgADAAEAAADU/8z/AgAEAAAAAADW/8//AgAFAAAAAADb/8v/AgAFAAAAAADf/8j/AgAFAAAAAADY/8T/AgAFAAAAAADt/8n/AgAFAAAAAAD8/9T/AgAFAAAAAADy/+H/AgAFAAAAAADK/wcAAgAFAAAAAADR/wkAAgAFAAAAAADU/wgAAgAFAAAAAAAeAMX/AgAFAAAAAAASAML/AgAFAAAAAAATAMH/AgAFAAAAAAAWALn/AgAFAAAAAAAXALv/AgAFAAAAAAAUALr/AgAFAAAAAAAVAK7/AgAEAAAAAAAWAK3/AgADAAIAAAATAKv/AgALAAIAAAATAKz/AgALAAMAAADw/wUAAgAKAAIAAADw/wQAAgAJAAMAAADy/wYAAgAHAAAAAAA=")
+tile_map_data = PackedByteArray("AAD6/wkAAgACAAAAAADO/xsAAgADAAIAAADG/xgAAgADAAIAAADD/x4AAgADAAEAAADG/xoAAgAEAAAAAADU/x4AAgAEAAAAAADC/wwAAgAEAAAAAADH/w0AAgAKAAMAAADC/xcAAgALAAMAAADJ/x8AAgALAAMAAADJ/x4AAgADAAIAAGD2/+P/AgADAAIAAGDt/+H/AgADAAEAAAD5/97/AgAKAAMAAADx/9v/AgALAAMAAADz/9v/AgADAAEAAAD9/+j/AgADAAEAAAD9/+n/AgADAAIAAAAkAKv/AgADAAIAAAAkAKz/AgADAAIAAAAlAKv/AgADAAEAAAAlAK3/AgALAAMAAAAfALr/AgALAAMAAAAgALn/AgADAAIAAAAfALj/AgADAAEAAAApALT/AgADAAIAAGAqALT/AgADAAEAAAAqALX/AgADAAIAAAAuAKr/AgADAAIAAGAdALX/AgALAAMAAADY/8D/AgALAAMAAADZ/8D/AgADAAIAAADZ/77/AgADAAEAAADi/8H/AgADAAEAAGDh/8P/AgAEAAAAAADd/7j/AgAEAAAAAADd/7r/AgADAAIAAADn/7r/AgALAAMAAADT/8D/AgADAAEAAADU/8z/AgAEAAAAAADW/8//AgAFAAAAAADb/8v/AgAFAAAAAADf/8j/AgAFAAAAAADY/8T/AgAFAAAAAADt/8n/AgAFAAAAAAD8/9T/AgAFAAAAAADy/+H/AgAFAAAAAADK/wcAAgAFAAAAAADR/wkAAgAFAAAAAADU/wgAAgAFAAAAAAAeAMX/AgAFAAAAAAASAML/AgAFAAAAAAATAMH/AgAFAAAAAAAWALn/AgAFAAAAAAAXALv/AgAFAAAAAAAUALr/AgAFAAAAAAAVAK7/AgAEAAAAAAAWAK3/AgADAAIAAAATAKv/AgALAAIAAAATAKz/AgALAAMAAADw/wUAAgAKAAIAAADw/wQAAgAJAAMAAADy/wYAAgAHAAAAAAAXAPn/AwAPAAQAAAAXAP3/AwAPAAUAAAATAPn/AwAOAAQAAAAPAP3/AwANAAUAAAAPAPn/AwANAAQAAAATAP3/AwAOAAUAAAATAAEAAwAOAAYAAAAXAAEAAwAPAAYAAAAPAAUAAwANAAcAAAATAAUAAwAOAAcAAAAPAAEAAwANAAYAAAALAAUAAwAMAAcAAAALAAEAAwAMAAYAAAAbAAQAAwAKAAQAAAAXAAQAAwAJAAQAAAAQAPn/AwAMAAQAAAAMAPn/AwALAAQAAAAMAP3/AwALAAUAAAAIAP3/AwAKAAUAAADq/+7/AwAIAAQAAAAZAPL/AwAOAAIAAGAZAPb/AwANAAIAAGDx/wkAAwAPAAcAAAD0/87/AwAGAAcAAADw/87/AwAFAAcAAADw/8r/AwAFAAYAAADs/8r/AwAEAAYAAADs/8b/AwAEAAUAAADw/8b/AwAFAAUAAAD0/8b/AwAGAAUAAAD0/8r/AwAGAAYAAAD4/8r/AwAHAAYAAADx/8r/AwAJAAYAAADw/9b/AwAOAAMAAADv/9z/AwAPAAMAAFD6/7L/AwAPAAIAAAAOAKn/AwANAAMAAAAtALD/AwAHAAQAAAD9/xkAAwAOAAEAAADH/9H/AwAPAAcAAGDY/7//AwAOAAMAAADZ/7//AwAPAAMAAGDe/63/AwAIAAIAAADK/xEAAwAJAAUAAADG/xEAAwAIAAUAAADG/xUAAwAIAAYAAAD5/8//AwAHAAUAAADo/8//AwAIAAcAAADs/8//AwAJAAcAAAASANH/AwAHAAIAAADb//7/AwAGAAMAAADf//7/AwAHAAMAAAA=")
 tile_set = SubResource("TileSet_oprqm")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Environment/NavigationRegionBasic/TileMap" unique_id=733672253]
