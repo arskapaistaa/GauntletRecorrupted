@@ -140,9 +140,10 @@ _animationPlayer = NodePath("AnimationPlayer")
 _picture = NodePath("CanvasLayer/Control/Tip/TextureRect")
 _tipLabel = NodePath("CanvasLayer/Control/Tip/Label")
 _pictureTextures = Array[Texture2D]([ExtResource("2_ld0q4"), ExtResource("3_dc182"), ExtResource("4_hctf7"), ExtResource("5_as54p"), ExtResource("6_3oxr2")])
-_tipText = PackedStringArray("Enemies takes more damage while attacking.", "Don\'t take damage...", "Some of the destroyables damages nearby.", "Try to melee enemy.", "You don\'t have to take every fight, try to go stealthly.")
+_tipText = PackedStringArray("Enemies take more damage while attacking.", "Try not to take damage.", "Some objects damage nearby entities when destroyed.", "You can hit enemies with your shovel.", "You don\'t have to take every fight.", "Dig wisely. A good tunnel can save you, a bad one can trap you.", "Check the bestiary for information about the different enemies.", "You might want to escape before reloading.", "Use the shotgun against big crowds at a small distance.", "Bullets can also damage the walls.", "\"You miss 100% of the shots you don\'t take\"", "Be careful of what you shoot at.", "Every wall you dig is a wall that no longer protects you.", "Dying restarts the level, not the whole game.")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=932540395]
+process_mode = 3
 libraries/ = SubResource("AnimationLibrary_pwykd")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2137097203]

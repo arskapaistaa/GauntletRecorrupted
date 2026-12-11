@@ -13,6 +13,7 @@ public partial class GameManager : Node
 	[Export] private AudioStreamPlayer[] _gameplayMusic;
 	[Signal] public delegate void SkipLevelEventHandler();
 
+	private bool _garethMode = false;
 	private int _kills;
 	private int _deaths;
 	private int _shotsFired;
@@ -127,6 +128,16 @@ public partial class GameManager : Node
 	{
 		return (int)_playTime;
 	}
+	public bool IsGarethModeOn()
+	{
+		return _garethMode;
+	}
+
+	public void ToggleGarethMode()
+	{
+		_garethMode = !_garethMode;
+		GD.Print(_garethMode ? "Gareth mode ON" : "Gareth mode OFF");
+	}
 
 	/// <summary>
 	/// Set current game state with this method.
@@ -174,6 +185,7 @@ public partial class GameManager : Node
 		_spawnersDestroyed = resetToZero;
 
 		_playTime = resetToZero;
+		_garethMode = false;
 	}
 
 	public override void _Input(InputEvent @event)
@@ -191,6 +203,7 @@ public partial class GameManager : Node
 		else if (@event is InputEventMouseMotion || @event is InputEventMouseButton || @event is InputEventKey)
 		{
 			_usingController = false;
+			Input.MouseMode = Input.MouseModeEnum.Visible;
 		}
 
 		if (Input.IsActionJustPressed("SkipLevel"))

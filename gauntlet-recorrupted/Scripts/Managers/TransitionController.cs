@@ -14,7 +14,8 @@ public partial class TransitionController : Node
 	[Export] private TextureRect _picture = null;
 	[Export] private Label _tipLabel = null;
 	[Export] private Texture2D[] _pictureTextures;
-	[Export] private string[] _tipText;
+	[Export(PropertyHint.TypeString, "4/18:")] private string[] _tipText;
+	private string[] _lastThreeTips = new string[3];
 	[Signal] public delegate void TransitionFinishedEventHandler();
 
     public override void _EnterTree()
@@ -32,14 +33,6 @@ public partial class TransitionController : Node
 		if (_animationPlayer != null)
 		{
 			_animationPlayer.AnimationFinished += OnAnimationFinished;
-		}
-    }
-
-    public override void _ExitTree()
-    {
-		if (_animationPlayer != null)
-		{
-			_animationPlayer.AnimationFinished -= OnAnimationFinished;
 		}
     }
 
@@ -69,7 +62,7 @@ public partial class TransitionController : Node
 	{
 		if (_picture != null)
 		{
-			_picture.Texture = _pictureTextures[RandomizeTip(_pictureTextures.Length)];
+			_picture.Texture = _pictureTextures[GD.RandRange(0, _pictureTextures.Length - 1)];
 		}
 
 		if (_tipLabel != null)
@@ -91,7 +84,27 @@ public partial class TransitionController : Node
 
 	private int RandomizeTip(int length)
 	{
-		int randomNum = GD.RandRange(0, length - 1);
+		int randomNum;
+		while (true)
+		{
+			randomNum = GD.RandRange(0, length - 1);
+			bool isDuplicate = false;
+			for (int i = 0; i < _lastThreeTips.Length; i++)
+			{
+				if (_tipText[randomNum].Equals(_lastThreeTips[i]))
+				{
+					isDuplicate = true;
+					break;
+				}
+			}
+			if (!isDuplicate)
+				break;
+		}
+		for (int i = 0; i < _lastThreeTips.Length - 1; i++)
+		{
+			_lastThreeTips[i] = _lastThreeTips[i + 1];
+		}
+		_lastThreeTips[_lastThreeTips.Length - 1] = _tipText[randomNum];
 		return randomNum;
 	}
 
