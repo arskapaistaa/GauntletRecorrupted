@@ -7,6 +7,7 @@ public partial class GUI : Control
 	[Export] private Label _healthLabel = null;
 	[Export] private AnimatedSprite2D _healthIndicator = null;
 	[Export] private AnimatedSprite2D _exitIndicatorBumped = null;
+	[Export] private AnimatedSprite2D _goosebumpEyes = null;
 	[Export] private TextureRect Revolver = null;
 	[Export] private TextureRect Shotgun = null;
 	[Export] private TextureProgressBar _bearHealthbar = null;
@@ -287,6 +288,22 @@ public partial class GUI : Control
 		{
 			GD.PrintErr("GUI is missing Exit particles");
 		}
+	}
+
+	private void GoosebumpDetection()
+	{
+		if (Node2D node in Area2D.GetOverlappingBodies())
+		{
+			if (node is Enemy e)
+			{
+				_goosebumpEyes.Play("Scared");
+			}
+		}
+		else
+		{
+			_goosebumpEyes.Play("Default");
+		}
+
 	}
 
 	private void OnExitOpenParticlesFinished()

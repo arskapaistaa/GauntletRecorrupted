@@ -353,13 +353,16 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fweyk"]
+size = Vector2(600, 300)
+
 [sub_resource type="VideoStreamTheora" id="VideoStreamTheora_bbnj7"]
 file = "res://Art/Cutscenes/HellsWellStartingIntroFinalFinal.ogv"
 
 [node name="GUI" type="CanvasLayer" unique_id=1183544404]
 process_mode = 3
 
-[node name="GUI" type="Control" parent="." unique_id=691931920 node_paths=PackedStringArray("_fpsLabel", "_healthLabel", "_healthIndicator", "_exitIndicatorBumped", "Revolver", "Shotgun", "_bearHealthbar", "_revolverAmmoSprite", "_shotgunAmmoSprite", "_exitOpenParticles", "_exitOpenParticlesSmall")]
+[node name="GUI" type="Control" parent="." unique_id=691931920 node_paths=PackedStringArray("_fpsLabel", "_healthLabel", "_healthIndicator", "_exitIndicatorBumped", "Revolver", "Shotgun", "_revolverAmmoSprite", "_shotgunAmmoSprite", "_exitOpenParticles", "_exitOpenParticlesSmall")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -373,7 +376,6 @@ _healthIndicator = NodePath("Heart/HeartIndicator")
 _exitIndicatorBumped = NodePath("Exit/ExitIndicatorBumped")
 Revolver = NodePath("Revolver")
 Shotgun = NodePath("Shotgun")
-_bearHealthbar = NodePath("BearHealthbar")
 _revolverAmmoSprite = NodePath("Revolver/TextureRect/RevolverAmmo")
 _shotgunAmmoSprite = NodePath("Shotgun/TextureRect/ShotgunAmmo")
 _exitOpenParticles = NodePath("Exit/ExitIndicatorBumped/Particles")
@@ -452,7 +454,7 @@ animation = &"Opening"
 
 [node name="GoosebumpEyes" type="AnimatedSprite2D" parent="GUI/Exit/ExitIndicatorBumped" unique_id=882886170]
 sprite_frames = SubResource("SpriteFrames_0bbjp")
-animation = &"Default"
+animation = &"Scared"
 
 [node name="Particles" parent="GUI/Exit/ExitIndicatorBumped" unique_id=662982838 instance=ExtResource("6_bbnj7")]
 
@@ -551,6 +553,12 @@ texture_under = ExtResource("14_ol1bw")
 texture_progress = ExtResource("15_ga83m")
 texture_progress_offset = Vector2(8, 4)
 
+[node name="Area2D" type="Area2D" parent="GUI" unique_id=1426842227]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GUI/Area2D" unique_id=811978425]
+position = Vector2(324, 180)
+shape = SubResource("RectangleShape2D_fweyk")
+
 [node name="Animations" type="Control" parent="." unique_id=1911091305]
 layout_mode = 3
 anchors_preset = 15
@@ -604,7 +612,6 @@ expand = true
 
 [node name="PauseMenu" parent="." unique_id=1923251465 instance=ExtResource("2_17j7b")]
 visible = false
-MainMenuScene = "uid://cfmj0l8f6okh5"
 
 [node name="GameOverMenu" parent="." unique_id=828802279 instance=ExtResource("3_n3sgb")]
 visible = false
